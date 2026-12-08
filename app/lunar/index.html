@@ -102,6 +102,19 @@
                 <button type="button" id="save-game" class="small-primary">Salvar preferências</button>
               </fieldset></div>
             <div class="setting"><h3>Pastas do perfil</h3><p class="hint">Abrir no explorador de arquivos.</p><div class="folder-grid"><button class="quiet-btn" data-folder="instance"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Instância</button><button class="quiet-btn" data-folder="mods"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Mods</button><button class="quiet-btn" data-folder="screenshots"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Capturas</button><button class="quiet-btn" data-folder="logs"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Logs</button></div></div>
+            <div class="setting">
+              <h3>Otimização automática</h3>
+              <p class="hint">O launcher detecta seu hardware e sugere um perfil. Você pode escolher outro manualmente. O perfil será aplicado uma vez antes de iniciar o jogo, sem reverter ajustes feitos depois dentro do Minecraft.</p>
+              <label class="field-label" for="performance-profile">Perfil de desempenho</label>
+              <select class="url" id="performance-profile" disabled>
+                <option value="auto">Automático (recomendado)</option>
+                <option value="economy">Econômico</option>
+                <option value="balanced">Equilibrado</option>
+                <option value="high">Alto desempenho</option>
+              </select>
+              <p class="source-hint" id="performance-detail" role="status" aria-live="polite">Detectando hardware…</p>
+              <button class="quiet-btn" type="button" id="save-performance" disabled>Salvar perfil</button>
+            </div>
             <div class="setting"><h3>Memória e Java</h3>
               <p class="hint">A memória reservada e a versão do Java são usadas na próxima abertura do Minecraft.</p>
               <div class="runtime-field"><label for="ram-mib">RAM para o jogo <small>(MiB)</small></label><input id="ram-mib" type="number" min="2000" max="32768" step="1" inputmode="numeric" aria-describedby="ram-hint" disabled><button class="quiet-btn" id="save-runtime" disabled>Salvar RAM</button></div>
