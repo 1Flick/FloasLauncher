@@ -253,7 +253,7 @@ body{background:#101122;color:var(--ink)}
 }
 #home .launcher-header-actions #player-hud{
   position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;
-  height:45px;max-width:clamp(130px,17.5vw,216px);
+  height:45px;max-width:clamp(130px,14vw,170px);
   min-width:0;flex:0 1 auto;margin:0;padding:5px 8px;
 }
 #home .launcher-header-actions #player-hud strong{max-width:145px;font-size:12px}
