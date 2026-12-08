@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FloasSMP Launcher</title>
-  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
+  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link href="social.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
 </head>
 <body data-entry-pending>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,6 +38,7 @@
   </svg>
   <main id="home" aria-label="Menu principal" inert>
     <div class="scene" aria-hidden="true"><div id="panorama-surface"></div></div>
+    <div id="forum-navigation" class="forum-navigation" hidden><button id="forum-back" type="button">‹ Voltar ao launcher</button><strong>Fórum FloasSMP</strong></div>
     <div class="native-bar"><div class="window-brand"><img src="assets/lirio.svg" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
       <button data-window="minimize" aria-label="Minimizar"><svg class="ico"><use href="#ico-dash"/></svg></button>
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
