@@ -321,3 +321,43 @@ body{background:#101122;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   #home #launcher-menu{transition:none}
 }
+
+/* Floas 3.8.5: color and contrast from each staff announcement; transparent hamburger. */
+#home .launcher-menu-toggle,
+#home .launcher-menu-toggle:hover,
+#home .launcher-menu-toggle[aria-expanded="true"]{
+  background:transparent;box-shadow:none;border:0;
+}
+#home .launcher-menu-toggle:focus-visible{outline:2px solid #d5b6ff;outline-offset:3px}
+#home #announcement-banner{
+  border-left:4px solid var(--notice-accent,#b9a0ef);
+  box-shadow:0 12px 38px #080510bd,inset 0 1px #f5edff16;
+}
+#home #announcement-banner .announcement-kicker,
+#home #announcement-banner #announcement-banner-title{
+  color:var(--notice-accent,#b9a0ef);
+}
+#announcements-list .news-card{
+  border-left:4px solid var(--notice-accent,#b9a0ef);
+}
+#home .launcher-header-actions{min-width:0}
+#home .launcher-header-actions #player-hud{
+  overflow:hidden;white-space:nowrap;min-width:0;
+}
+#home .launcher-header-actions #player-hud span:nth-child(2){min-width:0}
+#home .launcher-header-actions #player-hud strong{
+  display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(min-width:721px) and (max-width:1080px){
+  #home .launcher-header-actions{right:15px;gap:6px}
+  #home .launcher-header-actions .top-quick-actions{gap:4px}
+  #home .launcher-header-actions .quick-action{width:39px;height:39px}
+  #home .launcher-header-actions #player-hud{max-width:138px}
+}
+@media(max-width:500px){
+  #home .launcher-header-actions{max-width:calc(100vw - 75px)}
+  #home .launcher-header-actions .top-quick-actions{gap:3px}
+  #home .launcher-header-actions .quick-action{width:33px;height:36px}
+  #home .launcher-header-actions #player-hud{max-width:95px}
+  #home #announcement-banner{top:99px}
+}
