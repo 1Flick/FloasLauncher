@@ -107,7 +107,8 @@ function handle(name, action, serial = true) {
 }
 
 function installHandlers() {
-    handle('forum',()=>{openForumWindow();return {ok:true}},false)
+    handle('forum',()=>{openForumWindow('/forum');return {ok:true}},false)
+    handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
     handle('launcher-update-state',launcherState,false)
     handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
     handle('launcher-update-website',async()=>{
@@ -292,8 +293,13 @@ function installHandlers() {
 
 // The forum uses the same HTTPS website inside a separate, sandboxed launcher window.
 // OAuth sessions are isolated from game credentials and other external browsers.
-function openForumWindow(){
-    if(forumWindow&&!forumWindow.isDestroyed()){forumWindow.show();forumWindow.focus();return}
+function openForumWindow(page='/forum'){
+    const destination=['/forum','/community','/community?tab=messages','/community?tab=notifications'].includes(page)?page:'/forum'
+    if(forumWindow&&!forumWindow.isDestroyed()){
+        forumWindow.show();forumWindow.focus()
+        void forumWindow.loadURL('https://floas-smp.squareweb.app'+destination).catch(()=>{})
+        return
+    }
     const origin='https://floas-smp.squareweb.app'
     const allowed=url=>{
         try{
@@ -305,7 +311,7 @@ function openForumWindow(){
         }catch{return false}
     }
     const win=new BrowserWindow({
-        title:'Fórum • FloasSMP',width:1030,height:790,minWidth:760,minHeight:600,
+        title:'Comunidade • FloasSMP',width:1030,height:790,minWidth:760,minHeight:600,
         parent:mainWindow||undefined,modal:false,show:false,autoHideMenuBar:true,
         icon:path.join(assets,'assets','floas-icon.png'),
         webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
@@ -319,7 +325,7 @@ function openForumWindow(){
     win.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
     win.on('closed',()=>{if(forumWindow===win)forumWindow=null})
     win.once('ready-to-show',()=>win.show())
-    void win.loadURL(origin+'/forum').catch(()=>{if(!win.isDestroyed())win.show()})
+    void win.loadURL(origin+destination).catch(()=>{if(!win.isDestroyed())win.show()})
 }
 
 function showLauncher() {
