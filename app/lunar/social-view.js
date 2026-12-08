@@ -9,7 +9,6 @@
  function message(value){status.textContent=value}
  function toggle(open){
   visible=open;rail.hidden=!open
-  $('social-friends-shortcut').setAttribute('aria-expanded',String(open))
   if(open)void refreshFriends()
   else {chat.hidden=true;current=null}
  }
@@ -103,7 +102,6 @@
   }catch(error){$('social-chat-messages').append(node('p','social-chat-help',error.message))}
   finally{send.disabled=false;input.focus()}
  })
- $('social-friends-shortcut').onclick=()=>toggle(!visible)
  $('social-rail-close').onclick=()=>toggle(false)
  $('social-chat-close').onclick=()=>{chat.hidden=true;current=null}
  $('social-refresh').onclick=()=>void refreshFriends()
