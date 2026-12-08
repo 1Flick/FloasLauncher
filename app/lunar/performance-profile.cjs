@@ -7,7 +7,24 @@ const {randomUUID}=require('node:crypto')
 const MODES=new Set(['auto','economy','balanced','high'])
 // Only cosmetic, known-to-be-client-side optional mods may be disabled.
 // Unknown, server-required or dependency mods are NEVER touched.
-const COSMETIC=new Set(['visuality','fallingleaves','falling_leaves','particular','ambientsounds','effective','notenoughanimations','betterthirdperson','entity_model_features','entity_texture_features','3dskinlayers','skinlayers3d','presencefootsteps','dynamiclights','dynamic_lights','sound_physics_remastered'])
+// Preserve performance mods. Other optional, client-only add-ons are removed
+// in Economy mode, unless the online manifest explicitly tags an optimization.
+const OPTIMIZATION=new Set([
+ 'asyncparticles','badoptimizations','culllessleaves','ultraoptimizer',
+ 'immediatelyfast','asynclogger','bocchium','createbetterfps','entityculling',
+ 'fastipping','fastjei','fism','flerovium','flickerfix','floasanimram',
+ 'gbf','gnetum','jeioptimizer','kerria','ixeris','legendaryblockentities',
+ 'lightercitadel','lightspeed','packetfixer','rrls','smart_particles',
+ 'sodiumextras','stop_rendering'
+])
+function shouldDisable(mod,policy){
+ if(mod?.optional!==true || mod.clientOnly!==true)return false
+ if(policy?.performanceClass==='optimization')return false
+ if(policy?.performanceClass==='cosmetic'||policy?.performanceClass==='utility')return true
+ const id=String(policy?.modId||mod.modId||'').toLowerCase()
+ return !OPTIMIZATION.has(id)
+}
+
 const PRESETS={
  economy:{name:'Econômico',ramMiB:5120,renderDistance:6,simulationDistance:5,particles:2,graphicsMode:'fast',entityDistanceScaling:0.75},
  balanced:{name:'Equilibrado',ramMiB:8192,renderDistance:10,simulationDistance:6,particles:1,graphicsMode:'fancy',entityDistanceScaling:1},
@@ -59,37 +76,48 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
  }
  async function apply(instance,{gameOptions,readRuntime,saveRuntime,readMods,toggleMod}){
   const p=await readRaw(),hw=hardware(),effective=p.mode==='auto'?recommend(hw):p.mode,settings=preset(effective,hw.totalMem)
-  const key=path.resolve(instance)
-  if(p.applied[key]===effective)return {applied:false,profile:effective}
+  const key=path.resolve(instance),prior=p.applied[key]
+  const saved=prior&&typeof prior==='object'&&!Array.isArray(prior)?prior:{profile:null,considered:[]}
+  const first=saved.profile!==effective,seen=new Set(Array.isArray(saved.considered)?saved.considered:[])
   const notes=[]
-  const runtime=await readRuntime()
-  // Preserve explicit RAM edits, but allow a later profile change to update a previous automatic value.
-  if(runtime.memoryMiB===p.lastAutoMemoryMiB || p.lastAutoMemoryMiB===null && !(await fs.stat(path.join(dir,'lunar-runtime.json')).catch(()=>null))){
-   if(runtime.memoryMiB!==settings.ramMiB)await saveRuntime({memoryMiB:settings.ramMiB})
-   p.lastAutoMemoryMiB=settings.ramMiB
-  }else notes.push('RAM definida manualmente preservada')
-  await gameOptions(instance,settings)
+  if(first){
+   const runtime=await readRuntime()
+   // Never overwrite manually chosen RAM.
+   if(runtime.memoryMiB===p.lastAutoMemoryMiB ||
+      p.lastAutoMemoryMiB===null && !(await fs.stat(path.join(dir,'lunar-runtime.json')).catch(()=>null))){
+    if(runtime.memoryMiB!==settings.ramMiB)await saveRuntime({memoryMiB:settings.ramMiB})
+    p.lastAutoMemoryMiB=settings.ramMiB
+   }else notes.push('RAM manual preservada')
+   await gameOptions(instance,settings)
+  }
   const current=await readMods(instance)
-  let remotelyTagged=new Map()
-  try{remotelyTagged=(await require('./pack-install.cjs').filePack.ledger(instance)).policies}catch{}
-  if(Array.isArray(current?.mods)){
+  if(current?.error)throw Error('Não foi possível validar os mods antes de otimizar.')
+  let policies=new Map()
+  try{policies=(await require('./pack-install.cjs').filePack.ledger(instance)).policies}catch{}
+  let changed=0
+  if(Array.isArray(current?.mods)&&effective==='economy'){
    for(const mod of current.mods){
-    const modId=typeof mod.modId==='string'?mod.modId.toLowerCase():String(mod.filename||'').toLowerCase().split(/[-_ +](?=(?:mc|v)?\d|forge|fabric)/)[0].replace(/[-+]/g,'_')
-    const policy=remotelyTagged.get('mods/'+mod.filename)
-    const approvedBySite=policy?.performanceClass==='cosmetic'&&policy?.performanceCost==='high'
-    const safe=mod.optional===true&&mod.clientOnly===true&&(approvedBySite||COSMETIC.has(modId)||[...COSMETIC].some(id=>String(mod.filename||'').toLowerCase().startsWith(id.replaceAll('_','-')+'-')))
-    if(!safe)continue
-    // Economy removes optional eye candy. Other profiles leave manual choices alone.
-    if(effective==='economy'&&mod.enabled){
-     const result=await toggleMod(instance,mod.id,false,async()=>false)
-     if(result?.error)notes.push('Não foi possível desativar '+mod.name)
+    // Never touch required, unverified or non-client add-ons, even in Economy.
+    const policy=policies.get('mods/'+mod.filename)
+    if(!shouldDisable(mod,policy))continue
+    const identity=mod.id
+    if(!first&&seen.has(identity))continue // manual overrides win after first pass
+    seen.add(identity)
+    if(mod.enabled){
+     const result=await toggleMod(instance,identity,false,async()=>false)
+     if(result?.error)notes.push('Não foi possível desativar '+mod.name+': '+result.error)
+     else changed++
     }
    }
   }
-  p.applied[key]=effective
-  await saveRaw(p)
-  return {applied:true,profile:effective,notes}
+  const next={profile:effective,considered:effective==='economy'?[...seen]:[]}
+  if(first||changed||JSON.stringify(next)!==JSON.stringify(saved)){
+   p.applied[key]=next
+   await saveRaw(p)
+  }
+  return {applied:first||changed>0,changedMods:changed,profile:effective,notes}
  }
+
  return {read,set,apply}
 }
-module.exports={createPerformanceProfile,recommend,preset,PRESETS,COSMETIC}
+module.exports={createPerformanceProfile,recommend,preset,PRESETS,OPTIMIZATION,shouldDisable}
