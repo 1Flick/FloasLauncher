@@ -11,7 +11,7 @@ function validate(doc){
    typeof item.content==='string'&&item.content.length<=4000&&
    typeof item.author==='string'&&item.author.length<=120&&
    Number.isFinite(Date.parse(item.createdAt))&&Number.isFinite(Date.parse(item.bannerUntil))
- ).map(x=>({id:x.id,title:x.title,content:x.content,author:x.author,createdAt:x.createdAt,bannerUntil:x.bannerUntil}))
+ ).map(x=>({id:x.id,title:x.title,content:x.content,author:x.author,createdAt:x.createdAt,bannerUntil:x.bannerUntil,color:typeof x.color==='string'&&/^#[0-9a-fA-F]{6}$/.test(x.color)?x.color.toLowerCase():'#b9a0ef'}))
 }
 function createAnnouncementClient(dir,{fetchImpl=fetch,now=Date.now}={}){
  const file=path.join(dir,'launcher-announcements-cache.json'),readFile=path.join(dir,'launcher-announcements-read.json')
@@ -53,7 +53,7 @@ function createAnnouncementClient(dir,{fetchImpl=fetch,now=Date.now}={}){
    const incoming=validate(JSON.parse(text))
    // Server always returns newest first; local cache also retains older announcements
    // beyond the latest server page. They never disappear from history.
-   const byId=new Map([...incoming,...memory,...await readLocal()].map(a=>[a.id,a]))
+   const byId=new Map([...await readLocal(),...memory,...incoming].map(a=>[a.id,a]))
    memory=[...byId.values()].sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)).slice(0,500)
    await write(file,{format:1,announcements:memory})
   }catch{/* Remain useful offline. */}

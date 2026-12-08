@@ -225,3 +225,11 @@ body{background:#101122;color:var(--ink)}
 }
 @media(max-width:950px){#home #announcement-banner{min-height:81px;padding:11px 14px;gap:10px}#home #announcement-banner .announcement-glyph{flex-basis:38px;width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){#home #announcement-banner .announcement-petals i{animation:none}}
+
+/* Staff-selected announcement accent, distinct from volume controls. */
+#home #announcement-banner{border-left-color:var(--notice-accent,#b9a0ef)}
+#home #announcement-banner .announcement-glyph{border-color:var(--notice-accent,#b9a0ef)}
+#home #announcement-banner .announcement-glyph .ico{color:var(--notice-accent,#b9a0ef);stroke:var(--notice-accent,#b9a0ef)}
+#home #announcement-banner .announcement-kicker{color:var(--notice-accent,#b9a0ef)}
+#announcements-list .news-card{border-left:3px solid var(--notice-accent,#b9a0ef)}
+#announcements-list .news-card-head strong{color:var(--notice-accent,#b9a0ef)}

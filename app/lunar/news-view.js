@@ -45,6 +45,7 @@ function renderAnn(){
  feed.replaceChildren()
  for(const a of newsState.announcements){
   const el=article(a.title,a.content,a.createdAt,a.unread?'news-unread':'')
+  el.style.setProperty('--notice-accent',/^#[0-9a-fA-F]{6}$/.test(a.color||'')?a.color:'#b9a0ef')
   const foot=create('div','news-footer')
   foot.append(create('small','',a.author||'Staff Floas'))
   if(a.bannerActive)foot.append(create('small','news-active','Em destaque'))
@@ -104,6 +105,7 @@ function banner(){
  if(live){
   newsEl('announcement-banner-title').textContent=live.title
   newsEl('announcement-banner-content').textContent=live.content.slice(0,230)
+  banner.style.setProperty('--notice-accent',/^#[0-9a-fA-F]{6}$/.test(live.color||'')?live.color:'#b9a0ef')
   banner.setAttribute('aria-label','Anúncio da equipe: '+live.title+'. Abrir comunicado completo.')
  }
  const unread=newsState.announcements.filter(a=>a.unread).length+newsState.packs.filter(p=>!newsState.readPack.has(p.id)).length+newsState.communityUnread
@@ -144,10 +146,18 @@ window.addEventListener('floas:news-open',async e=>{
 newsEl('announcements-refresh').addEventListener('click',()=>fetchNews({network:true}))
 if(newsAPI?.onNewsChanged)newsAPI.onNewsChanged(()=>fetchNews())
 if(newsAPI){
- fetchNews()
- // Staff announcements can appear on an already-open launcher without restarting.
+ // Check the server immediately: cached announcements alone can hide new staff notices.
+ void fetchNews({network:true})
  void refreshCommunityBadge()
- setInterval(()=>{if(!document.hidden)fetchNews({network:true})},120000)
+ // A lightweight 10-second poll keeps the banner current without opening Anúncios.
+ let refreshPending=false
+ async function checkNewAnnouncements(){
+  if(refreshPending||document.hidden)return
+  refreshPending=true
+  try{await fetchNews({network:true})}finally{refreshPending=false}
+ }
+ setInterval(()=>void checkNewAnnouncements(),10000)
+ window.addEventListener('focus',()=>void checkNewAnnouncements())
  setInterval(()=>{if(!document.hidden)void refreshCommunityBadge()},30000)
  window.addEventListener('focus',()=>void refreshCommunityBadge())
 }

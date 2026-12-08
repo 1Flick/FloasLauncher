@@ -41,3 +41,16 @@ test('announcements keep old messages, expire banner and keep read choices',asyn
  assert.equal((await createAnnouncementClient(dir,{fetchImpl,now}).get()).announcements[0].unread,false)
  assert.equal(validate({format:1,announcements:rows}).length,1)
 })
+
+test('staff colors are validated, cached and refreshed without stale overwrites',async t=>{
+ const dir=await fixture(t),id='01234567-89ab-cdef-0123-456789abcdef'
+ const row={id,title:'Servidor',content:'Bem-vindos',author:'Equipe',createdAt:'2026-12-08T10:00:00Z',bannerUntil:'2026-12-09T10:00:00Z'}
+ let color='#e99494'
+ const fetchImpl=async()=>({ok:true,headers:{get:()=>null},text:async()=>JSON.stringify({format:1,announcements:[{...row,color}]})})
+ const service=createAnnouncementClient(dir,{fetchImpl})
+ assert.equal((await service.refresh()).announcements[0].color,'#e99494')
+ color='#85d8b5'
+ assert.equal((await service.refresh()).announcements[0].color,'#85d8b5')
+ assert.equal((await createAnnouncementClient(dir,{fetchImpl}).get()).announcements[0].color,'#85d8b5')
+ assert.equal(validate({format:1,announcements:[{...row,color:'invalid'}]})[0].color,'#b9a0ef')
+})
