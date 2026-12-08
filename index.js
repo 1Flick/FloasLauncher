@@ -300,7 +300,7 @@ function openForumWindow(){
             const parsed=new URL(url)
             return parsed.protocol==='https:'&&(
                 parsed.origin===origin||
-                parsed.hostname==='discord.com'&&parsed.pathname.startsWith('/oauth2/authorize')
+                parsed.origin==='https://discord.com'||parsed.origin==='https://discordapp.com'
             )
         }catch{return false}
     }
