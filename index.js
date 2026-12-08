@@ -421,7 +421,7 @@ else {
         runMarker=path.join(userDir(),'lunar-running.json')
         await pickOldRun()
         try {selectedPath = await detectInstance()} catch {selectedPath=null}
-        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId, lunarFetch:async()=>{throw Error('Serviço de contas anterior desativado.')},
+        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId, lunarFetch:fetch,
             nativeTransport: request=>authorizeNative({...request,parent:mainWindow}),
             onChange: value => {
                 if(launchAbort&&launchAccount){
