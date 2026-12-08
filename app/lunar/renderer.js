@@ -733,6 +733,8 @@ $('save-performance').addEventListener('click',async()=>{
     try{
         const result=await api.setPerformance($('performance-profile').value)
         showNotice(result.message||'Perfil salvo.',!result.ok)
+        if(result.ok&&api?.getState){const next=await api.getState();applyState(next)}
+        await readRuntime()
         await readPerformance()
     }catch(e){showNotice(e.message||'Não foi possível salvar o perfil.',true)}
     finally{performanceBusy=false;$('save-performance').disabled=false}
