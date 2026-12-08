@@ -5,7 +5,12 @@ const newsDate=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year
 function relativeTime(raw){
  const d=new Date(raw),ms=d.getTime()
  if(!Number.isFinite(ms))return 'data indisponível'
- const days=Math.floor(Math.max(0,Date.now()-ms)/86400000)
+ const calendar=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'})
+ const dateKey=value=>{
+  const parts=Object.fromEntries(calendar.formatToParts(value).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]))
+  return Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day))
+ }
+ const days=Math.floor(Math.max(0,dateKey(new Date())-dateKey(d))/86400000)
  if(days===0)return 'hoje';if(days===1)return 'ontem';if(days===2)return 'anteontem'
  if(days<30)return 'há '+days+' dias'
  const months=Math.floor(days/30)
