@@ -29,6 +29,18 @@ contextBridge.exposeInMainWorld('lunar', {
         ipcRenderer.on('lunar:account-changed',listener)
         return () => ipcRenderer.removeListener('lunar:account-changed', listener)
     },
+    packNews:()=>ipcRenderer.invoke('lunar:pack-news'),
+    markPackNewsRead:ids=>ipcRenderer.invoke('lunar:pack-news-mark-read',ids),
+    announcements:()=>ipcRenderer.invoke('lunar:announcements'),
+    refreshAnnouncements:()=>ipcRenderer.invoke('lunar:announcements-refresh'),
+    markAnnouncementsRead:ids=>ipcRenderer.invoke('lunar:announcements-read',ids),
+    onNewsChanged:fn=>{
+        if(typeof fn!=='function')return ()=>{}
+        const listener=()=>fn()
+        ipcRenderer.on('lunar:pack-news-changed',listener)
+        ipcRenderer.on('lunar:announcements-changed',listener)
+        return ()=>{ipcRenderer.removeListener('lunar:pack-news-changed',listener);ipcRenderer.removeListener('lunar:announcements-changed',listener)}
+    },
     gameSettings: () => ipcRenderer.invoke('lunar:game-options'),
     saveGameSettings: values => ipcRenderer.invoke('lunar:save-game-options',values),
     openFolder: kind => ipcRenderer.invoke('lunar:folder',kind),
