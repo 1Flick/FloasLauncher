@@ -2,6 +2,8 @@
 const { contextBridge, ipcRenderer } = require('electron')
 contextBridge.exposeInMainWorld('lunar', {
     openForum: () => ipcRenderer.invoke('lunar:forum'),
+    closeForum: () => ipcRenderer.invoke('lunar:forum-close'),
+    onForumState: fn => {if(typeof fn!=='function')return ()=>{};const listen=(_e,value)=>fn(value);ipcRenderer.on('floas:forum-state',listen);return ()=>ipcRenderer.removeListener('floas:forum-state',listen)},
     openCommunity: (tab='friends') => ipcRenderer.invoke('lunar:community', tab),
     communityUnread: () => ipcRenderer.invoke('lunar:community-unread'),
     socialApi: (action,friendId=null,payload=null) => ipcRenderer.invoke('lunar:social-api',action,friendId,payload),
