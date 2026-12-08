@@ -101,7 +101,11 @@ function banner(){
  const live=newsState.announcements.find(a=>Date.parse(a.bannerUntil)>Date.now())
  const banner=newsEl('announcement-banner')
  banner.hidden=!live
- if(live)newsEl('announcement-banner-content').textContent=live.title+' · '+live.content.slice(0,160)
+ if(live){
+  newsEl('announcement-banner-title').textContent=live.title
+  newsEl('announcement-banner-content').textContent=live.content.slice(0,230)
+  banner.setAttribute('aria-label','Anúncio da equipe: '+live.title+'. Abrir comunicado completo.')
+ }
  const unread=newsState.announcements.filter(a=>a.unread).length+newsState.packs.filter(p=>!newsState.readPack.has(p.id)).length+newsState.communityUnread
  newsEl('announcements-badge').textContent=newsState.announcements.some(a=>a.unread)?'●':''
  newsEl('notifications-badge').textContent=unread?String(Math.min(unread,99)):''
