@@ -79,3 +79,32 @@ test('manually saved runtime memory is preserved by auto-configuration',async t=
  assert.equal(saved,false)
  assert.match(r.notes.join(' '),/manual/)
 })
+
+
+test('Economy leaves performance mods enabled and disables cosmetic optional client mods',async t=>{
+ const {dir,instance}=await fixture(t)
+ const service=createPerformanceProfile(dir,{hardware:()=>({totalMem:8*GiB,cpus:Array(8)})})
+ const toggled=[]
+ const rows=[
+ {id:'Punchy.jar',filename:'Punchy.jar',optional:true,clientOnly:true,enabled:true},
+ {id:'Touch.jar',filename:'Touch.jar',optional:true,clientOnly:true,enabled:true},
+ {id:'ImmediatelyFast.jar',filename:'ImmediatelyFast.jar',modId:'immediatelyfast',optional:true,clientOnly:true,enabled:true},
+ {id:'ForgeLib.jar',filename:'ForgeLib.jar',optional:false,clientOnly:true,enabled:true},
+ {id:'ModServer.jar',filename:'ModServer.jar',optional:true,clientOnly:false,enabled:true}
+ ]
+ const ops={gameOptions:async()=>{},readRuntime:async()=>({memoryMiB:4096}),saveRuntime:async()=>{},
+   readMods:async()=>({mods:rows}),toggleMod:async(_instance,id,enabled)=>{
+     toggled.push(id);rows.find(x=>x.id===id).enabled=enabled;return {}
+   }}
+ const first=await service.apply(instance,ops)
+ assert.equal(first.changedMods,2)
+ assert.deepEqual(toggled,['Punchy.jar','Touch.jar'])
+ // A user's manual re-enable must survive future startup scans.
+ rows[0].enabled=true
+ assert.equal((await service.apply(instance,ops)).changedMods,0)
+ assert.deepEqual(toggled,['Punchy.jar','Touch.jar'])
+ // A later newly published cosmetic mod is still detected.
+ rows.push({id:'NewVisual.jar',filename:'NewVisual.jar',optional:true,clientOnly:true,enabled:true})
+ assert.equal((await service.apply(instance,ops)).changedMods,1)
+ assert.deepEqual(toggled,['Punchy.jar','Touch.jar','NewVisual.jar'])
+})
