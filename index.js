@@ -126,10 +126,23 @@ function installHandlers() {
     handle('folder', kind => openFolder(selectedPath,kind,shell))
     handle('runtime', details)
     handle('performance',()=>performanceProfile.read())
+    const applyPerformance=async()=>performanceProfile.apply(selectedPath,{
+        gameOptions:applyPerformanceOptions,
+        readRuntime:()=>prefs.read(),
+        saveRuntime:values=>prefs.save(values),
+        readMods:readState,
+        toggleMod:(profile,id,enabled)=>toggleMod(profile,id,enabled,()=>packs.busy()||busyGame())
+    })
     handle('set-performance',async mode=>{
         if(busyGame()||packs.busy()||runtimeEdit)return {ok:false,message:'Feche o Minecraft ou aguarde a atualização do pack.'}
-        try{return {ok:true,...await performanceProfile.set(mode),message:'Perfil salvo. Será aplicado na próxima abertura do Minecraft.'}}
-        catch(e){return {ok:false,message:e.message||'Não foi possível salvar o perfil.'}}
+        try{
+            const profile=await performanceProfile.set(mode)
+            if(!selectedPath)return {ok:true,...profile,message:'Perfil salvo; instale o modpack para aplicar.'}
+            const applied=await applyPerformance()
+            return {ok:true,...profile,applied,
+                message:applied.notes?.length?applied.notes.join('; '):
+                applied.changedMods+' mods opcionais desativados. Abra Mods para conferir.'}
+        }catch(e){return {ok:false,message:e.message||'Não foi possível aplicar o perfil.'}}
     })
     handle('save-runtime',editRuntime(async values=>{
         if(busyGame())return {ok:false,message:'Feche o Minecraft antes de trocar a memória.'}
