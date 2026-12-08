@@ -1,6 +1,6 @@
 'use strict'
 
-const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage } = require('electron')
+const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage, session } = require('electron')
 const fs = require('node:fs/promises')
 const os = require('node:os')
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
@@ -109,6 +109,17 @@ function handle(name, action, serial = true) {
 function installHandlers() {
     handle('forum',()=>{openForumWindow('/forum');return {ok:true}},false)
     handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
+    handle('community-unread',async()=>{
+        try{
+            const guest=session.fromPartition('persist:floas-forum')
+            const response=await guest.fetch('https://floas-smp.squareweb.app/api/community/notifications',{
+                method:'GET',headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000),cache:'no-store'
+            })
+            if(!response.ok)return 0
+            const result=await response.json()
+            return Number.isSafeInteger(result?.unread)?Math.min(Math.max(0,result.unread),99):0
+        }catch{return 0}
+    },false)
     handle('launcher-update-state',launcherState,false)
     handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
     handle('launcher-update-website',async()=>{
