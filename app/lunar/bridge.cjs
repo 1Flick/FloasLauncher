@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('lunar', {
     openForum: () => ipcRenderer.invoke('lunar:forum'),
     openCommunity: (tab='friends') => ipcRenderer.invoke('lunar:community', tab),
     communityUnread: () => ipcRenderer.invoke('lunar:community-unread'),
+    socialApi: (action,friendId=null,payload=null) => ipcRenderer.invoke('lunar:social-api',action,friendId,payload),
     accountState: () => ipcRenderer.invoke('lunar:account'),
     accountSignIn: (remember=false) => ipcRenderer.invoke('lunar:sign-in',remember===true),
     accountSignOut: () => ipcRenderer.invoke('lunar:sign-out'),
