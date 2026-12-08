@@ -311,7 +311,33 @@ $('play').addEventListener('click', () => {
         showNotice(result?.message || 'Não foi possível iniciar o perfil.', !result?.ok)
     })
 })
-document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.panel, button)))
+const navigation = $('launcher-navigation')
+const navigationShade = $('menu-shade')
+const navigationToggle = $('menu-toggle')
+let navigationOpen = false
+function setNavigation(open) {
+    navigationOpen = Boolean(open)
+    navigation.classList.toggle('is-open', navigationOpen)
+    navigationShade.hidden = !navigationOpen
+    navigation.inert = !navigationOpen
+    navigationToggle.setAttribute('aria-expanded', String(navigationOpen))
+    navigationToggle.setAttribute('aria-label', navigationOpen ? 'Fechar menu' : 'Abrir menu')
+    if (navigationOpen) navigation.querySelector('[data-panel]')?.focus({preventScroll:true})
+    else navigationToggle.focus({preventScroll:true})
+}
+navigationToggle.addEventListener('click', () => setNavigation(!navigationOpen))
+$('menu-close').addEventListener('click', () => setNavigation(false))
+navigationShade.addEventListener('click', () => setNavigation(false))
+window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navigationOpen) {
+        event.preventDefault()
+        setNavigation(false)
+    }
+})
+document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => {
+    if (navigationOpen) setNavigation(false)
+    openPanel(button.dataset.panel, button)
+}))
 document.querySelectorAll('[data-window]').forEach(button => button.addEventListener('click', () => api?.windowAction(button.dataset.window)))
 document.querySelectorAll('[data-choose]').forEach(button => button.addEventListener('click', choose))
 $('panel-close').addEventListener('click', () => $('drawer').close())
