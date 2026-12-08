@@ -61,3 +61,19 @@ dialog[open]{animation:drawer-in .2s ease-out}dialog::backdrop{background:#05090
     .game-options{position:relative;grid-row:2;left:auto;bottom:auto;width:auto;margin:0 17px 16px}
     .start-menu{position:relative;grid-row:3;justify-self:end;right:auto;bottom:auto;margin:0 15px 16px}
 }
+
+/* Navegação Floas: hambúrguer sem fundo e menu deslizante pela esquerda. */
+.menu-toggle{position:absolute;z-index:8;left:20px;top:35px;display:flex;flex-direction:column;justify-content:center;gap:5px;width:45px;height:45px;padding:10px;background:transparent;border:0;border-radius:6px;color:#f7e5bc;-webkit-app-region:no-drag}
+.menu-toggle span{display:block;width:24px;height:2px;border-radius:2px;background:currentColor;box-shadow:0 1px 4px #0009}
+.menu-toggle:hover,.menu-toggle:focus-visible{color:#fff0cb;background:#17222a55}
+.menu-shade{position:fixed;z-index:10;inset:32px 0 0;background:#02070bc2;backdrop-filter:blur(3px)}
+.launcher-navigation{position:fixed;z-index:11;left:0;top:32px;bottom:0;width:min(315px,86vw);display:flex;flex-direction:column;gap:5px;padding:25px 18px;background:linear-gradient(155deg,#202b36,#10171f 75%);border-right:1px solid #b49a6755;box-shadow:14px 0 42px #0009;transform:translateX(-110%);visibility:hidden;transition:transform .24s ease,visibility .24s}
+.launcher-navigation.is-open{transform:translateX(0);visibility:visible}
+.navigation-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;padding:0 8px 15px;border-bottom:1px solid #b4a17a55;letter-spacing:2px;color:#f3d48e}
+.navigation-brand button{font-size:28px;line-height:1;color:#e2e7ec}
+.launcher-navigation>[data-panel]{display:flex;align-items:center;gap:15px;min-height:49px;padding:0 15px;text-align:left;font-size:14px;font-weight:600;border-radius:5px;color:#e6ecf2}
+.launcher-navigation>[data-panel] .ico{width:19px;height:19px;color:#e0bf76}
+.launcher-navigation>[data-panel]:hover,.launcher-navigation>[data-panel]:focus-visible{background:#ffffff18;color:white}
+#player-hud{top:42px;right:clamp(120px,13vw,190px);max-width:min(270px,31vw);z-index:3}
+@media(max-width:730px){#player-hud{right:124px;top:40px;max-width:200px}.menu-toggle{left:8px;top:33px}}
+@media(prefers-reduced-motion:reduce){.launcher-navigation{transition:none}}
