@@ -133,3 +133,46 @@ body{background:#101122;color:var(--ink)}
  .update-center-orbit,.update-center-spark,#update-center-fill::after,.update-center-track.indeterminate #update-center-fill{animation:none}
  #update-center-fill{transition:none}
 }
+
+/* FloasSMP · compact top navigation and game launcher menu */
+#home .top-quick-actions{position:absolute;z-index:13;top:48px;right:clamp(24px,4vw,55px);display:flex;gap:9px;align-items:center;-webkit-app-region:no-drag}
+.top-quick-actions .quick-action{position:relative;display:grid;place-items:center;width:46px;height:44px;padding:0;background:linear-gradient(145deg,#25223bed,#151729f0);border:1px solid #8d84ad91;border-radius:11px;color:#eee6ff;box-shadow:0 10px 30px #0006,inset 0 1px #ffffff17;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.top-quick-actions .quick-action:hover,.top-quick-actions .quick-action:focus-visible{background:#413656;border-color:#c1ade7;transform:translateY(-2px)}
+.top-quick-actions .quick-action .ico{width:21px;height:21px;stroke:#d4c5fa}
+.top-quick-actions .quick-action b{position:absolute;right:-5px;top:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#c6a4ff;color:#21172c;display:grid;place-items:center;font:800 10px/1 system-ui;box-shadow:0 1px 8px #0e0920}
+.top-quick-actions .quick-action b:empty,.top-quick-actions .quick-action b[data-empty]{display:none}
+#home #announcement-banner{position:absolute;z-index:12;left:50%;top:46px;transform:translateX(-50%);width:min(625px,53vw);max-width:none;min-width:0;min-height:70px;display:flex;gap:16px;align-items:center;justify-content:flex-start;text-align:left;padding:12px 17px;border:1px solid #675675;border-left:3px solid #c1a2ef;border-radius:12px;background:linear-gradient(110deg,#191522ed,#191729f0 67%,#231c37ee);color:#f4edff;box-shadow:0 12px 38px #080510bd,inset 0 1px #f5edff16;backdrop-filter:blur(14px);font-family:system-ui,Segoe UI,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+#home #announcement-banner[hidden]{display:none}
+#home #announcement-banner:hover{border-color:#b8a4d4;background:linear-gradient(110deg,#292038f4,#27203cf6)}
+.announcement-glyph{flex:0 0 42px;width:42px;height:42px;border:1px solid #b59adb66;border-radius:12px;display:grid;place-items:center;background:#4b3b6b70;box-shadow:inset 0 1px #ffffff20}
+.announcement-glyph .ico{width:22px;height:22px;color:#e4d1ff;stroke:#e4d1ff}
+.announcement-copy{display:block;min-width:0;flex:1}
+.announcement-kicker{display:block;font:750 10px/1.4 system-ui;letter-spacing:.17em;color:#bea9eb;margin-bottom:5px}
+#home #announcement-banner #announcement-banner-content{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#f8f4ff;font:500 13px/1.42 system-ui,Segoe UI,sans-serif;letter-spacing:.005em}
+.announcement-expand{opacity:.7;flex-shrink:0;color:#d8c4fc}.announcement-expand .ico{height:17px;width:17px}
+.launcher-menu-anchor{position:absolute;z-index:14;left:clamp(24px,4.7vw,78px);bottom:clamp(94px,14vh,146px);width:350px;max-width:calc(100vw - 48px)}
+.launcher-menu-toggle{display:flex;align-items:center;justify-content:center;gap:11px;height:48px;min-width:126px;padding:10px 17px;border:1px solid #ab93ce9c;border-radius:10px;background:linear-gradient(145deg,#28213ce8,#17182bee);color:#f0e8ff;font:700 13px/1 system-ui,Segoe UI,sans-serif;box-shadow:0 10px 35px #0008,inset 0 1px #ffffff28;cursor:pointer;transition:background .18s,border-color .18s}
+.launcher-menu-toggle:hover,.launcher-menu-toggle[aria-expanded=true]{background:#403451;border-color:#cab2eb}
+.launcher-menu-toggle .ico{width:23px;height:23px;stroke:#dec7ff}
+#home #launcher-menu{position:absolute;z-index:3;left:0;bottom:59px;top:auto;width:min(350px,calc(100vw - 48px));max-height:min(64vh,500px);overflow:auto;display:block;padding:19px 19px 21px;margin:0;border:1px solid #74648ea8;border-radius:15px;background:linear-gradient(140deg,#252039fa,#161628fa);box-shadow:0 18px 58px #03030cc7,inset 0 1px #ffffff20;backdrop-filter:blur(15px)}
+#home #launcher-menu[hidden]{display:none}
+#launcher-menu .season-line{color:#bbb1ed;font-size:9px}
+#launcher-menu h2{font:500 27px/1.2 Georgia,serif;color:#f5eeff;margin:9px 0 16px}
+#launcher-menu .option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#launcher-menu .game-option{min-height:45px;background:#2d2845ca;border:1px solid #776b9d80;border-radius:8px;box-shadow:none;padding:8px 9px;font:550 12px/1.2 system-ui}
+#launcher-menu .game-option:hover{background:#4b3b67;border-color:#c9aeea}
+#launcher-menu .game-option .ico{width:18px;height:18px}
+#launcher-menu .game-option b{margin-left:auto}
+@media(max-width:950px){
+ #home #announcement-banner{width:min(480px,52vw);min-height:64px}
+ .announcement-glyph{flex-basis:34px;width:34px;height:34px}
+ #home .top-quick-actions{right:14px;gap:5px}
+ .top-quick-actions .quick-action{width:37px;height:37px}
+}
+@media(max-width:650px){
+ #home #announcement-banner{top:89px;width:calc(100vw - 32px);max-width:none;min-height:64px}
+ #home .top-quick-actions{top:42px;right:17px}
+ .launcher-menu-anchor{left:17px;bottom:100px;width:280px}
+ #home #launcher-menu{max-height:56vh}
+}
+@media(prefers-reduced-motion:reduce){.top-quick-actions .quick-action,.launcher-menu-toggle{transition:none}}
