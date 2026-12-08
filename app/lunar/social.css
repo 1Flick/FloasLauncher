@@ -1,0 +1,36 @@
+
+/* Friends and chat live inside the launcher, never in an Electron popup. */
+.social-rail{position:absolute;z-index:27;right:0;top:34px;bottom:0;width:min(285px,36vw);background:linear-gradient(160deg,#211b35fa,#131325fc);border-left:1px solid #9885bb;box-shadow:-10px 0 45px #0009;display:flex;flex-direction:column;padding:16px 12px;gap:12px}
+.social-rail[hidden],.social-chat[hidden]{display:none!important}
+.social-rail-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #84729e55;padding:5px 5px 13px}
+.social-rail-head strong{font-size:17px;display:block}.social-rail-head small{display:block;font-size:11px;color:#c6b8df;margin-top:4px}
+.social-rail-head button,.social-chat header button{font-size:27px;background:none;border:0;color:#f4eaff;cursor:pointer}
+.social-rail-status,.social-pending{font-size:11px;color:#bcb4d3;line-height:1.45;padding:0 5px}
+.social-friends-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.social-friend-entry{display:flex;align-items:center;gap:10px;background:#ffffff08;border:1px solid transparent;border-radius:9px;padding:9px 6px;text-align:left;color:#eee7fc;cursor:pointer}
+.social-friend-entry:hover{background:#ffffff16;border-color:#7d6a9c}
+.social-rail-avatar{height:35px;width:35px;border-radius:50%;object-fit:cover;background:#322947;flex-shrink:0}
+.social-friend-name{min-width:0}.social-friend-name strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.social-friend-name small{display:block;font-size:10px;color:#9dceaa;margin-top:4px}
+.social-rail-foot{display:flex;gap:6px}.social-rail-foot button,.social-login{padding:8px 10px;font-size:11px;background:#463658;border:1px solid #8d73ac;border-radius:7px;color:#f3e9ff;cursor:pointer}
+.social-chat{position:absolute;z-index:28;right:min(300px,37vw);bottom:15px;width:min(355px,42vw);height:min(425px,65vh);background:#1c192efc;border:1px solid #9783ba;border-radius:11px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 50px #000b}
+.social-chat header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:#302644;border-bottom:1px solid #685785}
+.social-chat header strong{font-size:14px;display:block}.social-chat header small{font-size:10px;color:#beb2d7;display:block;margin-top:4px}
+.social-chat-messages{flex:1;overflow:auto;padding:15px 11px;display:flex;flex-direction:column;gap:8px}
+.social-chat-bubble{max-width:85%;align-self:flex-start;padding:9px 12px;border-radius:11px;background:#34304c;color:#f9f6ff;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.social-chat-bubble.mine{align-self:flex-end;background:#66508b}
+.social-chat-help{font-size:11px;color:#edd7c4}
+#social-chat-form{display:flex;align-items:flex-end;gap:7px;padding:9px;background:#24203b;border-top:1px solid #64517f}
+#social-chat-input{flex:1;min-width:0;resize:none;background:#151326;border:1px solid #665782;border-radius:7px;color:#fff;padding:9px;font-size:12px}
+#social-chat-form button{border:1px solid #b49adc;background:#7354a3;color:#fff;border-radius:7px;padding:9px;cursor:pointer}
+@media(max-width:900px){.social-rail{width:265px}.social-chat{right:275px;width:295px}}
+@media(max-width:650px){.social-rail{width:75vw}.social-chat{right:12px;bottom:12px;width:min(350px,calc(100vw - 24px));height:55vh}}
+
+/* The forum web contents occupy the home view, with a persistent native back strip. */
+.forum-navigation{position:absolute;z-index:80;top:34px;left:0;right:0;height:45px;display:flex;align-items:center;gap:20px;padding:0 19px;background:linear-gradient(110deg,#1d1733,#252040);border-bottom:1px solid #8771a6;color:#f9f4ff}
+.forum-navigation[hidden]{display:none!important}
+.forum-navigation button{height:32px;padding:0 13px;border:1px solid #9475bd;border-radius:7px;background:#49355f;color:#fff;font-size:12px;font-weight:650;cursor:pointer}
+.forum-navigation button:hover{background:#6a4d89}
+.forum-navigation strong{font-size:13px;letter-spacing:.5px}
+body.forum-mode #home > :not(.scene):not(.native-bar):not(.forum-navigation){visibility:hidden!important;pointer-events:none!important}
+body.forum-mode #home > .native-bar{z-index:81}
+body.forum-mode .forum-navigation{visibility:visible!important;pointer-events:auto!important}

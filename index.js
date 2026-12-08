@@ -1,6 +1,6 @@
 'use strict'
 
-const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage, session } = require('electron')
+const { app, BrowserWindow, WebContentsView, dialog, ipcMain, shell, clipboard, safeStorage, session } = require('electron')
 const fs = require('node:fs/promises')
 const os = require('node:os')
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
@@ -26,7 +26,7 @@ const { createAnnouncementClient } = require('./app/lunar/announcements.cjs')
 const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
 const empty = () => ({ instance: null, mods: [] })
-let mainWindow, forumWindow, selectedPath, packs, accounts, accountBoot
+let mainWindow, forumWindow, embeddedForumView, selectedPath, packs, accounts, accountBoot
 let launcherUpdater, launcherRestart
 const launcherUnavailable=()=>({phase:'unavailable',version:null,percent:null,message:'A atualização automática não está disponível nesta cópia do launcher.'})
 function launcherState(){return launcherUpdater?.state() || launcherUnavailable()}
@@ -107,8 +107,33 @@ function handle(name, action, serial = true) {
 }
 
 function installHandlers() {
-    handle('forum',()=>{openForumWindow('/forum');return {ok:true}},false)
-    handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
+    handle('forum',()=>{showEmbeddedForum('/forum');return {ok:true}},false)
+    handle('forum-close',()=>{hideEmbeddedForum();return {ok:true}},false)
+    handle('community',tab=>{showEmbeddedForum(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community?tab=friends');return {ok:true}},false)
+    // Native social panel shares the dedicated Discord website session, never Minecraft tokens.
+    handle('social-api',async(action,friendId,payload)=>{
+        const validId=id=>typeof id==='string'&&/^[0-9]{17,20}$/.test(id)
+        let endpoint,method='GET',body
+        if(action==='me')endpoint='/api/community/me'
+        else if(action==='friends')endpoint='/api/community/me'
+        else if(action==='chat'&&validId(friendId))endpoint='/api/community/messages/'+friendId
+        else if(action==='send'&&validId(friendId)&&typeof payload==='string'&&payload.trim().length>0&&payload.length<=1800){
+            endpoint='/api/community/messages/'+friendId;method='POST';body=JSON.stringify({body:payload})
+        }else return {ok:false,error:'Operação não permitida.'}
+        try{
+            const guest=session.fromPartition('persist:floas-forum')
+            const response=await guest.fetch('https://floas-smp.squareweb.app'+endpoint,{
+                method,headers:{Accept:'application/json',...(body?{'Content-Type':'application/json',Origin:'https://floas-smp.squareweb.app'}:{})},
+                ...(body?{body}:{}),cache:'no-store',signal:AbortSignal.timeout(7500)
+            })
+            if(response.status===401)return {ok:false,loginRequired:true,error:'Conecte sua conta Discord para usar os amigos.'}
+            if(!response.ok)return {ok:false,error:'Não foi possível consultar a comunidade ('+response.status+').'}
+            const result=await response.json()
+            if(action==='me'||action==='friends')return {ok:true,user:result.user, friends:Array.isArray(result.friends)?result.friends.slice(0,150):[],unread:result.unread||0}
+            if(action==='chat')return {ok:true,messages:Array.isArray(result.messages)?result.messages.slice(-50):[]}
+            return {ok:result.ok===true}
+        }catch{return {ok:false,error:'Comunidade indisponível. Confira a conexão.'}}
+    },false)
     handle('community-unread',async()=>{
         try{
             const guest=session.fromPartition('persist:floas-forum')
@@ -302,6 +327,42 @@ function installHandlers() {
 }
 
 
+// Website is rendered in an isolated view inside the launcher, below the native titlebar.
+// Keeping a dedicated partition preserves Discord login without exposing Minecraft credentials.
+function embeddedForumBounds(){
+    if(!mainWindow || !embeddedForumView)return
+    const [width,height]=mainWindow.getContentSize()
+    embeddedForumView.setBounds({x:0,y:79,width:Math.max(1,width),height:Math.max(1,height-79)})
+}
+function hideEmbeddedForum(){
+    if(!mainWindow || mainWindow.isDestroyed())return
+    if(embeddedForumView)try{mainWindow.contentView.removeChildView(embeddedForumView)}catch{}
+    mainWindow.webContents.send('floas:forum-state',false)
+}
+function showEmbeddedForum(destination='/forum'){
+    if(!mainWindow || mainWindow.isDestroyed())return
+    const origin='https://floas-smp.squareweb.app'
+    if(!embeddedForumView){
+        const view=new WebContentsView({webPreferences:{
+            sandbox:true,contextIsolation:true,nodeIntegration:false,webviewTag:false,
+            partition:'persist:floas-forum'
+        }})
+        embeddedForumView=view
+        view.setBackgroundColor('#141121')
+        const allowed=url=>{try{
+            const u=new URL(url)
+            return u.protocol==='https:'&&[origin,'https://discord.com','https://discordapp.com'].includes(u.origin)
+        }catch{return false}}
+        view.webContents.setWindowOpenHandler(()=>({action:'deny'}))
+        view.webContents.on('will-navigate',(event,url)=>{if(!allowed(url))event.preventDefault()})
+        view.webContents.on('will-redirect',(event,url)=>{if(!allowed(url))event.preventDefault()})
+        view.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
+    }
+    if(!mainWindow.contentView.children.includes(embeddedForumView))mainWindow.contentView.addChildView(embeddedForumView)
+    embeddedForumBounds()
+    mainWindow.webContents.send('floas:forum-state',true)
+    void embeddedForumView.webContents.loadURL(origin+destination).catch(()=>{})
+}
 // The forum uses the same HTTPS website inside a separate, sandboxed launcher window.
 // OAuth sessions are isolated from game credentials and other external browsers.
 function openForumWindow(page='/forum'){
@@ -351,6 +412,7 @@ function showLauncher() {
     })
     mainWindow = win
     win.removeMenu()
+    win.on('resize',embeddedForumBounds)
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
     win.webContents.on('will-navigate', event => event.preventDefault())
     // The login belongs to this document, not to a restored/reloaded renderer.
@@ -381,7 +443,7 @@ function showLauncher() {
             void packs.settled().finally(() => { closingAfterInstall = false; if (!win.isDestroyed()) win.close() })
         }
     })
-    win.on('closed', () => { if (mainWindow === win){mainWindow=null;accounts.lockLocalSession()} })
+    win.on('closed', () => { if (mainWindow === win){mainWindow=null;accounts.lockLocalSession();if(embeddedForumView){embeddedForumView.webContents.close();embeddedForumView=null}} })
     win.loadFile(page)
 }
 
