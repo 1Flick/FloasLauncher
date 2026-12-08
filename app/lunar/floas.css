@@ -240,3 +240,84 @@ body{background:#101122;color:var(--ink)}
 #home #announcement-banner[data-new-notice="true"]{animation:floas-notice-appear .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes floas-notice-appear{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){#home #announcement-banner[data-new-notice="true"]{animation:none}}
+
+
+/* Floas launcher: slide-out navigation and collision-free header (Dec 2026). */
+#home .launcher-header-actions{
+  position:absolute;z-index:16;top:52px;right:clamp(18px,4.5vw,70px);
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  max-width:calc(100vw - 90px);-webkit-app-region:no-drag;
+}
+#home .launcher-header-actions .top-quick-actions{
+  position:static;inset:auto;display:flex;align-items:center;gap:8px;flex:none;
+}
+#home .launcher-header-actions #player-hud{
+  position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;
+  height:45px;max-width:clamp(130px,17.5vw,216px);
+  min-width:0;flex:0 1 auto;margin:0;padding:5px 8px;
+}
+#home .launcher-header-actions #player-hud strong{max-width:145px;font-size:12px}
+#home #announcement-banner{
+  left:clamp(175px,18vw,225px);top:50px;transform:none;
+  width:clamp(280px,calc(100vw - 615px),625px);
+}
+#home #launcher-menu-backdrop{
+  position:absolute;z-index:28;inset:38px 0 0;
+  background:rgba(5,4,18,.58);backdrop-filter:blur(3px);
+  opacity:1;cursor:pointer;
+}
+#home #launcher-menu-backdrop[hidden]{display:none}
+#home .launcher-menu-anchor{
+  position:absolute;z-index:30;left:0;top:38px;right:auto;bottom:auto;
+  width:0;height:0;max-width:none;pointer-events:none;
+}
+#home .launcher-menu-toggle{
+  position:absolute;z-index:32;left:18px;top:7px;
+  display:grid;place-items:center;width:43px;height:43px;min-width:0;
+  padding:0;margin:0;border:0;border-radius:7px;background:transparent;
+  color:#f8f3ff;box-shadow:none;pointer-events:auto;
+}
+#home .launcher-menu-toggle:hover,#home .launcher-menu-toggle[aria-expanded="true"]{
+  background:rgba(161,133,204,.18);border:0;
+}
+#home .launcher-menu-toggle .ico{width:27px;height:27px;stroke:#f6edff}
+#home #launcher-menu{
+  position:absolute;left:0;top:0;bottom:auto;right:auto;margin:0;
+  height:calc(100vh - 38px);max-height:none;max-width:none;
+  width:min(340px,88vw);box-sizing:border-box;
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:65px 22px 28px;border:0;border-right:1px solid #81709ea8;
+  border-radius:0 14px 14px 0;
+  background:linear-gradient(155deg,#211c35f8 0%,#151326fb 70%,#100e20fd);
+  box-shadow:18px 0 45px #03020b9a;
+  backdrop-filter:blur(22px);
+  transform:translateX(-105%);opacity:0;visibility:hidden;
+  pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .24s,visibility .3s;
+  display:block;
+}
+#home #launcher-menu.is-open{
+  transform:translateX(0);opacity:1;visibility:visible;pointer-events:auto;
+}
+#home #launcher-menu .option-grid{display:grid;grid-template-columns:1fr;gap:9px}
+#home #launcher-menu .game-option{min-height:49px;padding:11px 13px;font-size:13px;text-align:left}
+#home #launcher-menu h2{margin-top:10px}
+#home #launcher-menu[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:950px){
+  #home .launcher-header-actions{right:15px;gap:8px}
+  #home .launcher-header-actions .top-quick-actions{gap:5px}
+  #home .launcher-header-actions #player-hud{max-width:160px}
+  #home #announcement-banner{left:180px;width:clamp(230px,calc(100vw - 565px),480px)}
+}
+@media(max-width:720px){
+  #home .launcher-header-actions{top:44px;right:13px;gap:6px;max-width:calc(100vw - 78px)}
+  #home .launcher-header-actions #player-hud{max-width:120px;padding:4px}
+  #home .launcher-header-actions #player-hud .avatar-pixel{width:28px;height:28px}
+  #home .launcher-header-actions #player-hud small{display:none}
+  #home .launcher-header-actions #player-hud strong{font-size:11px;margin-top:0}
+  #home #announcement-banner{top:108px;left:15px;width:calc(100vw - 30px);min-height:64px}
+  #home .launcher-menu-toggle{left:12px;top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #home #launcher-menu{transition:none}
+}
