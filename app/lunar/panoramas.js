@@ -3,6 +3,7 @@
     'use strict'
     const root = './assets/panoramas/'
     const catalog = [
+        {id:'portal-floas',name:'Portal do Tempo',description:'O vale e o relógio do Floas',credit:'FloasSMP',image:'./assets/portal-floas.webp'},
         {id:'via-lactea',name:'Via Láctea',description:'Céu noturno • centro galáctico',credit:'wurmstein · CC0 1.0',yaw:20,pitch:6},
         {id:'spruce',name:'Bosque de pinheiros',description:'Vale de coníferas • superfície',yaw:22,pitch:-3},
         {id:'deep-dark',name:'Abismo de sculk',description:'Deep Dark • cavernas',yaw:205,pitch:-1},
@@ -11,8 +12,8 @@
         {id:'alpha',name:'Vale Alpha',description:'Minecraft Alpha • paisagem clássica',credit:'exaptations · CC0 1.0',yaw:22,pitch:-2}
     ]
     const scenes = Object.freeze(catalog.map(s => Object.freeze({
-        id:s.id,name:s.name,description:s.description,kind:'cube',credit:s.credit||'darikzenzen · CC0 1.0',
-        thumb:root+s.id+'/thumb.webp'
+        id:s.id,name:s.name,description:s.description,kind:s.image?'art':'cube',credit:s.credit||'darikzenzen · CC0 1.0',
+        thumb:s.image||root+s.id+'/thumb.webp'
     })))
     const faces = ['rotateY(0deg)','rotateY(-90deg)','rotateY(180deg)','rotateY(90deg)','rotateX(-90deg)','rotateX(90deg)']
     const find = id => catalog.find(s=>s.id===id)
@@ -50,8 +51,14 @@
             if (!next) return false
             if (scene===next) return true
             scene=next;const ticket=++generation
-            try {localStorage.setItem('lunar.panorama',id)} catch {}
+            try {localStorage.setItem('floas.panorama',id)} catch {}
             viewport.dataset.scene=id;viewport.dataset.mode='loading'
+            if(next.image){
+                track?.cancel();track=null;world.replaceChildren();camera.hidden=true;
+                viewport.dataset.mode='art';viewport.classList.add('floas-panorama');
+                viewport.style.backgroundImage='url("'+next.image+'")';return true
+            }
+            camera.hidden=false;viewport.classList.remove('floas-panorama');viewport.style.backgroundImage='';
             const dir=root+id+'/'
             const texture=faces.map((turn,i)=>{
                 const face=new Image()
@@ -76,11 +83,11 @@
             return true
         }
         let saved
-        try {saved=localStorage.getItem('lunar.panorama')} catch {}
+        try {saved=localStorage.getItem('floas.panorama')} catch {}
         select((find(requested)||find(saved)||catalog[0]).id)
         return Object.freeze({
             select,get id(){return scene.id},
-            setMotion(enabled){allowMotion=Boolean(enabled);refreshMotion()},
+            setMotion(enabled){allowMotion=Boolean(enabled);viewport.classList.toggle('floas-still',!allowMotion);refreshMotion()},
             destroy(){if(disposed)return;disposed=true;generation++;track?.cancel();ro.disconnect();io.disconnect()
                 document.removeEventListener('visibilitychange',refreshMotion);reduced.removeEventListener('change',refreshMotion);viewport.remove()}
         })

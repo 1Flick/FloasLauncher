@@ -97,12 +97,12 @@ function renderHome() {
     $('profile-version').hidden = !version
     $('instance-path').textContent = instance?.path || 'Nenhuma pasta selecionada.'
     $('mod-overview').textContent = instance ? active + (active === 1 ? ' mod ativo' : ' mods ativos') : 'Nenhuma instância'
-    $('mod-subtitle').textContent = instance ? state.mods.length + ' no total · ' + extras + (extras === 1 ? ' opcional disponível' : ' opcionais disponíveis') + '. Desativar mantém o arquivo no perfil para você reativar depois.' : 'Selecione o perfil gerenciado para carregar os mods.'
+    $('mod-subtitle').textContent = instance ? state.mods.length + ' no perfil · ' + extras + (extras === 1 ? ' opcional disponível' : ' opcionais disponíveis') + '. Suas escolhas são salvas neste perfil. Feche o jogo para alterar os mods.' : 'Selecione o perfil gerenciado para carregar os mods.'
     renderButtons()
 }
 
 function openPanel(view, from) {
-    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários' }
+    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários', announcements:'Anúncios', notifications:'Notificações', changelogs:'Changelog' }
     if (!Object.hasOwn(labels, view)) return
     const dialog = $('drawer')
     if (!dialog.open) opener = from || document.activeElement
@@ -114,6 +114,7 @@ function openPanel(view, from) {
     if (view === 'account') refreshAccount()
     if (view === 'scenes') renderGallery()
     if (view === 'mods') renderMods()
+    if (['announcements','notifications','changelogs'].includes(view)) window.dispatchEvent(new CustomEvent('floas:news-open',{detail:{view}}))
     if (!dialog.open) dialog.showModal()
     $('drawer-scroll').scrollTop = 0
     ;(view === 'mods' ? $('search') : $('panel-close')).focus({ preventScroll: true })
@@ -203,12 +204,26 @@ function renderMods() {
     const matches = state.mods.filter(mod => {
         const inFilter = filter === 'all' || (filter === 'enabled' && mod.enabled) ||
             (filter === 'disabled' && !mod.enabled) || (filter === 'optional' && mod.optional) ||
-            (filter === 'locked' && !mod.optional)
+            (filter === 'locked' && !mod.optional) || (filter === 'client' && mod.clientOnly)
         return inFilter && (!query || [mod.name,mod.filename,mod.category,mod.classification].some(value=>fold(value).includes(query)))
     })
     $('results').textContent = matches.length + (matches.length === 1 ? ' resultado' : ' resultados')
     const fragment = document.createDocumentFragment()
-    for (const mod of matches) {
+    const groups=[
+        {id:'optional',title:'Opcionais no seu cliente',desc:'Escolha quais destes mods usar na sua instância.',rows:[]},
+        {id:'clientDeps',title:'Só no cliente · dependências',desc:'Outros mods precisam destes arquivos. Por isso, ficam protegidos.',rows:[]},
+        {id:'pack',title:'Demais mods do modpack',desc:'Mods obrigatórios do pack e arquivos adicionados ao perfil por fora do launcher.',rows:[]}
+    ]
+    for(const mod of matches)groups[(mod.optionalBuild||mod.optional)?0:mod.clientOnly?1:2].rows.push(mod)
+    for(const group of groups){
+        if(!group.rows.length)continue
+        const section=element('section','mods-section'),head=element('h3','mods-group-title',group.title)
+        head.id='mods-group-'+group.id
+        section.setAttribute('aria-labelledby',head.id)
+        const count=element('span','mods-group-count',String(group.rows.length))
+        count.setAttribute('aria-label',group.rows.length+' mods');head.append(count)
+        section.append(head,element('p','mods-group-help',group.desc));fragment.append(section)
+        for (const mod of group.rows) {
         const row = element('article', 'mod-row' + (mod.optional ? ' optional' : ''))
         const badge = element('span', 'mod-badge')
         badge.append(icon('box'))
@@ -238,7 +253,8 @@ function renderMods() {
             control.append(icon('lock'), document.createTextNode(enabledLabel))
         }
         row.append(badge, details, control)
-        fragment.append(row)
+        section.append(row)
+        }
     }
     if (!matches.length) {
         const empty = element('div', 'empty')
@@ -300,9 +316,9 @@ $('mod-list').addEventListener('click', async event => {
 
 $('play').addEventListener('click', () => {
     if (gameSession.busy) return
-    if (!account.signedIn || !['microsoft','lunar'].includes(account.provider)) {
+    if (!account.signedIn || account.provider !== 'microsoft') {
         openPanel('account',$('play'))
-        showNotice('Selecione ou adicione uma conta para jogar. Servidores autenticados exigem conta Microsoft.')
+        showNotice('Entre com a conta Microsoft que possui o Minecraft para jogar.')
         return
     }
     // Public pack updates do not grant or change a Minecraft session.
@@ -311,6 +327,31 @@ $('play').addEventListener('click', () => {
         showNotice(result?.message || 'Não foi possível iniciar o perfil.', !result?.ok)
     })
 })
+const menuToggle=$('menu-toggle'),menuPanel=$('launcher-menu'),menuBackdrop=$('launcher-menu-backdrop')
+// Keep the drawer mounted so CSS can animate it when closing.
+menuPanel.hidden=false
+menuPanel.inert=true
+menuPanel.setAttribute('aria-hidden','true')
+function setLauncherMenu(open){
+    menuPanel.classList.toggle('is-open',open)
+    menuPanel.inert=!open
+    menuPanel.setAttribute('aria-hidden',String(!open))
+    menuBackdrop.hidden=!open
+    menuToggle.setAttribute('aria-expanded',String(open))
+    menuToggle.setAttribute('aria-label',open?'Fechar menu do launcher':'Abrir menu do launcher')
+    menuToggle.title=open?'Fechar menu':'Abrir menu'
+}
+menuToggle.addEventListener('click',()=>setLauncherMenu(!menuPanel.classList.contains('is-open')))
+menuBackdrop.addEventListener('click',()=>setLauncherMenu(false))
+document.addEventListener('pointerdown',event=>{
+    if(menuPanel.classList.contains('is-open')&&!event.target.closest('.launcher-menu-anchor'))setLauncherMenu(false)
+})
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuPanel.classList.contains('is-open'))setLauncherMenu(false)})
+menuPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>setLauncherMenu(false)))
+$('nav-forum').addEventListener('click',async()=>{try{await api?.openForum?.()}catch(e){showNotice('Não foi possível abrir o fórum.',true)}})
+$('nav-friends').addEventListener('click',async()=>{try{await api?.openCommunity?.('friends')}catch(e){showNotice('Não foi possível abrir seus amigos.',true)}})
+$('nav-messages').addEventListener('click',async()=>{try{await api?.openCommunity?.('messages')}catch(e){showNotice('Não foi possível abrir as mensagens.',true)}})
+$('nav-notifications').addEventListener('click',async()=>{try{await api?.openCommunity?.('notifications')}catch(e){showNotice('Não foi possível abrir as notificações.',true)}})
 document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.panel, button)))
 document.querySelectorAll('[data-window]').forEach(button => button.addEventListener('click', () => api?.windowAction(button.dataset.window)))
 document.querySelectorAll('[data-choose]').forEach(button => button.addEventListener('click', choose))
@@ -326,6 +367,9 @@ $('drawer').addEventListener('close', () => {
     $('settings').hidden = true
     $('account').hidden = true
     $('scenes').hidden = true
+    $('announcements').hidden = true
+    $('notifications').hidden = true
+    $('changelogs').hidden = true
     resetAccountPanels()
     if (welcomePending) showWelcome()
     else opener?.focus({preventScroll:true})
@@ -392,7 +436,10 @@ let entryAccountForm = false
 const signInApi = api?.accountSignIn || api?.signIn
 const signOutApi = api?.accountSignOut || api?.signOut
 const rememberMe = $('remember-me')
-rememberMe.checked = false
+// Preserve Minecraft sessions across launcher binary updates when Windows secure storage is available.
+// The user can still uncheck this before logging in.
+rememberMe.checked = true
+let rememberDefaultApplied=false
 function rememberRequested() {
     return account.rememberAvailable === true && rememberMe.checked
 }
@@ -404,7 +451,8 @@ function drawRememberChoice() {
     if(control.parentNode!== $(slot)) $(slot).append(control)
     control.hidden=!accountReady || account.status==='waiting'
     rememberMe.disabled=!accountReady || account.rememberAvailable!==true || authLock
-    if(account.rememberAvailable!==true) rememberMe.checked=false
+    if(accountReady&&!rememberDefaultApplied){rememberMe.checked=account.rememberAvailable===true;rememberDefaultApplied=true}
+    if(accountReady&&account.rememberAvailable!==true) rememberMe.checked=false
     $('remember-help').hidden=!accountReady || account.rememberAvailable!==false
 }
 
@@ -455,9 +503,9 @@ function drawAccount() {
     $('player-hud').querySelector('small').textContent = isLocal ? 'CONTA LUNAR' : account.signedIn ? 'MICROSOFT' : 'JOGADOR'
     $('active-type').textContent = isLocal ? 'CONTA LUNAR ATIVA' : account.signedIn ? 'CONTA MICROSOFT ATIVA' : 'SEM CONTA ATIVA'
     $('account-detail').textContent = isLocal ? 'Login confirmado no site do Lunar SMP. Esta não é uma sessão Microsoft.'
-        : account.signedIn ? 'Você está usando sua conta Microsoft do Minecraft.' : waiting ? 'Conclua a entrada na janela da Microsoft.' : restoreHint || lastHint || 'Entre em uma conta ou crie uma nova.'
+        : account.signedIn ? 'Você está usando sua conta Microsoft do Minecraft.' : waiting ? 'Conclua a entrada na janela da Microsoft.' : restoreHint || lastHint || 'Entre com sua conta Microsoft para jogar.'
     const actionLabel = waiting ? 'Aguardando Microsoft…' : 'Entrar com Microsoft'
-    $('welcome-title').textContent=accountReady?'Entrar no Lunar SMP':'Verificando sessão…'
+    $('welcome-title').textContent=accountReady?'Entrar no FloasSMP':'Verificando sessão…'
     $('welcome-sign-in').querySelector('span').textContent = actionLabel
     const entryHint = restoreHint || (accountReady && !account.available ? 'O login Microsoft está indisponível.' : lastHint)
     $('welcome-description').textContent = entryHint
@@ -467,10 +515,14 @@ function drawAccount() {
     $('account-sign-out').hidden = !account.signedIn && !waiting
     $('account-sign-out').textContent = waiting ? 'Cancelar entrada' : isLocal ? 'Sair da conta Lunar' : 'Sair da conta ativa'
     $('account-sign-out').disabled = !signOutApi || (authLock && !waiting)
+    $('browse-pack').disabled = waiting || authLock
     $('welcome-cancel').hidden = !waiting
     $('welcome-cancel').disabled = !signOutApi
-    $('add-account').disabled = $('welcome-local').disabled = !accountReady || !api?.localProfile || waiting || authLock
-    $('choose-local').disabled = !api?.localProfile || waiting || authLock
+    $('add-account').disabled = !accountReady || !account.available || !signInApi || waiting || authLock
+    $('welcome-local').hidden = false
+    $('welcome-local').disabled = !accountReady || authLock || waiting || gameSession.busy || !api?.localProfile
+    $('choose-local').hidden = false
+    $('choose-local').disabled = !accountReady || authLock || waiting || gameSession.busy || !api?.localProfile
     drawAccountList()
     drawEditor()
     drawPack()
@@ -504,6 +556,9 @@ async function accountAction(kind) {
     finally { authLock = false; drawAccount() }
 }
 $('welcome-sign-in').addEventListener('click',()=>accountAction('in'))
+$('browse-pack').addEventListener('click',()=>{
+    if(authLock || account.status==='waiting')return;gateHome(false);$('welcome').close();openPanel('mods',$('nav-mods'))
+})
 $('account-sign-in').addEventListener('click',()=>account.microsoftAvailable && !rememberRequested() ? manageAccount('selectMicrosoft') : accountAction('in'))
 $('account-sign-out').addEventListener('click',()=>accountAction('out'))
 $('welcome-cancel').addEventListener('click',()=>accountAction('out'))
@@ -517,7 +572,7 @@ function clearCredentials(){
 }
 function resetAccountPanels() {
     clearCredentials()
-    rememberMe.checked=false
+    rememberMe.checked=account.rememberAvailable===true
     accountEditor={mode:'list',id:null}; $('local-name').value=''; drawEditor()
 }
 function activateEditor(mode,id=null) {
@@ -554,12 +609,12 @@ function drawEditor() {
     $('credential-status').textContent=creating && pw && !validPw ? 'A senha não atende às regras acima.' : creating && mismatch ? 'As senhas não coincidem.' : ''
     $('local-password').setAttribute('aria-invalid',String(creating && !!pw && !validPw))
     $('local-confirm').setAttribute('aria-invalid',String(creating && mismatch))
-    $('local-form-title').textContent=creating?'Criar conta Lunar':'Entrar na conta Lunar'
-    $('local-form-hint').textContent='O cadastro e o login precisam de internet. Use o mesmo nickname e senha em qualquer PC com o launcher.'
+    $('local-form-title').textContent=creating?'Criar conta local':'Entrar na conta local'
+    $('local-form-hint').textContent='Crie uma conta local com nickname e senha antes de entrar. O cadastro fica protegido no servidor Floas. É necessária internet para autenticar.'
     $('password-label').textContent=creating?'Crie uma senha Lunar':'Senha da conta Lunar'
     $('local-name').readOnly=loggingIn && !!accountEditor.id
     $('name-rule').hidden=loggingIn
-    $('local-submit').textContent=creating?'Criar conta Lunar':'Entrar'
+    $('local-submit').textContent=creating?'Registrar nickname':'Entrar na conta local'
     $('local-submit').disabled=locked || !!msg || (creating && (!validPw || !confirm || pw!==confirm)) || (loggingIn && !pw)
     $('local-name').setAttribute('aria-invalid',String(!!msg && typed)); $('name-status').dataset.error=String(!!msg)
     $('name-status').textContent=typed ? msg || (loggingIn?'':'Nickname válido.') : ''
@@ -657,6 +712,7 @@ async function readGame() {
     $('game-detail').textContent = 'Lendo as opções da instância…'
     document.querySelectorAll('[data-folder]').forEach(button=>{button.disabled=!state.instance || !api?.openFolder})
     readRuntime(rev)
+    void readPerformance()
     try {
         const model = await api?.gameSettings?.()
         if(rev!==gameRead) return
@@ -694,26 +750,58 @@ $('copy-diagnostics').addEventListener('click',async()=>{
     catch(e){showNotice(e?.message || 'Não foi possível copiar o diagnóstico.',true)}
 })
 
+let performanceBusy=false
+async function readPerformance(){
+    if(!api?.performance)return
+    try{
+        const data=await api.performance()
+        const select=$('performance-profile')
+        select.value=data.mode||'auto';select.disabled=performanceBusy||gameSession.busy
+        $('save-performance').disabled=performanceBusy||gameSession.busy
+        const labels={economy:'Econômico',balanced:'Equilibrado',high:'Alto desempenho'}
+        $('performance-detail').textContent='PC: '+(data.totalGiB||'?')+' GB RAM · '+(data.logicalCores||'?')+' threads · GPU: '+(data.gpuName||'não identificada')+'. Recomendado: '+(labels[data.recommended]||'—')+'. Perfil: '+(labels[data.effective]||'—')+'. Ajustes iniciais: '+((data.settings?.ramMiB||0)/1024)+' GB RAM, '+(data.settings?.renderDistance||'?')+' chunks. A RAM manual prevalece.'
+    }catch(e){$('performance-detail').textContent='Falha ao detectar perfil: '+(e.message||'indisponível')}
+}
+$('save-performance').addEventListener('click',async()=>{
+    if(performanceBusy||gameSession.busy||!api?.setPerformance)return
+    performanceBusy=true;$('save-performance').disabled=true
+    try{
+        const result=await api.setPerformance($('performance-profile').value)
+        showNotice(result.message||'Perfil salvo.',!result.ok)
+        if(result.ok&&api?.getState){const next=await api.getState();applyState(next)}
+        await readRuntime()
+        await readPerformance()
+    }catch(e){showNotice(e.message||'Não foi possível salvar o perfil.',true)}
+    finally{performanceBusy=false;$('save-performance').disabled=false}
+})
+
 let runtimeBusy = false
 let runtimeModel = null
 let pendingJavaProvider = null
+const javaDownloadLabels = new Map([['temurin21','Temurin 21'],['graalvm21','GraalVM 21'],['graalvm','GraalVM 17']])
+const javaRuntimeLabels = new Map([
+    ['temurin21','Gerenciado · Eclipse Temurin 21 JRE (HotSpot x64)'],
+    ['graalvm21','Gerenciado · GraalVM 21, Liberica NIK Core (BellSoft x64)'],
+    ['temurin','Compatibilidade · Eclipse Temurin 17 (HotSpot x64)'],
+    ['graalvm','Legado · GraalVM 17 (Liberica NIK x64)']
+])
 function renderRuntime() {
     const info = runtimeModel
     const blocked = runtimeBusy || gameSession.busy || !info
     $('save-runtime').disabled = $('ram-mib').disabled = blocked || !api?.saveRuntime
     $('choose-java').disabled = blocked || !api?.chooseJava
-    const activeJava = info?.javaPath ? 'manual' : info?.javaProvider === 'graalvm' ? 'graalvm' : 'temurin'
+    const defaultJava = info?.defaultJavaProvider || 'temurin21'
+    const activeJava = info?.javaPath ? 'manual' : javaRuntimeLabels.has(info?.javaProvider) ? info.javaProvider : defaultJava
     $('java-provider').disabled = blocked || !api?.selectJavaRuntime
     $('java-provider-manual').hidden = activeJava !== 'manual'
     $('java-provider').value = activeJava
-    $('reset-java').disabled = blocked || !api?.chooseJava || activeJava === 'temurin'
+    $('reset-java').disabled = blocked || !api?.selectJavaRuntime || activeJava === defaultJava
     if (!info) return
     const min = Number.isFinite(info.minMemoryMiB) ? info.minMemoryMiB : 2048
     const max = Number.isFinite(info.maxMemoryMiB) ? info.maxMemoryMiB : 32768
     $('ram-mib').min = String(Math.ceil(min / 1024) * 1000); $('ram-mib').max = String(max)
     updateRamHint()
-    $('java-path').textContent = info.javaPath || (activeJava === 'graalvm'
-        ? 'Gerenciado · GraalVM 17 (Liberica NIK x64)' : 'Automático · Eclipse Temurin 17 (HotSpot x64)')
+    $('java-path').textContent = info.javaPath || javaRuntimeLabels.get(activeJava)
     $('runtime-info').textContent = [info.platform, info.memoryGiB && info.memoryGiB+' GiB de memória física', info.version && 'Launcher '+info.version, info.javaVersion && 'Java detectado: '+info.javaVersion].filter(Boolean).join(' · ') || 'Informações indisponíveis.'
 }
 async function readRuntime(rev = gameRead) {
@@ -733,7 +821,7 @@ async function runRuntime(change,provider=null) {
     if (runtimeBusy || gameSession.busy) return
     pendingJavaProvider = provider
     const status=$('java-download-status')
-    status.textContent = provider === 'graalvm' ? 'Preparando o GraalVM 17. O primeiro download pode levar alguns minutos…' : ''
+    status.textContent = javaDownloadLabels.has(provider) ? 'Preparando o '+javaDownloadLabels.get(provider)+'…' : ''
     runtimeBusy = true;renderRuntime()
     try {
         const result = await change()
@@ -766,21 +854,21 @@ $('ram-mib').addEventListener('input',()=>{$('ram-mib').setCustomValidity('');up
 $('ram-mib').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('save-runtime').click()}})
 $('java-provider').addEventListener('change',e=>{
     const provider=e.target.value
-    if(provider==='temurin'||provider==='graalvm')runRuntime(()=>api.selectJavaRuntime(provider),provider)
+    if(javaRuntimeLabels.has(provider))runRuntime(()=>api.selectJavaRuntime(provider),provider)
 })
 if(api?.onJavaDownload){
     const stop=api.onJavaDownload(progress=>{
-        if(pendingJavaProvider!=='graalvm'||progress?.provider!=='graalvm')return
+        if(!javaDownloadLabels.has(pendingJavaProvider)||progress?.provider!==pendingJavaProvider)return
         const {downloadedBytes:done,totalBytes:total}=progress
         if(!Number.isFinite(done)||!Number.isFinite(total)||total<=0||done<0)return
         const step=Math.min(100,10*Math.floor(10*done/total))
-        const message=step===100?'Download concluído. Verificando e instalando o GraalVM 17…':'Baixando o GraalVM 17: '+step+'% de '+Math.ceil(total/1048576)+' MiB.'
+        const label=javaDownloadLabels.get(pendingJavaProvider);const message=step===100?'Download concluído. Verificando e instalando '+label+'…':'Baixando '+label+': '+step+'% de '+Math.ceil(total/1048576)+' MiB.'
         if($('java-download-status').textContent!==message)$('java-download-status').textContent=message
     })
     window.addEventListener('pagehide',()=>{if(typeof stop==='function')stop()},{once:true})
 }
 $('choose-java').addEventListener('click',()=>runRuntime(()=>api.chooseJava(false)))
-$('reset-java').addEventListener('click',()=>runRuntime(()=>api.chooseJava(true)))
+$('reset-java').addEventListener('click',()=>{const p=runtimeModel?.defaultJavaProvider||'temurin21';runRuntime(()=>api.selectJavaRuntime(p),p)})
 
 function updateGameStatus(status) {
     if(!status || typeof status.phase!=='string') return
@@ -802,7 +890,7 @@ let sceneTimer
 const gallery = window.LunarPanoramas
 function activeScene() {return gallery?.scenes?.find(scene=>scene.id===sceneController?.id)}
 function updateSceneName() {
-    $('scene-caption').textContent=activeScene()?.name || 'Paisagem da temporada'
+    $('scene-caption').textContent=activeScene()?.name || 'Portal do Tempo'
     document.querySelectorAll('[data-scene-id]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneId===sceneController?.id)))
 }
 function pickScene(id) {
@@ -870,4 +958,4 @@ if (api) {
         window.addEventListener('pagehide', () => { if (typeof unsubscribe === 'function') unsubscribe() }, {once:true})
         api.getPack().then(initial => { if (!received) applyPack(initial) }).catch(() => {})
     }
-} else showNotice('Abra o aplicativo Lunar SMP para conectar sua instância.', true)
+} else showNotice('Abra o launcher do FloasSMP para conectar sua instância.', true)

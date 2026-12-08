@@ -29,11 +29,11 @@ function archive(input) {
     end.writeUInt32LE(centralSize,12); end.writeUInt32LE(pos,16)
     return Buffer.concat([...body,...table,end])
 }
-const META=['lunar-pack.json',JSON.stringify({format:1,id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28'})]
+const META=['floas-pack.json',JSON.stringify({format:1,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28'})]
 const LOCAL='config/appleskin-client.toml'
 const mod='mods/Example-1.0.jar'
-const marker='.lunar-smp-managed.json'
-const lock='.lunar-smp-update'
+const marker='.floas-smp-managed.json'
+const lock='.floas-smp-update'
 async function fixture(t) {
     const dir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'lunar-pack-')))
     t.after(()=>fs.rm(dir,{recursive:true,force:true}))
@@ -44,8 +44,8 @@ async function fixture(t) {
     const at=n=>path.join(root,...n.split('/'))
     const read=n=>fs.readFile(at(n),'utf8')
     const write=async(n,bytes)=>{await fs.mkdir(path.dirname(at(n)),{recursive:true});await fs.writeFile(at(n),bytes)}
-    const profile=JSON.stringify({format:1,id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28'})
-    await write('lunar-instance.json',profile)
+    const profile=JSON.stringify({format:1,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28'})
+    await write('floas-instance.json',profile)
     return {dir,root,zip,put,read,write,at,profile}
 }
 
@@ -57,7 +57,7 @@ test('instala de verdade em perfil vazio; progresso e entrada determinísticos',
     const progress=[]
     assert.deepEqual(await installPack(f.zip,f.root,p=>progress.push(p)),{type:'lunar',installed:3,updated:0,removed:0,preserved:0})
     assert.equal(await f.read(mod),'primeiro mod')
-    assert.equal(await f.read('lunar-instance.json'),f.profile)
+    assert.equal(await f.read('floas-instance.json'),f.profile)
     assert.equal(await isManagedProfile(f.root),true)
     assert.deepEqual(progress.map(p=>p.phase),['staging','staging','staging','applying','applying','applying'])
     assert.equal((await installPack(f.zip,f.root)).preserved,3)
@@ -126,12 +126,12 @@ test('migra jar local idêntico sem reescrever; próxima versão preserva .disab
 test('configFiles autoriza caminhos precisos, conserva edição e permite remover somente antiga gerenciada',async t=>{
     const f=await fixture(t)
     const a='config/alexsmobs/creatures/habilidades.json', b='defaultconfigs/batalha/configuracao.toml'
-    const first = ['lunar-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:[a,b]})]
+    const first = ['floas-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:[a,b]})]
     await fs.writeFile(f.zip,archive([first,[mod,'a'],['config/alexsmobs/','',{attrs:0x41ed*65536}], [a,'{"vida":30}'],[b,'dificuldade = 2']]))
     await installPack(f.zip,f.root)
     assert.deepEqual(JSON.parse(await f.read(marker)).configFiles,[a,b])
     await f.write(a,'{"vida":80}')
-    const second = ['lunar-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:[a]})]
+    const second = ['floas-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:[a]})]
     await fs.writeFile(f.zip,archive([second,[mod,'a'],[a,'{"vida":35}']]))
     await installPack(f.zip,f.root)
     assert.equal(await f.read(a),'{"vida":80}')
@@ -142,7 +142,7 @@ test('configFiles autoriza caminhos precisos, conserva edição e permite remove
 test('configFiles não autoriza credenciais, scripts, binários, fora da pasta ou permissões latentes',async t=>{
     const f=await fixture(t)
     const run=async (list,entries)=>{
-        const hdr=['lunar-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:list})]
+        const hdr=['floas-pack.json',JSON.stringify({...JSON.parse(META[1]),configFiles:list})]
         await fs.writeFile(f.zip,archive([hdr,[mod,'a'],...entries]))
         await assert.rejects(installPack(f.zip,f.root)); assert.equal(await isManagedProfile(f.root),false)
     }
@@ -175,7 +175,7 @@ test('queda brusca anterior: falha fechada sem apagar backups; perfil incorreto 
     await assert.rejects(installPack(f.zip,f.root),/interrompida/)
     assert.equal(await f.read(lock+'/backup/0'),'backup anterior')
     assert.equal(await isManagedProfile(f.root),false)
-    await f.write('lunar-instance.json',JSON.stringify({gameVersion:'1.18.2'}))
+    await f.write('floas-instance.json',JSON.stringify({gameVersion:'1.18.2'}))
     await assert.rejects(installPack(f.zip,f.root),/47.4.28/)
 })
 
@@ -184,7 +184,7 @@ test('manifesto externo sem binários é rejeitado sem gravar nada ou encaminhar
     await fs.writeFile(f.zip,archive([['manifest.json',JSON.stringify({files:[{id:42}]})]]))
     await assert.rejects(inspectPack(f.zip),/fora das seis pastas/)
     await assert.rejects(installPack(f.zip,f.root))
-    assert.deepEqual(await fs.readdir(f.root),['lunar-instance.json'])
+    assert.deepEqual(await fs.readdir(f.root),['floas-instance.json'])
 })
 
 test('pasta compactada: reconhece dentro das seis raízes, instala conteúdo aprovado e conta exclusões',async t=>{
@@ -201,7 +201,7 @@ test('pasta compactada: reconhece dentro das seis raízes, instala conteúdo apr
     assert.equal(await isManagedProfile(f.root),true)
     for(const [n] of files.slice(5)) await assert.rejects(f.read(n),{code:'ENOENT'})
     const trustedMarker=await f.read(marker)
-    for (const bad of [['saves/world/level.dat','x'],['lunar-instance.json','{}'],['config/../config/Z.json','{}'],
+    for (const bad of [['saves/world/level.dat','x'],['floas-instance.json','{}'],['config/../config/Z.json','{}'],
         ['config/credenciais.link','link',{attrs:0xa1ff*65536}]]){
         await fs.writeFile(f.zip,archive([...files,bad]))
         await assert.rejects(installPack(f.zip,f.root))
@@ -215,17 +215,17 @@ test('recusa travessia, scripts, perfis, config desconhecida, link, bomba e coli
     const f=await fixture(t)
     for(const bad of [
         ['../escape','x'],['mods/../escape.jar','x'],['mods/a.jar:fluxo','x'],['mods/CON.jar','x'],
-        ['config/fancymenu/assets/setup.exe','x'],['config/oculus-unknown.json','x'],['lunar-instance.json','x'],
+        ['config/fancymenu/assets/setup.exe','x'],['config/oculus-unknown.json','x'],['floas-instance.json','x'],
         ['config/defaultoptions/options.txt','x'],['saves/meu/level.dat','x'],['mods/B.jar','x',{attrs:0xa1ff*65536}],
         ['mods/B.jar','x',{deflate:true,expanded:1024*1024*1024}],['mods/example-1.0.jar','x']
     ]){
         await f.put([mod,'ok'],bad)
         await assert.rejects(installPack(f.zip,f.root))
-        assert.deepEqual(await fs.readdir(f.root),['lunar-instance.json'])
+        assert.deepEqual(await fs.readdir(f.root),['floas-instance.json'])
     }
     await f.put([mod,'conteúdo corrompido',{crc:1}])
     await assert.rejects(installPack(f.zip,f.root),/CRC/)
-    assert.deepEqual(await fs.readdir(f.root),['lunar-instance.json'])
+    assert.deepEqual(await fs.readdir(f.root),['floas-instance.json'])
 })
 
 test('não segue junction/link de destino nem sobrescreve .disabled em conflito',async t=>{

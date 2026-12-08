@@ -10,7 +10,7 @@ const yauzl=require('yauzl')
 const fail=message=>Object.assign(new Error(message),{publicMessage:message})
 const active=new Set()
 async function gameDirectory(selected){
-    if(typeof selected!=='string'||!path.isAbsolute(selected))throw fail('Escolha uma instância do Lunar SMP.')
+    if(typeof selected!=='string'||!path.isAbsolute(selected))throw fail('Escolha uma instância do FloasSMP.')
     const st=await fs.lstat(selected)
     if(!st.isDirectory()||st.isSymbolicLink())throw fail('A pasta da instância não é válida.')
     return fs.realpath(selected)
@@ -92,7 +92,7 @@ async function buildLaunchPlan(prepared,gamePath,session,opts={}){
     const workDir=opts.installed?opts.workDir:prepared.runtimeDir
     if(typeof workDir!=='string'||!path.isAbsolute(workDir))throw fail('Pasta de trabalho inválida.')
     const option={version:launchVersion(prepared.version,who.local),javaPath:prepared.javaPath,gamePath,resourcePath:prepared.runtimeDir,
-        gameProfile:{id:who.id,name:who.name},accessToken:who.token,userType:who.local?'legacy':'msa',launcherName:'LunarSMP',launcherBrand:'3',
+        gameProfile:{id:who.id,name:who.name},accessToken:who.token,userType:who.local?'legacy':'msa',launcherName:'FloasSMP',launcherBrand:'3',
         minMemory:Math.min(1024,max),maxMemory:max,demo:false}
     const mc=MinecraftFolder.from(prepared.runtimeDir)
     option.nativeRoot=opts.installed&&prepared.nativeRoot?await gameDirectory(prepared.nativeRoot):await extractNatives(prepared,opts.signal,workDir,opts.installed)
@@ -158,7 +158,7 @@ async function playInstance(selected,opts={}){
         checkAccount()
         const prepared=await prep({runtimeDir:opts.runtimeDir,javaPath:opts.javaPath,javaProvider:opts.javaProvider,signal:opts.signal,
             onStatus:s=>{phase=s.phase;status(s.phase,s.message,s.busy)}})
-        if(opts.installed!==true&&prepared.version.id!==VERSION)throw fail('Runtime incompatível com o modpack Lunar SMP.')
+        if(opts.installed!==true&&prepared.version.id!==VERSION)throw fail('Runtime incompatível com o modpack FloasSMP.')
         checkAccount()
         phase='launch';status('launch','Abrindo Minecraft Java…')
         plan=await (opts.buildPlan||buildLaunchPlan)(prepared,gamePath,opts.session,opts)
@@ -173,9 +173,9 @@ async function playInstance(selected,opts={}){
         })
         child.unref()
         status('running',who.local?'Minecraft em execução com perfil local.':'Processo do Minecraft em execução.',true)
-        return {ok:true,pid:child.pid,message:who.local?'Minecraft iniciou com perfil local, sem autenticação Microsoft.':'O processo do Minecraft foi iniciado pelo Lunar SMP.'}
+        return {ok:true,pid:child.pid,message:who.local?'Minecraft iniciou com perfil local, sem autenticação Microsoft.':'O processo do Minecraft foi iniciado pelo FloasSMP.'}
     }catch(e){
-        const messages={java:'Não foi possível preparar o Java 17.',minecraft:'Não foi possível baixar o Minecraft.',
+        const messages={java:'Não foi possível preparar o Java escolhido.',minecraft:'Não foi possível baixar o Minecraft.',
             forge:'Não foi possível instalar o Forge.',assets:'Não foi possível sincronizar os recursos do jogo.',
             libraries:'Não foi possível verificar as bibliotecas.',launch:'Não foi possível iniciar o processo do Minecraft.'}
         const reason=e.publicMessage||((messages[phase]||'Não foi possível preparar a instância.')+' Confira a conexão, o espaço em disco e as permissões.')

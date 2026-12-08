@@ -4,6 +4,7 @@ const path=require('node:path')
 const {createHash}=require('node:crypto')
 const {fileHTTP:H}=require('./pack-remote.cjs')
 const {filePack:P}=require('./pack-install.cjs')
+const choices=require('./client-choices.cjs')
 const MB=1024**2
 const fail=s=>{throw Error(s)}
 const compare=(a,b)=>a<b?-1:a>b?1:0
@@ -11,29 +12,34 @@ const timed=(signal,ms)=>signal?AbortSignal.any([signal,AbortSignal.timeout(ms)]
 
 function validateManifest(raw,baseURL) {
     if(raw?.format!==2||raw.id!==P.ID||raw.minecraft!==P.MC||raw.loader!==P.LOADER)
-        fail('Índice incompatível com Lunar SMP T3, Minecraft 1.20.1 e Forge 47.4.28.')
+        fail('Índice incompatível com FloasSMP, Minecraft 1.20.1 e Forge 47.4.28.')
+    if (raw.manual?.length || raw.missing?.length) fail('Distribuição incompleta: há arquivos sem origem automática. A equipe precisa completar o canal.')
     if(typeof raw.version!=='string'||!raw.version.trim()||raw.version.length>100||/[\x00-\x1f\x7f]/.test(raw.version))
-        fail('Versão inválida no índice Lunar.')
-    if(!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>P.COUNT)fail('Quantidade de arquivos inválida no índice Lunar.')
+        fail('Versão inválida no índice do Floas.')
+    if(!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>P.COUNT)fail('Quantidade de arquivos inválida no índice do Floas.')
     const base=baseURL?H.remoteURL(String(baseURL)):undefined
-    const declared=P.declaredConfigs(raw.configFiles), tree=new Map(),files=[]
+    const declared=P.declaredConfigs(raw.configFiles), tree=new Map(),modIds=new Set(),files=[]
     let total=0,jars=0
     for(const item of raw.files){
         const rel=item?.path
-        if(typeof rel!=='string'||!P.allowedFile(rel,declared))fail('Caminho não permitido no índice Lunar.')
+        if(typeof rel!=='string'||!P.allowedFile(rel,declared))fail('Caminho não permitido no índice do Floas.')
         const bits=P.segments(rel)
         for(let i=1;i<=bits.length;i++){
             const name=bits.slice(0,i).join('/'),key=P.fold(name),dir=i<bits.length,old=tree.get(key)
-            if(old && (old.name!==name || !old.dir || !dir))fail('Caminhos duplicados ou ambíguos no índice Lunar.')
+            if(old && (old.name!==name || !old.dir || !dir))fail('Caminhos duplicados ou ambíguos no índice do Floas.')
             tree.set(key,{name,dir})
         }
         const max=P.configFile(rel)?(/\.png$/i.test(rel)?16*MB:2*MB):P.MAX_FILE
         if(!Number.isSafeInteger(item.size)||item.size<0||item.size>max||(!item.size && !P.configFile(rel))||
-            (total+=item.size)>P.MAX_TOTAL)fail('Tamanho inválido ou limite de 8 GiB excedido no índice Lunar.')
-        if(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/i.test(item.sha256))fail('SHA-256 inválido no índice Lunar.')
+            (total+=item.size)>P.MAX_TOTAL)fail('Tamanho inválido ou limite de 8 GiB excedido no índice do Floas.')
+        if(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/i.test(item.sha256))fail('SHA-256 inválido no índice do Floas.')
+        if(P.requiresShippedHash(rel) && P.shippedHash(rel)!==item.sha256.toLowerCase())fail('Configuração fora da versão publicada do Floas: '+rel)
         if(P.auditedHash(rel) && P.auditedHash(rel)!==item.sha256.toLowerCase())fail('O índice não contém a versão auditada do layout FancyMenu.')
         const url=H.remoteURL(item.url,base).href
-        files.push({path:rel,size:item.size,sha256:item.sha256.toLowerCase(),url})
+        const policy=choices.metadata(item)
+        if(policy.modId && modIds.has(policy.modId))fail('modId repetido no índice de mods: '+policy.modId)
+        if(policy.modId)modIds.add(policy.modId)
+        files.push({path:rel,size:item.size,sha256:item.sha256.toLowerCase(),url,...policy})
         if(rel.startsWith('mods/'))jars++
     }
     if(!jars)fail('O índice precisa conter pelo menos um mod em mods/.')
@@ -47,10 +53,16 @@ function manifestResult(raw,base,source,previous) {
     // A CDN hostname, signed URL or ordering can rotate without changing the release.
     const {version}=manifest
     const sha256=createHash('sha256').update(JSON.stringify({...manifest,files:manifest.files.map(({path,size,sha256})=>[path,size,sha256])})).digest('hex')
-    const record={kind:'files',source:String(source),version,sha256,size:manifest.files.reduce((sum,f)=>sum+f.size,0),etag:null,lastModified:null}
+    // Keep the content digest readable by older launchers sharing this installation.
+    // A legacy history can acquire a policy digest once without requiring a new release.
+    const rows=manifest.files.filter(f=>f.path.startsWith('mods/')).map(f=>[f.path,{optional:false,...choices.metadata(f)}])
+    const policySha256=createHash('sha256').update(JSON.stringify(rows)).digest('hex')
+    const record={kind:'files',source:String(source),version,sha256,policySha256,size:manifest.files.reduce((sum,f)=>sum+f.size,0),etag:null,lastModified:null}
     const prev=previous?.source===record.source?previous:null
     H.checkVersion(prev,record)
-    return {kind:'files',manifest,record,changed:prev?.sha256!==sha256,version,sha256}
+    if(prev?.version===version && prev.policySha256 && prev.policySha256!==policySha256)
+        fail('A política de mods desta versão mudou. Publique o modpack com uma nova versão.')
+    return {kind:'files',manifest,record,changed:prev?.sha256!==sha256 || prev?.policySha256!==policySha256,version,sha256,policySha256}
 }
 
 // Startup is metadata only. A ZIP (or opaque endpoint not positively identified as JSON)
@@ -154,14 +166,15 @@ async function verifyInstalled(selected,{signal,onProgress=()=>{}}={}) {
         signal?.throwIfAborted()
         const root=await P.rootFor(selected),lock=path.join(root,P.LOCK)
         if(await P.exists(lock))return false
-        const {hash,files}=await P.ledger(root)
+        const {hash,files,policies}=await P.ledger(root)
         if(!hash||![...files.keys()].some(rel=>rel.startsWith('mods/')))return false
         const critical=[...files].filter(([rel])=>!P.editableConfig(rel))
         let done=0
         for(const [rel,expected] of critical){
             signal?.throwIfAborted()
             if(P.auditedHash(rel)&&P.auditedHash(rel)!==expected)return false
-            if((await P.current(root,rel,signal)).hash!==expected)return false
+            const current=await P.current(root,rel,signal)
+            if(current.hash!==expected || policies.get(rel)?.optional===false && current.rel!==rel)return false
             await onProgress({phase:'verifying',done:++done,total:critical.length})
         }
         return !(await P.exists(lock)) && (await P.ledger(root)).hash===hash

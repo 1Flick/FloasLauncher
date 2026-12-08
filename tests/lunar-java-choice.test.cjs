@@ -5,6 +5,7 @@ const {createRuntimePrefs}=require('../app/lunar/runtime-prefs.cjs')
 const {createJavaChoice}=require('../app/lunar/runtime-choice.cjs')
 const {preflightJava}=require('../app/lunar/native-runtime.cjs')
 const {preparePlaySession}=require('../app/lunar/play.cjs')
+const platformDefault = process.platform === 'win32' && process.arch === 'x64' ? 'temurin21' : 'temurin'
 
 async function rig(t){
     const root=await fs.mkdtemp(path.join(os.tmpdir(),'lunar-choice-'))
@@ -12,10 +13,13 @@ async function rig(t){
     const prefs=createRuntimePrefs(root,{total:32*1024**3})
     return {root,prefs}
 }
-test('3.6.1 migra para Temurin sem perder RAM/manual; escolha persiste só após instalação bem-sucedida',async t=>{
+test('preferências antigas usam o padrão da plataforma e preservam RAM/manual até a troca de Java',async t=>{
     const {root,prefs}=await rig(t),file=path.join(root,'lunar-runtime.json'),manual=path.join(root,'java.exe')
     await fs.writeFile(manual,'fixture não executada');await fs.writeFile(file,JSON.stringify({memoryMiB:10240,javaPath:manual}))
-    assert.equal((await prefs.read()).javaProvider,'temurin')
+    const migrated=await prefs.read()
+    assert.equal(migrated.javaProvider,platformDefault)
+    assert.equal(migrated.javaPath,manual)
+    assert.equal(migrated.memoryMiB,10240)
     const starts=[],progress=[]
     let fail=true,busy=false
     const choice=createJavaChoice({prefs,runtimeDir:root,isBusy:()=>busy,onProgress:p=>progress.push(p),install:async opt=>{
@@ -26,7 +30,7 @@ test('3.6.1 migra para Temurin sem perder RAM/manual; escolha persiste só após
     assert.equal((await choice.select('graalvm')).ok,false)
     assert.deepEqual(JSON.parse(await fs.readFile(file,'utf8')),{memoryMiB:10240,javaPath:manual})
     fail=false;assert.equal((await choice.select('graalvm')).ok,true)
-    const reopened=createRuntimePrefs(root);assert.equal((await reopened.read()).javaProvider,'graalvm')
+    const reopened=createRuntimePrefs(root,{total:32*1024**3});assert.equal((await reopened.read()).javaProvider,'graalvm')
     assert.equal((await reopened.read()).javaPath,'');assert.equal((await reopened.read()).memoryMiB,10240)
     assert.deepEqual(progress.at(-1),{provider:'graalvm',downloadedBytes:100,totalBytes:100})
     busy=true;assert.equal((await choice.select('temurin')).ok,false)
@@ -43,7 +47,22 @@ test('dupla seleção e fechamento da janela não gravam uma instalação que fo
     const first=choice.select('graalvm')
     assert(choice.busy());assert.equal((await choice.select('temurin')).ok,false)
     await choice.cancel();assert.equal((await first).ok,false)
-    assert.equal(choice.busy(),false);assert.equal((await prefs.read()).javaProvider,'temurin')
+    assert.equal(choice.busy(),false);assert.equal((await prefs.read()).javaProvider,platformDefault)
+})
+test('preparo sem preferência usa o padrão da plataforma; escolha explícita de Java 21 usa o provedor correto',async t=>{
+    const {root}=await rig(t)
+    const temurin17=path.join(root,'temurin17','bin','java.exe')
+    const temurin21=path.join(root,'temurin21','bin','java.exe')
+    const graal21=path.join(root,'graal21','bin','java.exe')
+    const providers={
+        runtimeDir:root, cacheOnly:true, install:assert.fail, graal:assert.fail, fetchImpl:assert.fail,
+        find:async()=>temurin17,
+        java21:async opts=>{assert.equal(opts.root,root);assert.equal(opts.cacheOnly,true);return temurin21},
+        graal21:async opts=>{assert.equal(opts.root,root);assert.equal(opts.cacheOnly,true);return graal21}
+    }
+    assert.equal(await preflightJava(providers),platformDefault==='temurin21'?temurin21:temurin17)
+    assert.equal(await preflightJava({...providers,javaProvider:'temurin21'}),temurin21)
+    assert.equal(await preflightJava({...providers,javaProvider:'graalvm21'}),graal21)
 })
 test('Jogar com conta Lunar ou Microsoft usa a distribuição escolhida; Graal indisponível não vira Temurin',async t=>{
     const {root}=await rig(t)

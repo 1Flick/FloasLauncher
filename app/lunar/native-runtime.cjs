@@ -6,6 +6,7 @@ const {createHash,randomUUID}=require('node:crypto'), {execFile,spawn}=require('
 const path=require('node:path'), exec=require('node:util').promisify(execFile)
 const {Version}=require('@xmcl/core')
 const {ensureTemurin,findInstalledTemurin}=require('./temurin.cjs')
+const {DEFAULT_JAVA_PROVIDER}=require('./runtime-prefs.cjs')
 const useTemurin=process.platform==='win32' && process.arch==='x64'
 const MC='1.20.1', FORGE='47.4.28', VERSION=MC+'-forge-'+FORGE
 const META='65758d280ac7a6cf0e47bd6439a130e30b357117'
@@ -71,10 +72,10 @@ async function pool(rows,run,signal,limit=14){
     if(error)throw error
 }
 async function verifyJava(file,signal){
-    if(!path.isAbsolute(file))throw fail('Informe o caminho absoluto do executável Java 17.')
+    if(!path.isAbsolute(file))throw fail('Informe o caminho absoluto do executável Java.')
     const {stderr,stdout}=await exec(file,['-XshowSettings:properties','-version'],{env:cleanEnv(),windowsHide:true,timeout:15000,signal})
     const text=stderr+'\n'+stdout
-    if(!/^\s*java\.specification\.version\s*=\s*17\s*$/m.test(text) || !/^\s*sun\.arch\.data\.model\s*=\s*64\s*$/m.test(text))throw fail('O Forge desta temporada requer Java 17 de 64 bits.')
+    if(!/^\s*java\.specification\.version\s*=\s*(?:17|21)\s*$/m.test(text) || !/^\s*sun\.arch\.data\.model\s*=\s*64\s*$/m.test(text))throw fail('O launcher aceita Java 17 ou 21 de 64 bits.')
     return file
 }
 const JVM={
@@ -108,7 +109,7 @@ async function javaFor(root,override,download){
 
 async function selectedJava(file,signal) {
     if(typeof file!=='string'||!path.isAbsolute(file)||!/^javaw?(?:\.exe)?$/i.test(path.basename(file)))
-        throw fail('Selecione o executável do Java 17 de 64 bits.')
+        throw fail('Selecione o executável do Java 17 ou 21 de 64 bits.')
     // javaw does not reliably expose version output; its console sibling is the same installation.
     const candidate=process.platform==='win32'&&/^javaw\.exe$/i.test(path.basename(file))?path.join(path.dirname(file),'java.exe'):file
     if(!(await fs.stat(candidate)).isFile())throw fail('Executável Java inválido.')
@@ -153,8 +154,9 @@ async function installAutomaticJava({runtimeDir,signal,fetchImpl}){
     const root=await fs.realpath(runtimeDir)
     return useTemurin ? ensureTemurin({root,signal,fetchImpl}) : javaFor(root,'',{signal,fetchImpl,cacheOnly:false})
 }
-async function preflightJava({runtimeDir,javaPath,javaProvider='temurin',signal:input,onStatus=()=>{},assertAuthorized=()=>{},
-    find=findAutomaticJava,verify=selectedJava,install=installAutomaticJava,graal=opts=>require('./graalvm.cjs').ensureGraalVM(opts),fetchImpl=fetch,cacheOnly=false}){
+async function preflightJava({runtimeDir,javaPath,javaProvider=DEFAULT_JAVA_PROVIDER,signal:input,onStatus=()=>{},assertAuthorized=()=>{},
+    find=findAutomaticJava,verify=selectedJava,install=installAutomaticJava,graal=opts=>require('./graalvm.cjs').ensureGraalVM(opts),java21=opts=>require('./temurin21.cjs').ensure21(opts),
+    graal21=opts=>require('./graalvm21.cjs').ensureGraalVM21(opts),fetchImpl=fetch,cacheOnly=false}){
     const signal=signalOf(input)
     if(typeof runtimeDir!=='string'||!path.isAbsolute(runtimeDir))throw fail('Pasta do runtime inválida.')
     const check=()=>{signal.throwIfAborted();assertAuthorized()}
@@ -164,8 +166,16 @@ async function preflightJava({runtimeDir,javaPath,javaProvider='temurin',signal:
         const file=await verify(javaPath,signal)
         check();return file
     }
+    if(javaProvider==='temurin21'){
+        onStatus({phase:'java',message:'Verificando o Temurin 21 JRE do Floas…',busy:true});const java=await java21({root:runtimeDir,signal,cacheOnly,fetchImpl});check();return java
+    }
+    if(javaProvider==='graalvm21'){
+        onStatus({phase:'java',message:'Verificando o GraalVM Community 21 do Floas…',busy:true})
+        const file=await graal21({root:runtimeDir,signal,cacheOnly,fetchImpl})
+        check();return file
+    }
     if(javaProvider==='graalvm'){
-        onStatus({phase:'java',message:'Verificando o GraalVM 17 do Lunar…',busy:true})
+        onStatus({phase:'java',message:'Verificando o GraalVM 17 do Floas…',busy:true})
         const file=await graal({root:runtimeDir,signal,cacheOnly,fetchImpl})
         check();return file
     }
@@ -176,7 +186,7 @@ async function preflightJava({runtimeDir,javaPath,javaProvider='temurin',signal:
     check()
     if(local)return local
     if(cacheOnly)throw incompleteCache()
-    onStatus({phase:'java',message:'Baixando e verificando o '+label+' para o Lunar…',busy:true})
+    onStatus({phase:'java',message:'Baixando e verificando o '+label+' para o Floas…',busy:true})
     const file=await install({runtimeDir,signal,fetchImpl})
     check();return file
 }
@@ -220,7 +230,7 @@ async function prepareRuntime({runtimeDir,javaPath,javaProvider,signal:input,onS
     if(!cacheOnly)await fs.mkdir(runtimeDir,{recursive:true})
     const root=await fs.realpath(runtimeDir).catch(e=>{if(cacheOnly&&e.code==='ENOENT')throw incompleteCache();throw e})
     const stage=(phase,message)=>{signal.throwIfAborted();onStatus({phase,message,busy:true})}
-    stage('java','Verificando Java 17…')
+    stage('java','Verificando o Java do modpack…')
     const java=await preflightJava({runtimeDir:root,javaPath,javaProvider,signal,cacheOnly,fetchImpl,onStatus})
     stage('minecraft','Preparando Minecraft 1.20.1…')
     const vdir=path.join(root,'versions',MC),json=path.join(vdir,MC+'.json'), jar=path.join(vdir,MC+'.jar')

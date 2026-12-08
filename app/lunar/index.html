@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Lunar SMP · Launcher</title>
-  <link href="style.css" rel="stylesheet"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="installed-view.js" defer></script>
+  <title>FloasSMP Launcher</title>
+  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
 </head>
 <body data-entry-pending>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -26,23 +26,57 @@
     <symbol id="ico-gear" viewBox="0 0 24 24"><path d="M9 3h6l.7 2.2 2.1 1.2 2.3-.4 2 3.7-1.6 1.8v2.4l1.3 1.7-2.2 3.6-2.3-.4-2 1.1-.8 2.1H9.4l-.7-2.1-2-1.2-2.4.3-2-3.7 1.5-1.7v-2.3L2.4 9.5l2.1-3.6 2.2.4 2-1.2z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
     <symbol id="ico-user" viewBox="0 0 24 24"><path d="M8 3h8v8H8zM5 15h14v6H5z"/></symbol>
     <symbol id="ico-mountain" viewBox="0 0 24 24"><path d="m2 20 7-13 5 8 3-5 5 10H2Z"/><path d="m6 13 3 1 2-2"/><circle cx="16.5" cy="5" r="1.5"/></symbol>
+    <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21h4"/></symbol>
+    <symbol id="ico-speaker" viewBox="0 0 24 24"><path d="M3 9h4l7-5v16l-7-5H3z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="ico-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a2 2 0 0 0 2 2h3l2.1 4.5h3l-2.6-5.8L19 19V5L9 9H5a2 2 0 0 0-2 1Z"/><path d="M21 9a5 5 0 0 1 0 6"/></symbol>
+    <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="ico-forum" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+    <symbol id="ico-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Zm14-15a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5"/></symbol>
+    <symbol id="ico-message" viewBox="0 0 24 24"><path d="M4 4h16v14H9l-5 3V4Z"/><path d="M8 9h8m-8 4h6"/></symbol>
     <symbol id="ico-up" viewBox="0 0 24 24"><path d="m4 16 8-8 8 8"/></symbol>
   </svg>
   <main id="home" aria-label="Menu principal" inert>
     <div class="scene" aria-hidden="true"><div id="panorama-surface"></div></div>
-    <div class="native-bar"><div></div><div class="window-controls">
+    <div class="native-bar"><div class="window-brand"><img src="assets/lirio.svg" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
       <button data-window="minimize" aria-label="Minimizar"><svg class="ico"><use href="#ico-dash"/></svg></button>
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
       <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
     </div></div>
-    <h1 class="game-title"><img src="assets/title3.png" alt="Lunar SMP — Temporada 3"></h1>
+    <button type="button" id="announcement-banner" data-panel="announcements" hidden aria-label="Abrir anúncio publicado pela staff">
+      <span class="announcement-glyph" aria-hidden="true"><img src="assets/lirio.svg" alt=""></span>
+      <span class="announcement-copy"><span class="announcement-kicker">✦ COMUNICADO DA EQUIPE</span><strong id="announcement-banner-title"></strong><span id="announcement-banner-content"></span></span><span class="announcement-petals" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="announcement-expand" aria-hidden="true"><svg class="ico"><use href="#ico-navigate"/></svg></span>
+    </button>
+
+    <div class="launcher-header-actions">
+    <nav class="top-quick-actions" aria-label="Avisos e novidades">
+      <button class="quick-action" type="button" id="nav-announcements" data-panel="announcements" title="Anúncios da staff" aria-label="Expandir anúncios"><span class="announcements-emoji" aria-hidden="true">📢</span><b id="announcements-badge" aria-hidden="true"></b></button>
+      <button class="quick-action" type="button" id="nav-changelogs" data-panel="changelogs" title="Histórico de atualizações" aria-label="Expandir changelog"><svg class="ico"><use href="#ico-list"/></svg></button>
+      <button class="quick-action" type="button" id="nav-notifications" title="Notificações da comunidade" aria-label="Abrir notificações da comunidade"><svg class="ico"><use href="#ico-bell"/></svg><b id="notifications-badge" aria-hidden="true"></b></button>
+    </nav>
     <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
-    <section class="game-options" aria-label="Menu da temporada"><div class="season-line"><i></i>TEMPORADA 03</div><h2>Menu do jogo</h2><div class="option-grid"><button class="game-option" data-panel="account" id="nav-account"><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
-<button class="game-option" id="nav-mods" data-panel="mods"><svg class="ico" aria-hidden="true"><use href="#ico-box"/></svg><span>Mods</span><b aria-hidden="true">›</b></button>
-<button class="game-option" id="nav-settings" data-panel="settings"><svg class="ico" aria-hidden="true"><use href="#ico-gear"/></svg><span>Configurações</span><b aria-hidden="true">›</b></button>
-<button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button></div></section>
+    </div>
+    <h1 class="game-title"><span class="title-mark"><img src="assets/lirio.svg" alt="">FloasSMP</span><span class="title-sub">Portal do jogador</span></h1>
+
+    <div id="launcher-menu-backdrop" hidden aria-hidden="true"></div>
+    <div class="launcher-menu-anchor">
+      <button type="button" id="menu-toggle" class="launcher-menu-toggle" aria-expanded="false" aria-controls="launcher-menu" aria-label="Abrir menu do launcher" title="Abrir menu"><svg class="ico" aria-hidden="true"><use href="#ico-menu"/></svg><span class="sr-only">Menu</span></button>
+      <section id="launcher-menu" class="game-options" hidden aria-label="Menu lateral do FloasSMP">
+        <div class="season-line"><i></i>FLOAS • LAUNCHER</div><h2>Explorar</h2>
+        <div class="option-grid">
+          <button class="game-option" data-panel="account" id="nav-account"><svg class="ico"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-mods" data-panel="mods"><svg class="ico"><use href="#ico-box"/></svg><span>Mods</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-settings" data-panel="settings"><svg class="ico"><use href="#ico-gear"/></svg><span>Configurações</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-forum" type="button"><svg class="ico"><use href="#ico-forum"/></svg><span>Fórum</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-friends" type="button"><svg class="ico"><use href="#ico-friends"/></svg><span>Amigos</span><b aria-hidden="true">›</b></button>
+          <button class="game-option" id="nav-messages" type="button"><svg class="ico"><use href="#ico-message"/></svg><span>Mensagens</span><b aria-hidden="true">›</b></button>
+        </div>
+      </section>
+    </div>
     <div class="version" id="profile-version" hidden></div>
-    <button class="scene-station" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span id="scene-caption">Paisagem da temporada</span><b aria-hidden="true">›</b></button>
+    <button class="scene-station" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span id="scene-caption">Portal do Tempo</span><b aria-hidden="true">›</b></button>
     <section class="start-menu" aria-label="Iniciar jogo">
       <div id="game-status" role="status" aria-live="polite" hidden></div>
       <button id="pack-indicator" data-panel="mods" hidden><span></span></button>
@@ -54,7 +88,7 @@
   </main>
   <dialog id="drawer" aria-labelledby="panel-title">
     <div class="drawer-sheet">
-      <header><div><div class="panel-game">Lunar SMP <i>/</i> Temporada 3</div><h2 id="panel-title">Mods</h2></div><button class="close-btn" id="panel-close" aria-label="Fechar painel" title="Fechar (Esc)"><svg class="ico"><use href="#ico-close"/></svg></button></header>
+      <header><div><div class="panel-game">FloasSMP <i>/</i> Portal do jogador</div><h2 id="panel-title">Mods</h2></div><button class="close-btn" id="panel-close" aria-label="Fechar painel" title="Fechar (Esc)"><svg class="ico"><use href="#ico-close"/></svg></button></header>
       <div class="drawer-scroll" id="drawer-scroll">
         <section id="mods" hidden>
           <div class="section-top"><p class="section-heading" id="mod-overview">Mods da instância</p><button class="quiet-btn" id="refresh"><svg class="ico"><use href="#ico-reload"/></svg>Reler lista</button></div>
@@ -63,7 +97,7 @@
           <p id="library-pack-state" class="hint" role="status" hidden></p><progress id="library-pack-progress" aria-label="Progresso do modpack na biblioteca" max="100" hidden></progress>
           <p class="hint" id="mod-subtitle"></p>
           <details id="duplicates" class="duplicates" hidden><summary>Possíveis versões duplicadas <span id="duplicate-count"></span></summary><p>Os nomes destes arquivos ativos são parecidos. Confira com o servidor qual versão ele recomenda antes de jogar. Nenhum arquivo foi removido.</p><ul id="duplicate-files"></ul></details>
-          <div class="toolbar"><label class="search"><svg class="ico"><use href="#ico-search"/></svg><input id="search" type="search" placeholder="Buscar nome ou arquivo…" aria-label="Buscar mods" autocomplete="off"></label><select id="filter" aria-label="Filtrar mods"><option value="all">Todos os mods</option><option value="optional">Opcionais</option><option value="enabled">Ativados</option><option value="disabled">Desativados</option><option value="locked">Protegidos</option></select></div>
+          <div class="toolbar"><label class="search"><svg class="ico"><use href="#ico-search"/></svg><input id="search" type="search" placeholder="Buscar nome ou arquivo…" aria-label="Buscar mods" autocomplete="off"></label><select id="filter" aria-label="Filtrar mods"><option value="all">Todos os mods</option><option value="optional">Opcionais no cliente</option><option value="client">Todos só de cliente</option><option value="enabled">Ativados</option><option value="disabled">Desativados</option><option value="locked">Protegidos</option></select></div>
           <p id="results" aria-live="polite"></p><div id="mod-list"></div>
         </section>
         <section id="account" hidden>
@@ -71,12 +105,12 @@
           <p id="account-detail" class="hint"></p>
           <div class="actions"><button type="button" class="small-primary" id="add-account">Adicionar conta</button><button id="account-sign-out" class="quiet-btn" hidden>Sair da conta ativa</button></div>
           <section class="setting group-line" id="account-picker" hidden aria-label="Adicionar conta">
-            <h3>Adicionar conta</h3><div class="actions"><button type="button" id="account-sign-in" class="quiet-btn">Conta Microsoft</button><button type="button" id="choose-local" class="quiet-btn">Conta Lunar</button><button id="cancel-picker" type="button" class="quiet-btn">Voltar</button></div>
+            <h3>Adicionar conta</h3><div class="actions"><button type="button" id="account-sign-in" class="quiet-btn">Conta Microsoft</button><button type="button" id="choose-local" class="quiet-btn">Conta local</button><button id="cancel-picker" type="button" class="quiet-btn">Voltar</button></div>
             <div id="picker-remember-slot"></div>
           </section>
           <form class="setting group-line" id="local-form" method="post" autocomplete="off" hidden>
-            <h3 id="local-form-title">Conta Lunar</h3>
-            <div class="actions" id="auth-tabs" aria-label="Acesso Lunar"><button id="local-login-tab" type="button" class="quiet-btn" aria-pressed="false">Entrar</button><button id="local-create-tab" type="button" class="quiet-btn" aria-pressed="true">Criar conta</button></div>
+            <h3 id="local-form-title">Conta local</h3>
+            <div class="actions" id="auth-tabs" aria-label="Acesso local"><button id="local-login-tab" type="button" class="quiet-btn" aria-pressed="false">Entrar</button><button id="local-create-tab" type="button" class="quiet-btn" aria-pressed="true">Criar conta</button></div>
             <label class="field-label" for="local-name">Nickname do Minecraft</label>
             <input id="local-name" class="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="name-rule name-status" required>
             <p id="name-rule" class="source-hint">Use de 3 a 16 letras de A a Z, números ou sublinhado (_). Não use espaços nem acentos.</p><p id="name-status" class="hint" role="status"></p>
@@ -91,6 +125,21 @@
           </section>
         </section>
         <section id="scenes" hidden><p class="hint">Escolha a paisagem do menu principal.</p><div id="gallery-host"></div><label class="cycle-label"><input type="checkbox" id="scene-cycle"> Alternar os cenários a cada minuto</label></section>
+        <section id="announcements" hidden>
+          <div class="section-top"><h3 class="section-heading">Anúncios da staff</h3><button class="quiet-btn" id="announcements-refresh" type="button"><svg class="ico" aria-hidden="true"><use href="#ico-reload"/></svg>Atualizar</button></div>
+          <p class="hint">Comunicados ficam salvos aqui mesmo depois que deixam o destaque do topo.</p>
+          <div id="announcements-list" class="news-feed" aria-live="polite"></div>
+        </section>
+        <section id="notifications" hidden>
+          <h3 class="section-heading">Notificações</h3>
+          <p class="hint">Avisos de anúncios e novas versões do modpack.</p>
+          <div id="notifications-list" class="news-feed" aria-live="polite"></div>
+        </section>
+        <section id="changelogs" hidden>
+          <h3 class="section-heading">Histórico de atualizações</h3>
+          <p class="hint">Arquivos adicionados, removidos e atualizados depois de cada atualização concluída do modpack.</p>
+          <div id="changelogs-list" class="news-feed" aria-live="polite"></div>
+        </section>
         <section id="settings" hidden>
           <nav class="settings-tabs" aria-label="Categorias das configurações"><button type="button" id="settings-game" data-setting-tab="game" aria-pressed="true">Jogo</button><button type="button" id="settings-appearance" data-setting-tab="appearance" aria-pressed="false">Aparência</button></nav>
           <div data-setting-page="game">
@@ -102,21 +151,43 @@
                 <button type="button" id="save-game" class="small-primary">Salvar preferências</button>
               </fieldset></div>
             <div class="setting"><h3>Pastas do perfil</h3><p class="hint">Abrir no explorador de arquivos.</p><div class="folder-grid"><button class="quiet-btn" data-folder="instance"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Instância</button><button class="quiet-btn" data-folder="mods"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Mods</button><button class="quiet-btn" data-folder="screenshots"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Capturas</button><button class="quiet-btn" data-folder="logs"><svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>Logs</button></div></div>
+            <div class="setting">
+              <h3>Otimização automática</h3>
+              <p class="hint">O launcher detecta seu hardware e sugere um perfil. Você pode escolher outro manualmente. O perfil será aplicado uma vez antes de iniciar o jogo, sem reverter ajustes feitos depois dentro do Minecraft.</p>
+              <label class="field-label" for="performance-profile">Perfil de desempenho</label>
+              <select class="url" id="performance-profile" disabled>
+                <option value="auto">Automático (recomendado)</option>
+                <option value="economy">Econômico</option>
+                <option value="balanced">Equilibrado</option>
+                <option value="high">Alto desempenho</option>
+              </select>
+              <p class="source-hint" id="performance-detail" role="status" aria-live="polite">Detectando hardware…</p>
+              <button class="quiet-btn" type="button" id="save-performance" disabled>Salvar perfil</button>
+            </div>
             <div class="setting"><h3>Memória e Java</h3>
               <p class="hint">A memória reservada e a versão do Java são usadas na próxima abertura do Minecraft.</p>
               <div class="runtime-field"><label for="ram-mib">RAM para o jogo <small>(MiB)</small></label><input id="ram-mib" type="number" min="2000" max="32768" step="1" inputmode="numeric" aria-describedby="ram-hint" disabled><button class="quiet-btn" id="save-runtime" disabled>Salvar RAM</button></div>
               <p class="source-hint" id="ram-hint"></p>
-              <label class="field-label" for="java-provider">Distribuição do Java 17</label>
+              <label class="field-label" for="java-provider">Distribuição do Java</label>
               <select class="url" id="java-provider" aria-describedby="java-provider-help" disabled>
-                <option value="temurin">Eclipse Temurin 17 (padrão)</option>
-                <option value="graalvm">GraalVM 17 · Liberica NIK (BellSoft)</option>
+                <option value="temurin21">Eclipse Temurin 21 (padrão)</option>
+                <option value="graalvm21">GraalVM 21 (opcional)</option>
+                <option value="temurin">Java 17 · Eclipse Temurin (compatibilidade)</option>
+                <option value="graalvm">GraalVM 17 · Liberica NIK (legado)</option>
                 <option value="manual" id="java-provider-manual" hidden disabled>Executável escolhido manualmente</option>
               </select>
-              <p class="source-hint" id="java-provider-help">Ao escolher GraalVM, o Lunar o baixa se necessário. A instalação fica na pasta do launcher e não muda o Java do Windows.</p>
+              <p class="source-hint" id="java-provider-help">O padrão é o Temurin 21. Para experimentar outra opção de memória, escolha GraalVM 21. Na primeira vez, o launcher baixa cerca de 260 MiB da BellSoft (Java 21.0.13.1). A troca não muda o limite de RAM nem o Java do Windows.</p>
               <p class="source-hint" id="java-download-status" role="status" aria-live="polite"></p>
-              <p class="instance-path" id="java-path">Verificando…</p><div class="actions"><button class="quiet-btn" id="choose-java" disabled>Escolher executável</button><button class="quiet-btn" id="reset-java" disabled>Restaurar Temurin</button></div>
+              <p class="instance-path" id="java-path">Verificando…</p><div class="actions"><button class="quiet-btn" id="choose-java" disabled>Escolher executável</button><button class="quiet-btn" id="reset-java" disabled>Restaurar Java padrão</button></div>
             </div><div class="setting"><h3>Sistema</h3><p class="hint" id="runtime-info">Informações indisponíveis.</p><div class="actions"><button class="quiet-btn" id="copy-diagnostics">Copiar diagnóstico</button></div></div>
-          <div class="setting"><h3>Perfil gerenciado</h3><p class="hint">O launcher instala o modpack na própria pasta de jogo. Para trocar de pasta, selecione outro perfil gerenciado do Lunar SMP.</p>
+            <section class="setting" aria-labelledby="launcher-update-title">
+              <h3 id="launcher-update-title">Atualizações do launcher</h3>
+              <p class="hint">Ao abrir, o launcher verifica se há uma nova versão. Ele baixa a atualização em segundo plano e reabre automaticamente quando o jogo e as operações em andamento terminam.</p>
+              <p id="launcher-update-status" class="source-hint" role="status" aria-live="polite">Consultando o estado do launcher…</p>
+              <progress id="launcher-update-progress" aria-label="Download da atualização do launcher" max="100" hidden></progress>
+              <div class="actions"><button type="button" id="check-launcher-update" class="quiet-btn" disabled>Verificar agora</button><button type="button" id="download-launcher-manually" class="quiet-btn" hidden>Baixar pelo site</button></div>
+            </section>
+          <div class="setting"><h3>Perfil gerenciado</h3><p class="hint">O launcher instala o modpack na própria pasta de jogo. Para trocar de pasta, selecione outro perfil gerenciado do FloasSMP.</p>
             <p class="instance-path" id="instance-path">Nenhuma pasta selecionada.</p><button data-choose id="profile-path" class="quiet-btn"><svg class="ico"><use href="#ico-folder"/></svg>Escolher pasta</button>
           </div>
             <section id="installed-launches"></section>
@@ -130,14 +201,30 @@
       <div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="dismiss" aria-label="Fechar mensagem"><svg class="ico"><use href="#ico-close"/></svg></button></div>
     </div>
   </dialog>
+  <dialog id="launcher-update-dialog" aria-labelledby="update-center-title" aria-describedby="update-center-description">
+    <div class="update-center-content">
+      <div class="update-center-mark" aria-hidden="true"><img src="assets/lirio.svg" alt=""><span class="update-center-orbit"></span></div>
+      <div class="update-center-eyebrow">FLOASSMP · ATUALIZAÇÃO</div>
+      <h2 id="update-center-title">Atualizando o launcher</h2>
+      <p id="update-center-description">Preparando uma versão melhor do FloasSMP…</p>
+      <div class="update-center-meter">
+        <div class="update-center-meter-head"><span id="update-center-stage">Baixando arquivos</span><strong id="update-center-percent">0%</strong></div>
+        <div id="update-center-track" class="update-center-track" role="progressbar" aria-label="Progresso de download da atualização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="update-center-fill"></span></div>
+      </div>
+      <div class="update-center-bottom"><span class="update-center-spark" aria-hidden="true"></span><span id="update-center-footnote">O launcher vai reabrir automaticamente.</span></div>
+      <button type="button" id="update-center-background" class="update-center-background">Continuar usando o launcher</button>
+    </div>
+  </dialog>
   <dialog id="welcome" aria-labelledby="welcome-title">
-    <div class="welcome-banner"><img src="assets/title3.png" alt="Lunar SMP · Temporada 3"><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+    <div class="welcome-banner"><div class="welcome-wordmark"><img src="assets/lirio.svg" alt=""><span>FloasSMP</span></div><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
     <div class="welcome-content"><h2 id="welcome-title" tabindex="-1" autofocus>Verificando sessão…</h2>
       <p id="welcome-description" hidden></p>
       <button id="welcome-sign-in" class="welcome-primary" disabled><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Verificando conta…</span></button>
       <button id="welcome-cancel" class="welcome-secondary" hidden>Cancelar entrada com Microsoft</button>
-      <button id="welcome-local" class="welcome-secondary" disabled>Usar conta Lunar <svg class="ico"><use href="#ico-navigate"/></svg></button>
+      <button id="welcome-local" class="welcome-secondary" disabled>Entrar com nickname (conta local) <svg class="ico"><use href="#ico-navigate"/></svg></button>
+      <button type="button" id="browse-pack" class="welcome-secondary">Ver o modpack sem entrar <svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
       <div id="welcome-remember-slot"><div id="remember-control" hidden><label class="cycle-label remember-choice"><input type="checkbox" id="remember-me" autocomplete="off" aria-describedby="remember-help" disabled> Lembrar de mim neste computador</label><small id="remember-help" hidden>O armazenamento seguro não está disponível. Você ainda pode entrar.</small></div></div>
+      <p class="source-hint" data-launcher-ready role="status" hidden></p>
       <p class="welcome-status" id="welcome-status" role="status"></p>
     </div>
   </dialog>

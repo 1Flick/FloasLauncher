@@ -39,7 +39,7 @@ test('rejeita dados inválidos, jogo aberto e gravação fora de uma pasta de pe
     assert.equal((await saveGameSettings(root,sample,{isBusy:async()=>true})).ok,false)
     await assert.rejects(fs.stat(file),{code:'ENOENT'})
     assert.equal((await gameSettings('relative')).ok,false)
-    await fs.unlink(path.join(root,'lunar-instance.json'))
+    await fs.unlink(path.join(root,'floas-instance.json'))
     assert.equal((await saveGameSettings(root,sample)).ok,false)
 })
 test('atalhos só abrem as pastas locais permitidas; diagnóstico informa RAM do perfil sem dados privados',async t=>{

@@ -32,11 +32,11 @@ async function temp(t){
     t.after(()=>fs.rm(root,{recursive:true,force:true}))
     return root
 }
-test('Jogar: cache ou Java automático sem diálogo; sessão e cancelamento continuam obrigatórios',async t=>{
+test('Jogar com Temurin 17 selecionado usa cache ou instalação automática e respeita sessão e cancelamento',async t=>{
     const runtimeDir=await temp(t), present=path.join(runtimeDir,'java-validado'), official=path.join(runtimeDir,'temurin-java')
     async function run({who=session,pack=true,found=null,cancel=false,revoke=false,manual='',invalidManual=false,cacheOnly=false}={}){
         const calls=[],controller=new AbortController();let latest=who
-        const op=preparePlaySession({session:who,getSession:()=>latest,signal:controller.signal,readOptions:async()=>({javaPath:manual,memoryMiB:4096}),
+        const op=preparePlaySession({session:who,getSession:()=>latest,signal:controller.signal,readOptions:async()=>({javaProvider:'temurin',javaPath:manual,memoryMiB:4096}),
             hasDistribution:async()=>{calls.push('distribuição');return pack},
             prepareJava:opts=>preflightJava({...opts,runtimeDir,cacheOnly,find:async()=>{calls.push('procurar');if(cancel)controller.abort();if(revoke)latest=null;return found},
                 verify:async file=>{calls.push('manual');if(invalidManual)throw Error('Java inválido');return file},
@@ -59,7 +59,7 @@ test('Jogar com nickname consulta o índice sempre, aplica atualização, não e
     const root=await temp(t),profile=path.join(root,'perfil'),dataDir=path.join(root,'metadados')
     const channel='https://mods.example.org/lunar/canal.json',asset='https://mods.example.org/lunar/files/fixture.bin'
     let bytes=Buffer.from('lunar QA fixture'),release='1.0.0',unreachable=false
-    const manifest=()=>({format:2,id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28',version:release,files:[
+    const manifest=()=>({format:2,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28',version:release,files:[
         {path:'mods/Fixture.jar',url:asset,sha256:createHash('sha256').update(bytes).digest('hex'),size:bytes.length}]})
     const requested=[],who=localSession()
     const svc=createPackService({getProfile:()=>profile,ensureProfile:async()=>(await ensureLunarInstance(profile)).path,

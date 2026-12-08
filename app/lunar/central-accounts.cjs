@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{randomBytes}=require('nod
 const {validName,offlineUuid}=require('./local-identities.cjs')
 const {validatePassword}=require('./local-credentials.cjs')
 const {lunarToken}=require('./session-vault.cjs')
-const base='https://cyraxvlr.xyz/lunar/api/v1/accounts/'
+const base='https://floas-smp.squareweb.app/lunar/api/v1/accounts/'
 const fail=message=>Object.assign(Error(message),{expected:true})
 const idFor=name=>'lunar:'+name.toLowerCase()
 

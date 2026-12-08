@@ -1,29 +1,49 @@
 'use strict'
 
-const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage } = require('electron')
+const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage, session } = require('electron')
 const fs = require('node:fs/promises')
+const os = require('node:os')
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
-const { createRuntimePrefs } = require('./app/lunar/runtime-prefs.cjs')
+const { createRuntimePrefs, DEFAULT_JAVA_PROVIDER } = require('./app/lunar/runtime-prefs.cjs')
 const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { readState, toggleMod, ensureLunarInstance, identifyLunarInstance } = require('./app/lunar/instance.cjs')
-const { gameSettings, saveGameSettings, openFolder, runtimeInfo } = require('./app/lunar/game-options.cjs')
+const { gameSettings, saveGameSettings, applyPerformanceOptions, openFolder, runtimeInfo } = require('./app/lunar/game-options.cjs')
+const { createPerformanceProfile } = require('./app/lunar/performance-profile.cjs')
 const { authorizeNative }=require('./app/lunar/native-microsoft.cjs')
 const { createAccountService } = require('./app/lunar/account.cjs')
 const { createPackService } = require('./app/lunar/pack-service.cjs')
 const { channelDefault } = require('./app/lunar/channel-default.cjs')
 const { playInstance, preparePlaySession, assertCurrentGameSession } = require('./app/lunar/play.cjs')
+const { createLauncherUpdater } = require('./app/lunar/launcher-update.cjs')
+const { atStartup, createRestartCoordinator, startPack } = require('./app/lunar/floas-start.cjs')
 const { preflightJava } = require('./app/lunar/native-runtime.cjs')
 const { isManagedProfile } = require('./app/lunar/pack-install.cjs')
+const { createPackNews } = require('./app/lunar/pack-news.cjs')
+const { createAnnouncementClient } = require('./app/lunar/announcements.cjs')
 
 const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
 const empty = () => ({ instance: null, mods: [] })
-let mainWindow, selectedPath, packs, accounts, accountBoot
+let mainWindow, forumWindow, selectedPath, packs, accounts, accountBoot
+let launcherUpdater, launcherRestart
+const launcherUnavailable=()=>({phase:'unavailable',version:null,percent:null,message:'A atualização automática não está disponível nesta cópia do launcher.'})
+function launcherState(){return launcherUpdater?.state() || launcherUnavailable()}
+async function checkLauncher(manual=false) {
+    try {
+        const status=await launcherUpdater?.check({manual})
+        if (status?.phase==='ready') launcherRestart?.ready()
+    } catch { /* O jogo continua disponível se o canal estiver inacessível. */ }
+}
+function allowStartupPack() {
+    return !closingAfterInstall && !busyGame() && !launcherRestart?.stopping() &&
+        !['ready','applying'].includes(launcherState().phase)
+}
 let closingAfterInstall = false
 let runtimeEdit=false
-let prefs, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
+let detectedGpuName=''
+let prefs, performanceProfile, packNews, announcements, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
 let gameView={phase:'idle',message:'',busy:false}
 const notifyGame = value => {
     gameView={phase:String(value.phase||'preparing'),message:String(value.message||''),busy:!!value.busy}
@@ -34,19 +54,24 @@ const running=()=>{if(!Number.isInteger(gamePid)||gamePid<=0)return false;try{pr
 const busyGame=()=>launchPending||running()
 async function pickOldRun(){
     try{const info=JSON.parse(await fs.readFile(runMarker,'utf8'));gamePid=info.pid}catch{}
-    if(running())notifyGame({phase:'running',message:'O Minecraft iniciado pelo Lunar está em execução.',busy:true})
+    if(running())notifyGame({phase:'running',message:'O Minecraft iniciado pelo FloasSMP está em execução.',busy:true})
     else gamePid=null
 }
 async function details(){
     const [machine,options]=await Promise.all([runtimeInfo(selectedPath,app.getVersion()),prefs.read()])
-    return {...machine,...options,memoryProfile:options.memoryMiB+' MiB',javaDetail:options.javaPath?'Java escolhido por você.':options.javaProvider==='graalvm'?'GraalVM 17 · Liberica NIK.':'Eclipse Temurin 17 x64 automático.'}
+    return {...machine,...options,defaultJavaProvider:DEFAULT_JAVA_PROVIDER,memoryProfile:options.memoryMiB+' MiB',javaDetail:options.javaPath?'Java escolhido por você.':options.javaProvider==='temurin21'?'Eclipse Temurin 21 JRE · HotSpot x64.':options.javaProvider==='graalvm21'?'GraalVM 21 · Liberica NIK Core (BellSoft).':options.javaProvider==='graalvm'?'GraalVM 17 · Liberica NIK.':'Eclipse Temurin 17 x64 (compatibilidade).'}
 }
 let pending = Promise.resolve()
-app.setName('Lunar SMP')
-app.setAppUserModelId('br.lunarsmp.launcher')
+app.setName('FloasSMP Launcher')
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+    const floasDir = path.join(app.getPath('appData'), 'FloasSMP Launcher')
+    require('node:fs').mkdirSync(floasDir, {recursive:true})
+    app.setPath('userData', floasDir)
+}
+app.setAppUserModelId('br.floas.launcher')
 
 function settingsFile() {
-    return path.join(app.getPath('userData'), 'lunar-instance-choice.json')
+    return path.join(app.getPath('userData'), 'floas-instance-choice.json')
 }
 
 async function hasDistribution(){
@@ -58,25 +83,49 @@ async function detectInstance() {
         const {instancePath}=JSON.parse(await fs.readFile(settingsFile(),'utf8'))
         if(typeof instancePath==='string'&&path.isAbsolute(instancePath))return (await identifyLunarInstance(instancePath)).path
     }catch{/* Não importar caminhos nem perfis de versões anteriores. */}
-    return (await ensureLunarInstance(path.join(userDir(),'instances','lunar-smp-t3'))).path
+    return (await ensureLunarInstance(path.join(userDir(),'instances','floas-smp'))).path
 }
 
 function state() { return selectedPath ? readState(selectedPath) : Promise.resolve(empty()) }
 
+// These calls do not start a session or write the profile. They remain available while restarting.
+const readOnlyCalls=new Set(['announcements','announcements-refresh','pack-news','performance','launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
 function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
         if (!mainWindow || event.sender !== mainWindow.webContents ||
             event.senderFrame !== mainWindow.webContents.mainFrame ||
             event.senderFrame.url !== pathToFileURL(page).href) throw new Error('Origem não autorizada.')
-        // Uma escolha de pasta não pode concorrer com um clique de mod ou de jogo.
-        if (!serial) return action(...args)
-        const next = pending.then(() => action(...args))
-        pending = next.catch(() => {})
-        return next
+        const invoke=()=>{
+            if (!serial) return action(...args)
+            const next=pending.then(()=>action(...args))
+            pending=next.catch(()=>{})
+            return next
+        }
+        // Reserve queued writes and dialogs before they get their turn on the serial queue.
+        return readOnlyCalls.has(name) ? invoke() : launcherRestart.protect(invoke)
     })
 }
 
 function installHandlers() {
+    handle('forum',()=>{openForumWindow('/forum');return {ok:true}},false)
+    handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
+    handle('community-unread',async()=>{
+        try{
+            const guest=session.fromPartition('persist:floas-forum')
+            const response=await guest.fetch('https://floas-smp.squareweb.app/api/community/notifications',{
+                method:'GET',headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000),cache:'no-store'
+            })
+            if(!response.ok)return 0
+            const result=await response.json()
+            return Number.isSafeInteger(result?.unread)?Math.min(Math.max(0,result.unread),99):0
+        }catch{return 0}
+    },false)
+    handle('launcher-update-state',launcherState,false)
+    handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
+    handle('launcher-update-website',async()=>{
+        await shell.openExternal('https://floas-smp.squareweb.app/downloads/FloasSMP-Launcher.exe')
+        return null
+    },false)
     const editRuntime=fn=>async (...args)=>{
         if(runtimeEdit||javaChoice.busy())return {ok:false,message:'Aguarde a alteração do Java.'}
         runtimeEdit=true
@@ -86,11 +135,35 @@ function installHandlers() {
     handle('account', async () => {await accountBoot;return accounts.accountState()}, false)
     handle('sign-in', async remember => {await accountBoot;return accounts.signIn(remember===true)}, false)
     handle('sign-out', () => {launchAbort?.abort();return accounts.signOutAndWait()}, false)
-    handle('local-profile', async (action,payload) => {await accountBoot;return accounts.localProfile(action,payload)}, false)
+    handle('local-profile', async (action,payload) => {await accountBoot;if(!['list','selectMicrosoft'].includes(action))return {ok:false,message:'Use sua conta Microsoft para jogar no FloasSMP.'};return accounts.localProfile(action,payload)}, false)
+    handle('announcements',()=>announcements.get())
+    handle('announcements-refresh',()=>announcements.refresh(),false)
+    handle('announcements-read',ids=>announcements.markRead(ids))
+    handle('pack-news', () => packNews.read())
+    handle('pack-news-mark-read', ids => packNews.markRead(ids))
     handle('game-options', () => gameSettings(selectedPath))
     handle('save-game-options', values => saveGameSettings(selectedPath, values, {isBusy:async()=>packs.busy()||busyGame()}))
     handle('folder', kind => openFolder(selectedPath,kind,shell))
     handle('runtime', details)
+    handle('performance',()=>performanceProfile.read())
+    const applyPerformance=async()=>performanceProfile.apply(selectedPath,{
+        gameOptions:applyPerformanceOptions,
+        readRuntime:()=>prefs.read(),
+        saveRuntime:values=>prefs.save(values),
+        readMods:readState,
+        toggleMod:(profile,id,enabled)=>toggleMod(profile,id,enabled,()=>packs.busy()||busyGame())
+    })
+    handle('set-performance',async mode=>{
+        if(busyGame()||packs.busy()||runtimeEdit)return {ok:false,message:'Feche o Minecraft ou aguarde a atualização do pack.'}
+        try{
+            const profile=await performanceProfile.set(mode)
+            if(!selectedPath)return {ok:true,...profile,message:'Perfil salvo; instale o modpack para aplicar.'}
+            const applied=await applyPerformance()
+            return {ok:true,...profile,applied,
+                message:applied.notes?.length?applied.notes.join('; '):
+                applied.changedMods+' mods opcionais desativados. Abra Mods para conferir.'}
+        }catch(e){return {ok:false,message:e.message||'Não foi possível aplicar o perfil.'}}
+    })
     handle('save-runtime',editRuntime(async values=>{
         if(busyGame())return {ok:false,message:'Feche o Minecraft antes de trocar a memória.'}
         try{const saved=await prefs.save({memoryMiB:values?.memoryMiB});return {ok:true,message:'RAM salva: '+saved.memoryMiB+' MiB ('+(saved.memoryMiB/1024)+' GiB).',...await details()}}
@@ -101,11 +174,11 @@ function installHandlers() {
         try{
             let javaPath=''
             if(reset!==true){
-                const result=await dialog.showOpenDialog(mainWindow,{title:'Escolha o Java 17',properties:['openFile'],...(process.platform==='win32'?{filters:[{name:'Java 17',extensions:['exe']}]}:{})})
+                const result=await dialog.showOpenDialog(mainWindow,{title:'Escolha o Java 17 ou 21',properties:['openFile'],...(process.platform==='win32'?{filters:[{name:'Java',extensions:['exe']}]}:{})})
                 if(result.canceled||!result.filePaths[0])return {ok:false,canceled:true,message:'Seleção cancelada.'}
                 javaPath=result.filePaths[0]
             }
-            await prefs.save({javaPath,javaProvider:'temurin'})
+            await prefs.save(javaPath?{javaPath}:{javaPath:'',javaProvider:DEFAULT_JAVA_PROVIDER})
             return {ok:true,message:javaPath?'Java selecionado. A versão será conferida antes da partida.':'Java automático restaurado.',...await details()}
         }catch(e){return {ok:false,message:e.code?'Não foi possível salvar o Java.':e.message}}
     }))
@@ -117,7 +190,7 @@ function installHandlers() {
     handle('diagnostics',async () => {
         const [current,env]=await Promise.all([state(),details()])
         const info=[
-            'Lunar SMP '+env.version+' | '+env.platform,
+            'FloasSMP '+env.version+' | '+env.platform,
             'Minecraft: '+(current.instance?.minecraft || 'sem perfil')+' | Loader: '+(current.instance?.loader || '—'),
             'Mods: '+current.mods.length+' / '+current.mods.filter(m=>m.enabled).length+' ativos / '+current.mods.filter(m=>m.optional).length+' opcionais',
             'RAM física: '+env.memoryGiB+' GiB | RAM do perfil: '+env.memoryProfile,
@@ -129,11 +202,18 @@ function installHandlers() {
     handle('state', state)
     handle('pack', () => packs.snapshot())
     handle('cancel', () => { if (['checking','downloading'].includes(packs.snapshot().phase)) packs.cancel(); return packs.snapshot() })
-    handle('install', () => busyGame()?{ok:false,message:'Feche o jogo antes de instalar o modpack.'}:packs.apply())
+    handle('install', async()=>{
+        if(busyGame())return {ok:false,message:'Feche o jogo antes de instalar o modpack.'}
+        const result=await packs.apply()
+        if(result.ok&&selectedPath&&!busyGame()&&!packs.busy()){
+            try{await applyPerformance()}catch(e){console.warn('Falha no perfil após atualizar o pack:',e.message)}
+        }
+        return result
+    })
     handle('choose', async () => {
         if (packs.busy() || busyGame()) return {...await state(),error:'Aguarde a distribuição terminar ou cancele o download antes de trocar a pasta.'}
         const result = await dialog.showOpenDialog(mainWindow, {
-            title: 'Selecione outra instância do Lunar SMP',
+            title: 'Selecione outra instância do FloasSMP',
             buttonLabel: 'Usar esta instância',
             properties: ['openDirectory'],
             ...(selectedPath ? { defaultPath: path.dirname(selectedPath) } : {})
@@ -165,9 +245,9 @@ function installHandlers() {
         if(javaChoice.busy()||runtimeEdit)return {ok:false,message:'Aguarde a alteração do Java antes de jogar.'}
         if(target!==undefined&&target!=='installed')return {ok:false,message:'Tipo de instalação inválido.'}
         if(togglingMod)return {ok:false,message:'Aguarde a alteração do mod antes de iniciar o jogo.'}
-        if(busyGame())return {ok:false,message:'O Lunar já está preparando ou executando o Minecraft.'}
+        if(busyGame())return {ok:false,message:'O launcher já está preparando ou executando o Minecraft.'}
         const session=accounts.getGameSession()
-        if(!session)return {ok:false,message:'Entre na conta Lunar ou com a Microsoft para jogar.'}
+        if(!session)return {ok:false,message:'Entre com sua conta Microsoft para jogar.'}
         // Reserve this launch synchronously, before checking the channel or doing any file I/O.
         const generation=++gameGeneration, ctrl=new AbortController()
         launchAbort=ctrl;launchAccount=session;launchPending=true
@@ -187,6 +267,14 @@ function installHandlers() {
                 readOptions:prefs.read,signal:ctrl.signal,hasDistribution,prepareJava:args=>preflightJava({...args,runtimeDir,
                     onStatus:notifyGame})})
                 gamePath=selectedPath
+                try{
+                    await performanceProfile.apply(gamePath,{
+                        gameOptions:applyPerformanceOptions,
+                        readRuntime:()=>prefs.read(),saveRuntime:values=>prefs.save(values),
+                        readMods:readState,toggleMod
+                    })
+                    options.memoryMiB=(await prefs.read()).memoryMiB
+                }catch(e){console.warn('Perfil automático não aplicado:',e.message)}
             }
             const outcome=await playInstance(gamePath,{runtimeDir,...options,getSession:accounts.getGameSession,
                 signal:ctrl.signal,onStatus:status=>{if(generation===gameGeneration&&!ended)notifyGame({...status,busy:true})},
@@ -213,11 +301,49 @@ function installHandlers() {
     })
 }
 
+
+// The forum uses the same HTTPS website inside a separate, sandboxed launcher window.
+// OAuth sessions are isolated from game credentials and other external browsers.
+function openForumWindow(page='/forum'){
+    const destination=['/forum','/community','/community?tab=messages','/community?tab=notifications'].includes(page)?page:'/forum'
+    if(forumWindow&&!forumWindow.isDestroyed()){
+        forumWindow.show();forumWindow.focus()
+        void forumWindow.loadURL('https://floas-smp.squareweb.app'+destination).catch(()=>{})
+        return
+    }
+    const origin='https://floas-smp.squareweb.app'
+    const allowed=url=>{
+        try{
+            const parsed=new URL(url)
+            return parsed.protocol==='https:'&&(
+                parsed.origin===origin||
+                parsed.origin==='https://discord.com'||parsed.origin==='https://discordapp.com'
+            )
+        }catch{return false}
+    }
+    const win=new BrowserWindow({
+        title:'Comunidade • FloasSMP',width:1030,height:790,minWidth:760,minHeight:600,
+        parent:mainWindow||undefined,modal:false,show:false,autoHideMenuBar:true,
+        icon:path.join(assets,'assets','floas-icon.png'),
+        webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
+            webviewTag:false,partition:'persist:floas-forum'}
+    })
+    forumWindow=win
+    win.removeMenu()
+    win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
+    win.webContents.on('will-navigate',(event,url)=>{if(!allowed(url))event.preventDefault()})
+    win.webContents.on('will-redirect',(event,url)=>{if(!allowed(url))event.preventDefault()})
+    win.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
+    win.on('closed',()=>{if(forumWindow===win)forumWindow=null})
+    win.once('ready-to-show',()=>win.show())
+    void win.loadURL(origin+destination).catch(()=>{if(!win.isDestroyed())win.show()})
+}
+
 function showLauncher() {
     const win = new BrowserWindow({
-        title: 'Lunar SMP', width: 1180, height: 780, minWidth: 850, minHeight: 600,
-        backgroundColor: '#0c101e', frame: false, show: false, autoHideMenuBar: true,
-        icon: path.join(assets, 'assets', 'temporada.png'),
+        title: 'FloasSMP Launcher', width: 1180, height: 780, minWidth: 850, minHeight: 600,
+        backgroundColor: '#101123', frame: false, show: false, autoHideMenuBar: true,
+        icon: path.join(assets, 'assets', 'floas-icon.png'),
         webPreferences: {
             preload: path.join(assets, 'bridge.cjs'), sandbox: true,
             nodeIntegration: false, contextIsolation: true, webviewTag: false
@@ -240,6 +366,7 @@ function showLauncher() {
         if(gameView.phase==='running'&&!busyGame())notifyGame({phase:'idle',message:'Minecraft encerrado.',busy:false})
     })
     win.on('close', event => {
+        launcherRestart?.stop()
         launchAbort?.abort()
         if(javaChoice?.busy()){
             event.preventDefault()
@@ -266,7 +393,24 @@ else {
         mainWindow.focus()
     })
     app.whenReady().then(async () => {
+        try{
+            launcherUpdater=createLauncherUpdater({app,userDir:userDir(),onState:status=>{
+                const wc=mainWindow?.webContents
+                if(wc&&!wc.isDestroyed()&&wc.getURL()===pathToFileURL(page).href)wc.send('lunar:launcher-update',status)
+            }})
+        }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())
+        packNews=createPackNews(path.join(userDir(),'distribution-v2'))
+        announcements=createAnnouncementClient(path.join(userDir(),'distribution-v2'))
+        performanceProfile=createPerformanceProfile(userDir(),{hardware:()=>({totalMem:os.totalmem(),cpus:os.cpus(),gpuName:detectedGpuName})})
+        // GPU detection is best-effort; do not block opening the launcher.
+        void app.getGPUInfo('basic').then(info=>{
+            const devices=Array.isArray(info?.gpuDevice)?info.gpuDevice:[]
+            const vendor=v=>Number(v?.vendorId)
+            if(devices.length && devices.every(d=>vendor(d)===0x8086))detectedGpuName='Intel UHD Graphics'
+            else if(devices.some(d=>vendor(d)===0x10de))detectedGpuName='NVIDIA'
+            else if(devices.some(d=>vendor(d)===0x1002))detectedGpuName='AMD Radeon'
+        }).catch(()=>{})
         javaChoice=createJavaChoice({
             runtimeDir:path.join(userDir(),'runtime'),prefs,isBusy:()=>busyGame()||runtimeEdit,
             install:options=>require('./app/lunar/graalvm.cjs').ensureGraalVM(options),
@@ -277,7 +421,7 @@ else {
         runMarker=path.join(userDir(),'lunar-running.json')
         await pickOldRun()
         try {selectedPath = await detectInstance()} catch {selectedPath=null}
-        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId,
+        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId, lunarFetch:fetch,
             nativeTransport: request=>authorizeNative({...request,parent:mainWindow}),
             onChange: value => {
                 if(launchAbort&&launchAccount){
@@ -291,18 +435,50 @@ else {
         packs = createPackService({
             dataDir: path.join(userDir(),'distribution-v2'), checkRunning:async({forPlay}={})=>running()||(!forPlay&&launchPending), defaultSource: channelDefault(),
             getProfile: () => selectedPath,
-            ensureProfile: async()=>selectedPath=(await ensureLunarInstance(selectedPath||path.join(userDir(),'instances','lunar-smp-t3'))).path,
+            ensureProfile: async()=>selectedPath=(await ensureLunarInstance(selectedPath||path.join(userDir(),'instances','floas-smp'))).path,
             onChange: status => {
                 if(mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('lunar:pack-status',status)
+            },
+            onApplied:async details=>{
+                const added=await packNews.record(details)
+                if(added&&mainWindow&&!mainWindow.isDestroyed()&&!mainWindow.webContents.isDestroyed())
+                    mainWindow.webContents.send('lunar:pack-news-changed')
             }
         })
-        void packs.init()
+        launcherRestart=createRestartCoordinator({
+            busy:()=>busyGame() || packs.busy() || runtimeEdit || javaChoice.busy() || accounts.accountState().status==='waiting',
+            apply:signal=>launcherUpdater.applyAndRestart({signal}),
+            quit:()=>app.quit(),
+            resume:()=>startPack(packs,allowStartupPack)
+        })
         installHandlers()
         showLauncher()
+        // Announcements are fetched separately and never block sign-in or gameplay.
+        void announcements.refresh().then(()=>{
+            if(mainWindow&&!mainWindow.isDestroyed()&&!mainWindow.webContents.isDestroyed())
+                mainWindow.webContents.send('lunar:announcements-changed')
+        }).catch(()=>{})
+        // Query both manifests immediately. Only the automatic pack installation waits on
+        // the launcher update. Players may still browse, sign in, update the pack or play.
+        void atStartup(packs,allowStartupPack,checkLauncher)
+            .then(async()=>{
+                if(selectedPath&&!busyGame()&&!packs.busy()&&packs.snapshot().phase==='current'){
+                    try{await performanceProfile.apply(selectedPath,{
+                        gameOptions:applyPerformanceOptions,readRuntime:()=>prefs.read(),
+                        saveRuntime:values=>prefs.save(values),readMods:readState,
+                        toggleMod:(profile,id,enabled)=>toggleMod(profile,id,enabled,()=>packs.busy()||busyGame())
+                    })}catch(e){console.warn('Falha na otimização automática:',e.message)}
+                }
+            })
+            .catch(()=>console.warn('Falha ao preparar o modpack na inicialização.'))
         app.on('activate', () => { if (!mainWindow) showLauncher() })
     })
-    app.on('will-quit', () => accounts?.dispose())
+    app.on('will-quit', () => {
+        try{launcherUpdater?.close()}catch{ /* Falha de atualização não impede o fechamento normal. */ }
+        accounts?.dispose()
+    })
     app.on('before-quit', event => {
+        launcherRestart?.stop()
         launchAbort?.abort()
         if(javaChoice?.busy()){event.preventDefault();void javaChoice.cancel().then(()=>app.quit());return}
         if (packs?.busy()) {
