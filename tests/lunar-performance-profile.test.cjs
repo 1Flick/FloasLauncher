@@ -108,3 +108,29 @@ test('Economy leaves performance mods enabled and disables cosmetic optional cli
  assert.equal((await service.apply(instance,ops)).changedMods,1)
  assert.deepEqual(toggled,['Punchy.jar','Touch.jar','NewVisual.jar'])
 })
+
+
+test('Econômico preserva utilitários leves e Arcane; migração reativa apenas uma vez',async t=>{
+ const {dir,instance}=await fixture(t)
+ const {shouldDisable}=require('../app/lunar/performance-profile.cjs')
+ const keep=['arcane_anvil_fixer','controlling','emotefix','justzoom','mousetweaks','overflowingbars']
+ for(const id of keep)assert.equal(shouldDisable({optional:true,clientOnly:true},{modId:id}),false)
+ assert.equal(shouldDisable({optional:true,clientOnly:true},{modId:'stellarview',performanceClass:'cosmetic'}),true)
+ assert.equal(shouldDisable({optional:true,clientOnly:true},{modId:'dummy',performanceClass:'utility'}),false)
+ const rows=keep.map(id=>({id:id+'.jar',filename:id+'.jar',optional:true,clientOnly:true,enabled:false}))
+ let toggled=[]
+ const service=createPerformanceProfile(dir,{hardware:()=>({totalMem:8*GiB,cpus:Array(8)})})
+ // Simulate 3.7.8 having disabled these optional mods.
+ await fs.writeFile(path.join(dir,'floas-performance.json'),JSON.stringify({
+  mode:'economy',applied:{[path.resolve(instance)]:{profile:'economy',considered:rows.map(r=>r.id)}}
+ }))
+ const ops={gameOptions:async()=>{},readRuntime:async()=>({memoryMiB:5120}),
+ saveRuntime:async()=>{},readMods:async()=>({mods:rows}),
+ toggleMod:async(_instance,id,enabled)=>{toggled.push([id,enabled]);rows.find(x=>x.id===id).enabled=enabled;return {}}}
+ const migrated=await service.apply(instance,ops)
+ assert.equal(migrated.changedMods,6)
+ assert.deepEqual(toggled.map(x=>x[1]),Array(6).fill(true))
+ rows[0].enabled=false // user intentionally disables Arcane after migration
+ assert.equal((await service.apply(instance,ops)).changedMods,0)
+ assert.equal(rows[0].enabled,false)
+})
