@@ -20,6 +20,7 @@ const { createLauncherUpdater } = require('./app/lunar/launcher-update.cjs')
 const { atStartup, createRestartCoordinator, startPack } = require('./app/lunar/floas-start.cjs')
 const { preflightJava } = require('./app/lunar/native-runtime.cjs')
 const { isManagedProfile } = require('./app/lunar/pack-install.cjs')
+const { createPackNews } = require('./app/lunar/pack-news.cjs')
 
 const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
@@ -41,7 +42,7 @@ function allowStartupPack() {
 let closingAfterInstall = false
 let runtimeEdit=false
 let detectedGpuName=''
-let prefs, performanceProfile, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
+let prefs, performanceProfile, packNews, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
 let gameView={phase:'idle',message:'',busy:false}
 const notifyGame = value => {
     gameView={phase:String(value.phase||'preparing'),message:String(value.message||''),busy:!!value.busy}
@@ -87,7 +88,7 @@ async function detectInstance() {
 function state() { return selectedPath ? readState(selectedPath) : Promise.resolve(empty()) }
 
 // These calls do not start a session or write the profile. They remain available while restarting.
-const readOnlyCalls=new Set(['performance','launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
+const readOnlyCalls=new Set(['pack-news','performance','launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
 function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
         if (!mainWindow || event.sender !== mainWindow.webContents ||
@@ -121,6 +122,8 @@ function installHandlers() {
     handle('sign-in', async remember => {await accountBoot;return accounts.signIn(remember===true)}, false)
     handle('sign-out', () => {launchAbort?.abort();return accounts.signOutAndWait()}, false)
     handle('local-profile', async (action,payload) => {await accountBoot;if(!['list','selectMicrosoft'].includes(action))return {ok:false,message:'Use sua conta Microsoft para jogar no FloasSMP.'};return accounts.localProfile(action,payload)}, false)
+    handle('pack-news', () => packNews.read())
+    handle('pack-news-mark-read', ids => packNews.markRead(ids))
     handle('game-options', () => gameSettings(selectedPath))
     handle('save-game-options', values => saveGameSettings(selectedPath, values, {isBusy:async()=>packs.busy()||busyGame()}))
     handle('folder', kind => openFolder(selectedPath,kind,shell))
@@ -342,6 +345,7 @@ else {
             }})
         }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())
+        packNews=createPackNews(path.join(userDir(),'distribution-v2'))
         performanceProfile=createPerformanceProfile(userDir(),{hardware:()=>({totalMem:os.totalmem(),cpus:os.cpus(),gpuName:detectedGpuName})})
         // GPU detection is best-effort; do not block opening the launcher.
         void app.getGPUInfo('basic').then(info=>{
@@ -378,6 +382,11 @@ else {
             ensureProfile: async()=>selectedPath=(await ensureLunarInstance(selectedPath||path.join(userDir(),'instances','floas-smp'))).path,
             onChange: status => {
                 if(mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('lunar:pack-status',status)
+            },
+            onApplied:async details=>{
+                const added=await packNews.record(details)
+                if(added&&mainWindow&&!mainWindow.isDestroyed()&&!mainWindow.webContents.isDestroyed())
+                    mainWindow.webContents.send('lunar:pack-news-changed')
             }
         })
         launcherRestart=createRestartCoordinator({
