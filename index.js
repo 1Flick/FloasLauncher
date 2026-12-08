@@ -182,7 +182,14 @@ function installHandlers() {
     handle('state', state)
     handle('pack', () => packs.snapshot())
     handle('cancel', () => { if (['checking','downloading'].includes(packs.snapshot().phase)) packs.cancel(); return packs.snapshot() })
-    handle('install', () => busyGame()?{ok:false,message:'Feche o jogo antes de instalar o modpack.'}:packs.apply())
+    handle('install', async()=>{
+        if(busyGame())return {ok:false,message:'Feche o jogo antes de instalar o modpack.'}
+        const result=await packs.apply()
+        if(result.ok&&selectedPath&&!busyGame()&&!packs.busy()){
+            try{await applyPerformance()}catch(e){console.warn('Falha no perfil após atualizar o pack:',e.message)}
+        }
+        return result
+    })
     handle('choose', async () => {
         if (packs.busy() || busyGame()) return {...await state(),error:'Aguarde a distribuição terminar ou cancele o download antes de trocar a pasta.'}
         const result = await dialog.showOpenDialog(mainWindow, {
@@ -384,6 +391,15 @@ else {
         // Query both manifests immediately. Only the automatic pack installation waits on
         // the launcher update. Players may still browse, sign in, update the pack or play.
         void atStartup(packs,allowStartupPack,checkLauncher)
+            .then(async()=>{
+                if(selectedPath&&!busyGame()&&!packs.busy()&&packs.snapshot().phase==='current'){
+                    try{await performanceProfile.apply(selectedPath,{
+                        gameOptions:applyPerformanceOptions,readRuntime:()=>prefs.read(),
+                        saveRuntime:values=>prefs.save(values),readMods:readState,
+                        toggleMod:(profile,id,enabled)=>toggleMod(profile,id,enabled,()=>packs.busy()||busyGame())
+                    })}catch(e){console.warn('Falha na otimização automática:',e.message)}
+                }
+            })
             .catch(()=>console.warn('Falha ao preparar o modpack na inicialização.'))
         app.on('activate', () => { if (!mainWindow) showLauncher() })
     })
