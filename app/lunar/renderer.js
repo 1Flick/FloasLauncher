@@ -327,7 +327,22 @@ $('play').addEventListener('click', () => {
         showNotice(result?.message || 'Não foi possível iniciar o perfil.', !result?.ok)
     })
 })
+const menuToggle=$('menu-toggle'),menuPanel=$('launcher-menu')
+function setLauncherMenu(open){
+    menuPanel.hidden=!open
+    menuToggle.setAttribute('aria-expanded',String(open))
+    menuToggle.setAttribute('aria-label',open?'Fechar menu do launcher':'Abrir menu do launcher')
+}
+menuToggle.addEventListener('click',()=>setLauncherMenu(menuPanel.hidden))
+document.addEventListener('pointerdown',event=>{
+    if(!menuPanel.hidden&&!event.target.closest('.launcher-menu-anchor'))setLauncherMenu(false)
+})
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menuPanel.hidden)setLauncherMenu(false)})
+menuPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>setLauncherMenu(false)))
 $('nav-forum').addEventListener('click',async()=>{try{await api?.openForum?.()}catch(e){showNotice('Não foi possível abrir o fórum.',true)}})
+$('nav-friends').addEventListener('click',async()=>{try{await api?.openCommunity?.('friends')}catch(e){showNotice('Não foi possível abrir seus amigos.',true)}})
+$('nav-messages').addEventListener('click',async()=>{try{await api?.openCommunity?.('messages')}catch(e){showNotice('Não foi possível abrir as mensagens.',true)}})
+$('nav-notifications').addEventListener('click',async()=>{try{await api?.openCommunity?.('notifications')}catch(e){showNotice('Não foi possível abrir as notificações.',true)}})
 document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.panel, button)))
 document.querySelectorAll('[data-window]').forEach(button => button.addEventListener('click', () => api?.windowAction(button.dataset.window)))
 document.querySelectorAll('[data-choose]').forEach(button => button.addEventListener('click', choose))
