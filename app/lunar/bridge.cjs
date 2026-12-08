@@ -1,6 +1,7 @@
 'use strict'
 const { contextBridge, ipcRenderer } = require('electron')
 contextBridge.exposeInMainWorld('lunar', {
+    openForum: () => ipcRenderer.invoke('lunar:forum'),
     accountState: () => ipcRenderer.invoke('lunar:account'),
     accountSignIn: (remember=false) => ipcRenderer.invoke('lunar:sign-in',remember===true),
     accountSignOut: () => ipcRenderer.invoke('lunar:sign-out'),
