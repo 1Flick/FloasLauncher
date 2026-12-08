@@ -102,7 +102,7 @@ function renderHome() {
 }
 
 function openPanel(view, from) {
-    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários' }
+    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários', announcements:'Anúncios' }
     if (!Object.hasOwn(labels, view)) return
     const dialog = $('drawer')
     if (!dialog.open) opener = from || document.activeElement
@@ -114,6 +114,7 @@ function openPanel(view, from) {
     if (view === 'account') refreshAccount()
     if (view === 'scenes') renderGallery()
     if (view === 'mods') renderMods()
+    if (view === 'announcements') refreshAnnouncements()
     if (!dialog.open) dialog.showModal()
     $('drawer-scroll').scrollTop = 0
     ;(view === 'mods' ? $('search') : $('panel-close')).focus({ preventScroll: true })
@@ -334,6 +335,52 @@ window.addEventListener('keydown', event => {
         setNavigation(false)
     }
 })
+
+/* Staff notices use the official read-only public Floas API. */
+let staffAnnouncements = []
+let staffSeen = null
+const announcementColor = value => /^#[0-9a-fA-F]{6}$/.test(value || '') ? value : '#b9a0ef'
+function renderAnnouncements() {
+    const history = $('announcements-history')
+    history.replaceChildren()
+    for (const item of staffAnnouncements) {
+        const card = element('article', 'announcement-card')
+        card.style.setProperty('--announcement-color', announcementColor(item.color))
+        const title = element('h3', '', String(item.title || '').slice(0, 100))
+        const content = element('p', '', String(item.content || '').slice(0, 4000))
+        const meta = element('small', '', [item.author, item.createdAt ? new Date(item.createdAt).toLocaleString('pt-BR') : ''].filter(Boolean).join(' · '))
+        card.append(title, content, meta)
+        history.append(card)
+    }
+    if (!staffAnnouncements.length) $('announcements-status').textContent = 'Nenhum comunicado publicado ainda.'
+    else $('announcements-status').textContent = staffAnnouncements.length + ' comunicado(s).'
+    const active = staffAnnouncements.find(item => item.bannerUntil && Date.parse(item.bannerUntil) > Date.now())
+    const banner = $('staff-banner')
+    if (!active || active.id === staffSeen) {banner.hidden = true; return}
+    banner.style.setProperty('--announcement-color', announcementColor(active.color))
+    $('staff-banner-title').textContent = String(active.title || '').slice(0, 100)
+    $('staff-banner-content').textContent = String(active.content || '').slice(0, 4000)
+    banner.hidden = false
+}
+async function refreshAnnouncements() {
+    if (!api?.announcements) return
+    try {
+        const result = await api.announcements()
+        if (result?.format !== 1 || !Array.isArray(result.announcements)) return
+        staffAnnouncements = result.announcements.filter(item => item && typeof item.id === 'string')
+        if (staffSeen && !staffAnnouncements.some(item => item.id === staffSeen)) staffSeen = null
+        renderAnnouncements()
+    } catch {
+        if (currentView === 'announcements') $('announcements-status').textContent = 'Não foi possível carregar os comunicados. Tentaremos novamente.'
+    }
+}
+$('staff-banner-dismiss').addEventListener('click', () => {
+    staffSeen = staffAnnouncements.find(item => item.bannerUntil && Date.parse(item.bannerUntil) > Date.now())?.id || null
+    renderAnnouncements()
+})
+refreshAnnouncements()
+setInterval(refreshAnnouncements, 15000)
+
 document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => {
     if (navigationOpen) setNavigation(false)
     openPanel(button.dataset.panel, button)
@@ -352,6 +399,7 @@ $('drawer').addEventListener('close', () => {
     $('settings').hidden = true
     $('account').hidden = true
     $('scenes').hidden = true
+    $('announcements').hidden = true
     resetAccountPanels()
     if (welcomePending) showWelcome()
     else opener?.focus({preventScroll:true})
