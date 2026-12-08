@@ -2,6 +2,31 @@
 
 const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage } = require('electron')
 const fs = require('node:fs/promises')
+const https = require('node:https')
+function fetchStaffAnnouncements() {
+    return new Promise((resolve, reject) => {
+        const request = https.get('https://floas-smp.squareweb.app/api/launcher/announcements', {
+            timeout: 6500, headers: {accept: 'application/json'}
+        }, response => {
+            if (response.statusCode !== 200) { response.resume(); return reject(new Error('Serviço de comunicados indisponível.')) }
+            let body = ''
+            response.setEncoding('utf8')
+            response.on('data', chunk => {
+                body += chunk
+                if (body.length > 500000) request.destroy(new Error('Resposta de comunicados muito grande.'))
+            })
+            response.on('end', () => {
+                try {
+                    const data = JSON.parse(body)
+                    resolve({format: 1, announcements: Array.isArray(data.announcements) ? data.announcements.slice(0, 200) : []})
+                } catch { reject(new Error('Resposta inválida de comunicados.')) }
+            })
+        })
+        request.on('timeout', () => request.destroy(new Error('Tempo de consulta esgotado.')))
+        request.on('error', reject)
+    })
+}
+
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
 const { createRuntimePrefs } = require('./app/lunar/runtime-prefs.cjs')
 const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
@@ -83,6 +108,7 @@ function installHandlers() {
         try{return await fn(...args)}finally{runtimeEdit=false}
     }
     // A browser sign-in may take minutes. It must not lock navigation or cancellation.
+    handle('announcements', fetchStaffAnnouncements, false)
     handle('account', async () => {await accountBoot;return accounts.accountState()}, false)
     handle('sign-in', async remember => {await accountBoot;return accounts.signIn(remember===true)}, false)
     handle('sign-out', () => {launchAbort?.abort();return accounts.signOutAndWait()}, false)
