@@ -828,11 +828,20 @@ async function runFloas() {
         const original = fixturePath ? await fs.readFile(fixturePath) : bytes
         if (fixturePath) assert.equal(createHash('sha256').update(original).digest('hex'), sha256)
         await require('../app/lunar/instance.cjs').ensureLunarInstance(instance)
-        await fs.writeFile(path.join(mods, animation), original)
-        await fs.writeFile(path.join(mods, bubble), bytes)
-        await fs.writeFile(path.join(instance, '.floas-smp-managed.json'), JSON.stringify({
-            format: 1, id: 'floas-smp', files: [{path:'mods/'+animation, sha256}]
-        }))
+        const official = fixturePath ? original : Buffer.from('build oficial do teste')
+        const manifest = {
+            format:2, id:'floas-smp', minecraft:'1.20.1', loader:'forge-47.4.28', version:'1.0.3',
+            files: [
+                {path:'mods/'+animation, optional:true, modId:'floasanimram', size:official.length,
+                    sha256:createHash('sha256').update(official).digest('hex'), url:'https://fixture.example.org/animation'},
+                {path:'mods/'+bubble, optional:false, size:bytes.length,
+                    sha256:createHash('sha256').update(bytes).digest('hex'), url:'https://fixture.example.org/bubble'}
+            ]
+        }
+        await require('../app/lunar/pack-files.cjs').installFiles(manifest, instance, {
+            fetchImpl:async url=>new Response(url.endsWith('/animation') ? official : bytes)
+        })
+        if (!fixturePath) await fs.writeFile(path.join(mods, animation), original)
         testLaunch = await prepareLaunch(temp, null)
         app = await openTestApp(data, instance)
         const page = await app.firstWindow()

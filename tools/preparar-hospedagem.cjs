@@ -4,16 +4,35 @@ const path = require('node:path')
 const {createHash, randomUUID} = require('node:crypto')
 const {publicationZip, filePack} = require('../app/lunar/pack-install.cjs')
 const {validateManifest} = require('../app/lunar/pack-files.cjs')
+const {metadata} = require('../app/lunar/client-choices.cjs')
 
 const maxFile = 512 * 1024 ** 2
+const maxIndex = 4 * 1024 ** 2
 const versionOK = v => typeof v === 'string' && /^\d+(\.\d+){0,3}$/.test(v) && v.length <= 32
 const order = (a,b) => a < b ? -1 : a > b ? 1 : 0
+const indexBase = 'https://pack.exemplo.com/canal.json'
 
-async function preparePublication(input, version, dest) {
+async function readPreviousPolicy(out, previousIndex) {
+    const filename = previousIndex ? path.resolve(previousIndex) : path.join(path.dirname(out),'canal.json')
+    let stat
+    try { stat = await fs.stat(filename) }
+    catch (e) {
+        if (!previousIndex && e.code === 'ENOENT') return new Map()
+        throw e
+    }
+    if (!stat.isFile() || stat.size > maxIndex) throw Error('Arquivo canal.json anterior inválido: '+filename)
+    const raw = JSON.parse((await fs.readFile(filename,'utf8')).replace(/^\uFEFF/, ''))
+    validateManifest(raw,indexBase)
+    return new Map(raw.files.filter(item=>item.path.startsWith('mods/'))
+        .map(item=>[item.path,metadata(item)]))
+}
+
+async function preparePublication(input, version, dest, previousIndex) {
     if (!versionOK(version)) throw Error('Informe uma versão numérica como 1.0.0.')
     if (!input || !dest) throw Error('Escolha o ZIP e uma pasta de saída nova.')
     const out = path.resolve(dest), zipFile = path.resolve(input)
     if (!/\.zip$/i.test(zipFile)) throw Error('Selecione o ZIP do modpack, não um ZIP do código-fonte.')
+    const policies = await readPreviousPolicy(out,previousIndex)
     return publicationZip.withZip(zipFile, async (zip, info, entries, declared) => {
         // Never mix a new index with data left over from a previous run.
         try { await fs.mkdir(out) }
@@ -39,21 +58,23 @@ async function preparePublication(input, version, dest) {
                     await fs.unlink(partial)
                 }
                 owned.delete(partial)
-                files.push({path:key,size:e.uncompressedSize,sha256:digest,url})
+                const item = {path:key,size:e.uncompressedSize,sha256:digest,url}
+                if (key.startsWith('mods/')) Object.assign(item,{optional:false},policies.get(key))
+                files.push(item)
             }
             files.sort((a,b)=>order(a.path,b.path))
             const included = new Set(files.map(f=>f.path))
             const configFiles = Array.from(declared || []).filter(p=>included.has(p)).sort(order)
             const manifest = {format:2,id:filePack.ID,version,minecraft:filePack.MC,loader:filePack.LOADER,
                 ...(configFiles.length?{configFiles}:{}),files}
-            validateManifest(manifest,'https://pack.exemplo.com/canal.json')
+            validateManifest(manifest,indexBase)
             const text = JSON.stringify(manifest)+'\n'
-            if (Buffer.byteLength(text)>4*1024**2) throw Error('A lista ultrapassa 4 MiB; reduza o tamanho do pacote.')
+            if (Buffer.byteLength(text)>maxIndex) throw Error('A lista ultrapassa 4 MiB; reduza o tamanho do pacote.')
             const index = path.join(out,'canal.json')
             const fd = await fs.open(index,'wx')
             owned.add(index)
             try { await fd.writeFile(text,'utf8') } finally { await fd.close() }
-            return {out,index,files:files.length,objects:objects.size,skipped:info.skipped||0,
+            return {out,index,files:files.length,objects:objects.size,optionalMods:files.filter(f=>f.optional).length,skipped:info.skipped||0,
                 bytes:files.reduce((n,f)=>n+f.size,0),manifestSHA256:createHash('sha256').update(text).digest('hex')}
         } catch (error) {
             for (const file of owned) await fs.unlink(file).catch(()=>{})
@@ -79,10 +100,11 @@ async function main() {
     const args = process.argv.slice(2)
     const input = args.length===1 && args[0]==='--assistente' ? await promptInput() : args
     if(!input) { console.log('Seleção cancelada; nada foi criado.'); return }
-    if(input.length!==3) throw Error('Uso: npm run publicar -- "<pack.zip>" 1.0.0 "<pasta-nova>"')
+    if(input.length<3 || input.length>4) throw Error('Uso: npm run publicar -- "<pack.zip>" 1.0.0 "<pasta-nova>" ["<canal.json anterior>"]')
     const r = await preparePublication(...input)
     console.log('Pasta pronta para hospedar: '+r.out)
     console.log(r.files+' arquivos do pack; '+r.objects+' objetos .bin únicos; '+r.bytes+' bytes. Itens excluídos pela política do pack: '+r.skipped+'.')
+    console.log(r.optionalMods+' mods opcionais em canal.json. Revise também os mods novos ou renomeados antes de publicar.')
     if(r.skipped) console.log('Revise os caminhos em canal.json antes de publicar; configurações não aceitas foram omitidas.')
     console.log('Envie primeiro os .bin, depois canal.json, todos na mesma pasta HTTPS. Nada foi enviado à internet.')
 }

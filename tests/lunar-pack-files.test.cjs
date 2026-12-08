@@ -66,7 +66,10 @@ test('limites e validação de índice: UTF8/contagem/colisões/paths/URL/identi
     const valid=pack({[jar]:'a'}).raw,one=valid.files[0]
     const badFile=item=>({...valid,files:[{...one,...item}]})
     for(const raw of [{...valid,format:3},{...valid,minecraft:'other'},{...valid,loader:'other'},{...valid,id:'other'},{...valid,version:'a\n'},
-        {...valid,files:Array(16001).fill(one)},badFile({sha256:'wrong'}),badFile({size:-1}),badFile({size:0}),badFile({size:2**30}),
+        {...valid,files:Array(16001).fill(one)},badFile({optional:'false'}),badFile({optional:true}),badFile({optional:true,modId:'../etc'}),
+        {...valid,files:[{...one,optional:true,modId:'dupe'},{...one,path:extra,optional:true,modId:'dupe'}]},
+        {...valid,files:[one,{...one,path:cfg,optional:true,modId:'config'}]},
+        badFile({sha256:'wrong'}),badFile({size:-1}),badFile({size:0}),badFile({size:2**30}),
         { ...valid,files:[one,{...one,path:jar.toUpperCase()}]}, { ...valid,files:[one,one]},
         {...valid,files:[one,{...one,path:'config/pref/hud.json'},{...one,path:'config/Pref/other.json'}],configFiles:['config/pref/hud.json','config/Pref/other.json']},
         {...valid,configFiles:['config/unused.toml']}, {...valid,configFiles:['config/credentials.json']},
@@ -84,6 +87,7 @@ test('frio / quente / reparo / versão: transfere só o necessário e preserva d
     const f=await fixture(t),saves='saves/Mundo/level.dat',personal='resourcepacks/Meu.zip'
     await f.write(saves,'mundo');await f.write(personal,'pessoal')
     const p=pack({[jar]:'abc',[extra]:'xyz',[cfg]:'hud=true'}),log=[]
+    Object.assign(p.raw.files[0], {optional:true,modId:'appleskin'})
     assert.equal(await verifyInstalled(f.root),false)
     const init=await installFiles(p.raw,f.root,{fetchImpl:p.fetchImpl,onProgress:e=>log.push(e)})
     assert.equal(init.downloadedFiles,3);assert.equal(init.downloadedBytes,14);assert.equal(init.installed,3)
@@ -102,6 +106,7 @@ test('frio / quente / reparo / versão: transfere só o necessário e preserva d
     assert.deepEqual(p.calls,[p.raw.files[1].url]);assert.equal(await f.read(cfg),'hud=user')
     await f.write(jar+'.disabled','BAD') // corrupted obsolete filename should not strand its replacement
     const nextJar='mods/AppleSkin-1.1.jar',next=pack({[nextJar]:'new',[cfg]:'hud=server'},'2')
+    Object.assign(next.raw.files[0], {optional:true,modId:'appleskin'})
     const updated=await installFiles(next.raw,f.root,{fetchImpl:next.fetchImpl})
     assert.equal(updated.downloadedFiles,1);assert.equal(await f.read(nextJar+'.disabled'),'new')
     await f.missing(nextJar);await f.missing(jar+'.disabled');await f.missing(extra)

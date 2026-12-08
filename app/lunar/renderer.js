@@ -211,7 +211,7 @@ function renderMods() {
     const groups=[
         {id:'optional',title:'Opcionais no seu cliente',desc:'Escolha quais destes mods usar na sua instância.',rows:[]},
         {id:'clientDeps',title:'Só no cliente · dependências',desc:'Outros mods precisam destes arquivos. Por isso, ficam protegidos.',rows:[]},
-        {id:'pack',title:'Demais mods do modpack',desc:'Arquivos necessários ou sem confirmação de uso exclusivo no cliente. Não podem ser desligados aqui.',rows:[]}
+        {id:'pack',title:'Demais mods do modpack',desc:'Mods obrigatórios do pack e arquivos adicionados ao perfil por fora do launcher.',rows:[]}
     ]
     for(const mod of matches)groups[(mod.optionalBuild||mod.optional)?0:mod.clientOnly?1:2].rows.push(mod)
     for(const group of groups){

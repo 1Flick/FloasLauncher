@@ -5,7 +5,6 @@ const path = require('node:path')
 const { createHash } = require('node:crypto')
 
 const choices=require('./client-choices.cjs')
-const knownBuilds=choices.policy
 function rules(policy) {
     const map=new Map(),keys=new Set()
     if(policy?.format!==1 || !Array.isArray(policy.mods))return map
@@ -22,21 +21,26 @@ function rules(policy) {
 const UPDATE_LOCK='.floas-smp-update'
 const MARKER='floas-instance.json'
 const PROFILE=Object.freeze({format:1,id:'floas-smp',name:'FloasSMP',minecraft:'1.20.1',loader:'forge-47.4.28'})
-async function managedHashes(root) {
-    const file = path.join(root,'.floas-smp-managed.json')
+async function installedInventory(root, explicitRules) {
     try {
-        if ((await checkEntry(file,false)).size > 8*1024*1024) return new Map()
-        const m = JSON.parse(await fs.readFile(file,'utf8'))
-        if(m?.format!==1 || m.id!=='floas-smp' || !Array.isArray(m.files))return new Map()
-        const seen=new Set(),verified=new Map()
-        for(const f of m.files){
-            if(typeof f?.path!=='string' || !/^[a-f0-9]{64}$/.test(f.sha256))return new Map()
-            const key=f.path.toLowerCase()
-            if(seen.has(key))return new Map()
-            seen.add(key);verified.set(f.path,f.sha256)
+        // Read one committed receipt for both the hashes and the classifications.
+        const {files,policies}=await require('./pack-install.cjs').filePack.ledger(root)
+        if (explicitRules) return {managed:files,builds:explicitRules}
+        const builds=new Map()
+        for(const [rel,sha256] of files) {
+            if(!rel.startsWith('mods/')) continue
+            const filename=rel.slice(5), policy=policies.get(rel), optional=policy?.optional===true
+            builds.set(filename,{filename,sha256,modId:policy?.modId,
+                name:policy?.name || displayName(filename),category:policy?.clientOnly ? 'Só no cliente' : 'FloasSMP',
+                clientOnly:policy?.clientOnly===true, optional,
+                classification:optional ? 'Opcional' : 'Obrigatório',
+                reason:policy?.reason || (optional ? 'O modpack permite desativar este mod.' :
+                    (policy ? 'O modpack requer este mod.' : 'Atualize o modpack para consultar as opções publicadas.'))})
         }
-        return verified
-    } catch {return new Map()}
+        return {managed:files,builds}
+    } catch {
+        return {managed:new Map(),builds:explicitRules || new Map()}
+    }
 }
 const fingerprint=s=>[s.dev,s.ino,s.size,s.mtimeNs,s.ctimeNs].join('/')
 async function matches(file,expected,cache,force=false) {
@@ -125,7 +129,7 @@ async function locked(root){
     try{await fs.lstat(path.join(root,UPDATE_LOCK));return true}
     catch(e){if(e.code==='ENOENT')return false;throw e}
 }
-async function inspect(selected,builds,cache,{target,ignoreOwnLock=false}={}) {
+async function inspect(selected,explicitRules,cache,{target,ignoreOwnLock=false}={}) {
     const instance=await identifyLunarInstance(selected),root=instance.path,dir=path.join(root,'mods')
     await checkEntry(dir,true)
     const entries=await fs.readdir(dir,{withFileTypes:true}),familyMembers=new Map(),names=new Map()
@@ -134,7 +138,11 @@ async function inspect(selected,builds,cache,{target,ignoreOwnLock=false}={}) {
         names.set(k,(names.get(k)||0)+1);if(!familyMembers.has(fk))familyMembers.set(fk,[]);familyMembers.get(fk).push(baseName(e.name))
     }
     const updating=!ignoreOwnLock && await locked(root)
-    const managed=await managedHashes(root),groups=new Map()
+    const {managed,builds}=await installedInventory(root,explicitRules),groups=new Map()
+    function confirmed(filename) {
+        const rule=builds.get(filename)
+        return rule && managed.get('mods/'+filename)===rule.sha256 ? rule : null
+    }
     for(const e of entries){
         if(!e.isFile()||!/\.jar(?:\.disabled)?$/i.test(e.name))continue
         const id=baseName(e.name),k=id.toLowerCase(),rule=builds.get(id)
@@ -142,7 +150,7 @@ async function inspect(selected,builds,cache,{target,ignoreOwnLock=false}={}) {
         const enabled=id===e.name,category=rule?.category||'Não catalogado'
         let guard=''
         if(!rule)guard='Arquivo fora do catálogo do Floas. Não foi autorizado para desativação.'
-        else if(names.get(k)>1 || familyMembers.get(family(k)).some(peer=>peer!==id && !(names.get(peer.toLowerCase())===1 && choices.canCoexist(id,managed.get('mods/'+id),peer,managed.get('mods/'+peer)))))guard='Há arquivos conflitantes para este mod. Confira as versões na pasta mods.'
+        else if(names.get(k)>1 || familyMembers.get(family(k)).some(peer=>peer!==id && !(names.get(peer.toLowerCase())===1 && choices.canCoexist(confirmed(id),confirmed(peer)))))guard='Há arquivos conflitantes para este mod. Confira as versões na pasta mods.'
         else if(updating)guard='Há uma atualização em andamento ou interrompida. Aguarde antes de alterar os mods.'
         else if(managed.get('mods/'+id)!==rule.sha256)guard='O recibo de instalação não confirma esta versão do arquivo.'
         else if(rule.optional) {
@@ -156,27 +164,25 @@ async function inspect(selected,builds,cache,{target,ignoreOwnLock=false}={}) {
         const prev=groups.get(k)
         if(!prev || (enabled&&!prev.enabled))groups.set(k,mod)
     }
-    return {instance,mods:[...groups.values()].sort((a,b)=>Number(b.optional)-Number(a.optional)||a.name.localeCompare(b.name,'pt-BR')||a.id.localeCompare(b.id))}
+    return {instance,...(target!==undefined?{rule:builds.get(target)}:{}),mods:[...groups.values()].sort((a,b)=>Number(b.optional)-Number(a.optional)||a.name.localeCompare(b.name,'pt-BR')||a.id.localeCompare(b.id))}
 }
 
-function makeInstanceTools(policy=knownBuilds) {
-    const builds=rules(policy),cache=new Map()
+function makeInstanceTools(policy) {
+    const builds=policy===undefined ? null : rules(policy),cache=new Map()
     async function readState(selected) {
         try {return await inspect(selected,builds,cache)}
         catch(e){return {instance:null,mods:[],error:safeMessage(e)}}
     }
     // Serialize with both installation paths using their existing on-disk lock.
     async function mutate(selected,id,enabled,isBusy){
-        if(typeof enabled!=='boolean'||typeof id!=='string'||!builds.has(id))throw rulesError('Este mod não está autorizado para alteração.')
-        if(!builds.get(id).optional)throw rulesError(builds.get(id).reason)
+        if(typeof enabled!=='boolean'||typeof id!=='string'||id.length>220||!/^[^/\\:\x00-\x1f]+\.jar$/i.test(id))throw rulesError('Este mod não está autorizado para alteração.')
         if(await isBusy())throw rulesError('Feche o jogo ou aguarde a operação atual antes de alterar os mods.')
         const {path:root}=await identifyLunarInstance(selected),lock=path.join(root,UPDATE_LOCK)
         try {await fs.mkdir(lock)}catch(e){if(e.code==='EEXIST')throw rulesError('Atualização em andamento ou interrompida. Nenhum mod foi alterado.');throw e}
         try {
-            const {mods}=await inspect(root,builds,cache,{target:id,ignoreOwnLock:true})
+            const {mods,rule}=await inspect(root,builds,cache,{target:id,ignoreOwnLock:true})
             const m=mods.find(v=>v.id===id)
             if(!m?.optional)throw rulesError(m?.guard || m?.reason || 'Mod não encontrado ou protegido.')
-            const rule=builds.get(id)
             if(m.enabled===enabled){
                 if(rule.modId){const pref=await choices.stage(root,rule,enabled);if(pref)try{await pref.commit()}finally{await pref.discard()}}
                 return

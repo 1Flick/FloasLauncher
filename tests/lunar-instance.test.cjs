@@ -6,7 +6,8 @@ const os = require('node:os')
 const path = require('node:path')
 const { ensureLunarInstance, identifyLunarInstance, makeInstanceTools, readState:productionRead } = require('../app/lunar/instance.cjs')
 const {createHash}=require('node:crypto')
-const {policy:installedPolicy, exact:auditedBuild}=require('../app/lunar/client-choices.cjs')
+const {installFiles, verifyInstalled, manifestResult}=require('../app/lunar/pack-files.cjs')
+const {toggleMod:productionToggle}=require('../app/lunar/instance.cjs')
 
 const client = 'MouseTweaks-forge-mc1.20.1-2.25.1.jar'
 const library = 'CreativeCore_FORGE_v2.12.42_mc1.20.1.jar'
@@ -17,24 +18,6 @@ const policy={format:1,mods:[
     {filename:library,sha256:digest,name:'CreativeCore',category:'Biblioteca',classification:'Obrigatório',optional:false,reason:'Biblioteca usada por outros mods do pack.'}
 ]}
 const {readState,toggleMod}=makeInstanceTools(policy)
-
-test('a política distribuída libera os treze mods escolhidos pela build e protege o BubbleChat', () => {
-    const optionalIds = [
-        'floasanimram', 'fastjei', 'arcane_anvil_fixer', 'quick_pack', 'lightercitadel', 'kerria',
-        'bons_and_furious', 'ixeris', 'badoptimizations', 'flerovium', 'smoothmovement', 'packetfixer',
-        'ultraoptimizer'
-    ]
-    for (const id of optionalIds) {
-        const matches = installedPolicy.mods.filter(row => row.modId === id)
-        assert.equal(matches.length, 1, id)
-        const [row] = matches
-        assert.equal(auditedBuild(row.filename, row.sha256)?.optional, true, id)
-        assert.equal(auditedBuild(row.filename, '0'.repeat(64)), null, id)
-    }
-    const bubble = installedPolicy.mods.filter(row => /^BubbleChat-/i.test(row.filename))
-    assert.equal(bubble.length, 1)
-    assert.equal(auditedBuild(bubble[0].filename, bubble[0].sha256)?.optional, false)
-})
 
 async function fixture(t) {
     const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'lunar-fixture-')))
@@ -181,11 +164,10 @@ test('mudança de conteúdo após inventário quente não autoriza alterar arqui
 })
 
 test('preferência .jar.disabled sobrevive ao sync por arquivo e à validação offline sem baixar/reativar',async t=>{
-    const {installFiles,verifyInstalled}=require('../app/lunar/pack-files.cjs')
     const {root,mods}=await fixture(t)
     assert.equal((await toggleMod(root,client,false)).error,undefined)
     const manifest={format:2,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28',version:'fixture-1',configFiles:[],
-        files:[{path:'mods/'+client,size:payload.length,sha256:digest,url:'https://fixture.example.org/build.bin'}]}
+        files:[{path:'mods/'+client,optional:true,modId:'mousetweaks',size:payload.length,sha256:digest,url:'https://fixture.example.org/build.bin'}]}
     let requests=0
     const result=await installFiles(manifest,root,{fetchImpl:async()=>{requests++;throw Error('Transferência inesperada')}})
     assert.equal(result.downloadedFiles,0);assert.equal(requests,0)
@@ -210,14 +192,56 @@ test('sem perfil, manifesto corrompido ou ausente resultam em estado recuperáve
     assert.ok((await readState(root)).error)
 })
 
-test('catálogo distribuído da T3 tem 232 nomes exclusivos com SHA, classificação e motivo',()=>{
-    const c=require('../app/lunar/mod-catalog-t3.json')
-    assert.equal(c.format,1);assert.equal(c.mods.length,232)
-    assert.equal(new Set(c.mods.map(m=>m.filename.toLowerCase())).size,c.mods.length)
-    for(const m of c.mods){
-        assert.match(m.filename,/^[^/\\:\x00-\x1f]+\.jar$/i);assert.match(m.sha256,/^[a-f0-9]{64}$/)
-        assert.equal(typeof m.optional,'boolean')
-        for(const k of ['name','category','classification','reason'])assert.ok(typeof m[k]==='string'&&m[k].trim(),m.filename+': '+k)
-    }
-    assert.ok(c.mods.some(m=>m.optional)&&c.mods.some(m=>!m.optional))
+test('o site define opções para um mod novo, conserva a escolha por modId e pode exigir sua reativação', async t => {
+    const {root, mods} = await fixture(t)
+    const url = 'https://fixture.example.org/new-mod.jar'
+    const filename = 'Site-Addon-1.jar', renamed = 'AddonRenamed-2.jar'
+    const entry = {path:'mods/'+filename, size:payload.length, sha256:digest, url}
+    const pack = (version, row) => ({format:2, id:'floas-smp', minecraft:'1.20.1', loader:'forge-47.4.28', version, files:[row]})
+    const noDownload = {fetchImpl:async () => assert.fail('Metadados sem mudança de arquivo não exigem um download')}
+    const stateOf = async name => (await productionRead(root)).mods.find(row => row.id===name)
+    const optional = {...entry, optional:true, modId:'site_addon', name:'Mod novo do site'}
+    await installFiles(pack('1.0.2', entry), root, {fetchImpl:async () => new Response(payload)})
+    assert.equal((await stateOf(filename)).optional, false)
+
+    const update = await installFiles(pack('1.0.3', optional), root, noDownload)
+    assert.equal(update.downloadedFiles, 0)
+    assert.equal((await stateOf(filename)).name, 'Mod novo do site')
+    assert.equal((await stateOf(filename)).optional, true)
+    assert.equal((await productionToggle(root, filename, false)).error, undefined)
+    assert.equal(await verifyInstalled(root), true)
+    await installFiles(pack('1.0.3', optional), root, noDownload)
+    assert.equal((await stateOf(filename)).enabled, false)
+
+    const newEntry = {...optional, path:'mods/'+renamed}
+    await installFiles(pack('1.0.4', newEntry), root, {fetchImpl:async () => new Response(payload)})
+    assert.equal((await stateOf(renamed)).enabled, false)
+    await installFiles(pack('1.0.5', {...newEntry, optional:false}), root, noDownload)
+    const required = await stateOf(renamed)
+    assert.equal(required.enabled, true)
+    assert.equal(required.optional, false)
+    assert.ok((await productionToggle(root, renamed, false)).error)
+    assert.deepEqual(await fs.readFile(path.join(mods, renamed)), payload)
+    assert.equal(await verifyInstalled(root), true)
+    const activePath = path.join(mods, renamed)
+    await fs.rename(activePath, activePath+'.disabled')
+    assert.equal(await verifyInstalled(root), false)
+    const repaired = await installFiles(pack('1.0.5', {...newEntry, optional:false}), root, noDownload)
+    assert.equal(repaired.downloadedFiles, 0)
+    assert.equal(await verifyInstalled(root), true)
+})
+
+test('histórico de um launcher antigo aceita a política online da mesma versão exatamente uma vez', () => {
+    const source = 'https://fixture.example.org/canal.json'
+    const row = {path:'mods/New.jar', size:payload.length, sha256:digest, url:'new.bin'}
+    const manifest = {format:2, id:'floas-smp', minecraft:'1.20.1', loader:'forge-47.4.28', version:'1.0.3', files:[row]}
+    const legacy = {...manifestResult(manifest, source, source).record}
+    delete legacy.policySha256
+    const published = {...manifest, files:[{...row, optional:true, modId:'newmod'}]}
+    const first = manifestResult(published, source, source, legacy)
+    assert.equal(first.record.sha256, legacy.sha256)
+    assert.equal(first.changed, true)
+    assert.equal(manifestResult(published, source, source, first.record).changed, false)
+    assert.throws(() => manifestResult(manifest, source, source, first.record), /versão/i)
+    assert.equal(manifestResult({...manifest, version:'1.0.4'}, source, source, first.record).changed, true)
 })

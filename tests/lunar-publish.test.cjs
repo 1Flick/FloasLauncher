@@ -28,6 +28,38 @@ test('publicador preserva ZIP e nomes; conteúdos iguais têm um objeto; manifes
     await assert.rejects(preparePublication(zip,'1.0.1',a.out),/já existe/)
     assert.deepEqual(await fs.readFile(zip),bytes)
 })
+test('publicador reutiliza a classificação do canal anterior e permite reclassificar um mod',async t=>{
+    const d=await dir(t),zip=path.join(d,'pack.zip')
+    const smallPack={'mods/Entrada.jar':'v1','mods/BubbleChat.jar':'chat','config/appleskin-client.toml':'enabled=true'}
+    await fs.writeFile(zip,storedZip(smallPack))
+    const initial=await preparePublication(zip,'1.0.0',path.join(d,'inicial'))
+    const previous=JSON.parse(await fs.readFile(initial.index))
+    assert.equal(initial.optionalMods,0)
+    const find=(manifest,p)=>manifest.files.find(f=>f.path===p)
+    const selected=find(previous,'mods/Entrada.jar')
+    Object.assign(selected,{optional:true,modId:'entrada',name:'Entrada',clientOnly:false,reason:'À escolha do jogador.'})
+    const oldHash=selected.sha256
+    await fs.writeFile(path.join(d,'canal.json'),JSON.stringify(previous))
+    await fs.writeFile(zip,storedZip({...smallPack,'mods/Entrada.jar':'v2','mods/Novo.jar':'novo'}))
+    const update=await preparePublication(zip,'1.0.1',path.join(d,'update'))
+    const next=JSON.parse(await fs.readFile(update.index)),entry=find(next,selected.path)
+    assert.equal(update.optionalMods,1)
+    assert.notEqual(entry.sha256,oldHash)
+    assert.equal(entry.url,entry.sha256+'.bin')
+    for(const k of ['optional','modId','name','clientOnly','reason']) assert.deepEqual(entry[k],selected[k])
+    assert.equal(find(next,'mods/Novo.jar').optional,false)
+    assert.equal(find(next,'mods/BubbleChat.jar').optional,false)
+    assert.equal(Object.hasOwn(find(next,'config/appleskin-client.toml'),'optional'),false)
+
+    entry.optional=false
+    await fs.writeFile(update.index,JSON.stringify(next))
+    const required=await preparePublication(zip,'1.0.2',path.join(d,'required'),update.index)
+    const published=find(JSON.parse(await fs.readFile(required.index)),entry.path)
+    assert.equal(required.optionalMods,0)
+    assert.equal(published.optional,false)
+    assert.equal(published.modId,'entrada')
+    await assert.rejects(preparePublication(zip,'1.0.3',path.join(d,'missing'),path.join(d,'ausente.json')), {code:'ENOENT'})
+})
 test('publicador não envia saves nem exporta configurações privadas',async t=>{
     const d=await dir(t),zip=path.join(d,'pack.zip'),out=path.join(d,'saida')
     await fs.writeFile(zip,storedZip({'saves/world/level.dat':'não distribuir','mods/Um.jar':'fixture'}))

@@ -8,6 +8,7 @@ const {Transform, Writable} = require('node:stream')
 const {pipeline} = require('node:stream/promises')
 const yauzl = require('yauzl')
 const {identifyLunarInstance} = require('./instance.cjs')
+const choices = require('./client-choices.cjs')
 
 const ID = 'floas-smp', MC = '1.20.1', LOADER = 'forge-47.4.28'
 const MARK = '.floas-smp-managed.json', LOCK = '.floas-smp-update'
@@ -216,8 +217,8 @@ async function rootFor(selected) {
 }
 async function ledger(root) {
     const p = path.join(root,MARK), st = await checked(p,'file')
-    const files = new Map()
-    if (!st) return {files,hash:null}
+    const files = new Map(), policies = new Map(), modIds = new Set()
+    if (!st) return {files,policies,hash:null}
     if (st.size > 8*MB) fail('Registro de instalação inválido.')
     const raw = await fs.readFile(p), j = JSON.parse(raw.toString('utf8'))
     if (j?.format !== 1 || j.id !== ID || !Array.isArray(j.files) || j.files.length > COUNT) fail('Registro de instalação incompatível.')
@@ -225,9 +226,13 @@ async function ledger(root) {
     for (const entry of j.files) {
         if (!entry || typeof entry.path !== 'string' || !allowedFile(entry.path,declared) ||
             !/^[a-f0-9]{64}$/.test(entry.sha256) || keys.has(fold(entry.path))) fail('Registro de instalação corrompido.')
+        const policy = choices.metadata(entry)
+        if (policy.optional !== undefined) policies.set(entry.path,policy)
+        if (policy.modId && modIds.has(policy.modId)) fail('modId duplicado no registro de instalação.')
+        if (policy.modId) modIds.add(policy.modId)
         keys.add(fold(entry.path)); files.set(entry.path,entry.sha256)
     }
-    return {files,hash:sha(raw)}
+    return {files,policies,hash:sha(raw)}
 }
 async function isManagedProfile(selected) {
     try {
@@ -296,7 +301,7 @@ async function installPack(zipPath,selected,onProgress = () => {}) {
 
 // A single journal, lock, conflict policy and commit/undo path for both source formats.
 // The file index supplies checksums up front; fetch only planned writes, before committing.
-async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,signal,clientPolicy=require('./client-choices.cjs')) {
+async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,signal) {
         const root = await rootFor(selected), lock = path.join(root,LOCK), before = await ledger(root)
         try { await fs.mkdir(lock) } catch (e) {
             if (e.code === 'EEXIST') fail('Instalação em andamento ou interrompida. Feche o jogo e verifique '+lock+'; preserve os backups e consulte journal.json antes de tentar novamente.')
@@ -310,16 +315,26 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
             if (fresh.hash !== before.hash) fail('O perfil mudou. Tente novamente.')
             await fs.mkdir(stage); await fs.mkdir(backup)
             signal?.throwIfAborted()
-            const incoming = await prepare(stage), disabledChoices=await clientPolicy.read(root)
+            const incoming = await prepare(stage), disabledChoices=await choices.read(root)
             const mods = path.join(root,'mods'), local = (await checked(mods,'dir')) ? await fs.readdir(mods) : []
-            const byFamily = new Map()
+            const byFamily = new Map(), previouslyOff = new Set()
             for (const f of local.filter(n=>/\.jar(?:\.disabled)?$/i.test(n))) {
                 const canonical = 'mods/'+f.replace(/\.disabled$/i,'')
                 const k=family(canonical)
                 if (!byFamily.has(k)) byFamily.set(k,[])
-                byFamily.get(k).push({canonical,off:/\.disabled$/i.test(f)})
+                const off=/\.disabled$/i.test(f)
+                byFamily.get(k).push({canonical,off})
+                const oldId = before.policies.get(canonical)?.modId
+                if (off && oldId) previouslyOff.add(oldId)
             }
-            const plans = [], next = [], seen = new Map()
+            const plans = [], next = [], seen = new Map(), releaseRules = new Map()
+            for (const [rel, add] of incoming) {
+                if (!rel.startsWith('mods/')) continue
+                // A ZIP may inherit a previously installed site rule only for identical bytes.
+                const policy = add.item ? {optional:false,...choices.metadata(add.item)} :
+                    (before.files.get(rel)===add.hash ? before.policies.get(rel) : undefined)
+                releaseRules.set(rel,{filename:rel.slice(5),...policy})
+            }
             const incomingFamilies = new Set([...incoming.keys()].filter(k=>k.startsWith('mods/')).map(family))
             const result = {type:'lunar',installed:0,updated:0,removed:0,preserved:0}
             if (info.layout==='folders') Object.assign(result,{layout:'folders',skipped:info.skipped})
@@ -345,13 +360,17 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
                 }
                 if (now.hash && !was) {
                     if (now.hash !== add.hash && !(stageWrites ? editableConfig(rel) : configFile(rel))) fail('Conflito com arquivo local nunca gerenciado: '+rel)
-                    if ((rel.startsWith('mods/') || stageWrites && auditedHash(rel)) && now.hash === add.hash) next.push({path:rel,sha256:add.hash})
-                    result.preserved++; continue // Never adopt user settings or personal packs.
+                    if (!rel.startsWith('mods/')) {
+                        if (stageWrites && auditedHash(rel) && now.hash === add.hash) next.push({path:rel,sha256:add.hash})
+                        result.preserved++; continue // Never adopt user settings or personal packs.
+                    }
+                    // Identical distributed JAR. Continue so a newly adopted required mod is enabled.
                 }
                 if (now.hash && was && now.hash !== was && (!stageWrites || editableConfig(rel))) {
                     if (!configFile(rel)) fail('Arquivo gerenciado editado localmente: '+rel)
                     result.preserved++; continue
                 }
+                const rule=releaseRules.get(rel)
                 let actual = now.rel
                 if (rel.startsWith('mods/') && !now.hash) {
                     // Distinct projects can have the same filename prefix (main mod and shader addon).
@@ -359,22 +378,40 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
                     const peers = (byFamily.get(family(rel)) || []).filter(x => {
                         if(x.canonical===rel)return false
                         const p=incoming.get(x.canonical)
-                        return !(p && p.hash===before.files.get(x.canonical) && clientPolicy.canCoexist?.(rel.slice(5),add.hash,x.canonical.slice(5),p.hash))
+                        return !(p && p.hash===before.files.get(x.canonical) &&
+                            choices.canCoexist(releaseRules.get(rel),releaseRules.get(x.canonical)))
                     })
                     if (peers.some(x=>!before.files.has(x.canonical) || incoming.has(x.canonical))) fail('Conflito com outra versão local do mod: '+rel)
-                    if (peers.some(x=>x.off)) actual = rel+'.disabled'
+                    const inheritOff=peers.some(peer=>{
+                        const oldId=before.policies.get(peer.canonical)?.modId
+                        return peer.off && (!rule?.modId || !oldId || oldId===rule.modId)
+                    })
+                    if(inheritOff) actual = rel+'.disabled'
                 }
-                if(rel.startsWith('mods/') && disabledChoices.size){
-                    actual=clientPolicy.desired(disabledChoices,rel.slice(5),add.hash,actual.endsWith('.disabled'),family)?rel+'.disabled':rel
+                const receipt={path:rel,sha256:add.hash}
+                if (rule && rule.optional !== undefined) {
+                    const {filename,...policy}=rule
+                    Object.assign(receipt,policy)
+                    const off=policy.optional && (actual.endsWith('.disabled') ||
+                        disabledChoices.has(policy.modId) || previouslyOff.has(policy.modId))
+                    actual=off ? rel+'.disabled' : rel
                 }
                 const reposition=!!now.hash && now.rel!==actual
-                if(reposition)plans.push({rel:now.rel,expected:now.hash,add:null})
-                next.push({path:rel,sha256:add.hash})
+                if(reposition) {
+                    if(stageWrites && now.hash===add.hash) {
+                        // Moving a valid local JAR between states needs no network transfer.
+                        add.file=path.join(stage,'reused-'+plans.length)
+                        await fs.copyFile((await target(root,now.rel)).p,add.file,constants.COPYFILE_EXCL)
+                        if(await fileHash(add.file,signal)!==add.hash) fail('O arquivo mudou durante a atualização: '+rel)
+                    }
+                    plans.push({rel:now.rel,expected:now.hash,add:null})
+                }
+                next.push(receipt)
                 if (!reposition && now.hash === add.hash) { result.preserved++; continue }
                 plans.push({rel:actual,expected:reposition?null:now.hash,add})
                 if (now.hash) result.updated++; else result.installed++
             }
-            if(stageWrites) Object.assign(result,await stageWrites(stage,plans.filter(p=>p.add).map(p=>p.add)),{layout:'files'})
+            if(stageWrites) Object.assign(result,await stageWrites(stage,plans.filter(p=>p.add && !p.add.file).map(p=>p.add)),{layout:'files'})
             signal?.throwIfAborted()
             const nextBytes = Buffer.from(JSON.stringify({format:1,id:ID,configFiles:next.filter(e=>declared.has(e.path)).map(e=>e.path),files:next},null,2)+'\n','utf8')
             if(!plans.length && sha(nextBytes)===before.hash) return result
