@@ -77,3 +77,13 @@ dialog[open]{animation:drawer-in .2s ease-out}dialog::backdrop{background:#05090
 #player-hud{top:42px;right:clamp(120px,13vw,190px);max-width:min(270px,31vw);z-index:3}
 @media(max-width:730px){#player-hud{right:124px;top:40px;max-width:200px}.menu-toggle{left:8px;top:33px}}
 @media(prefers-reduced-motion:reduce){.launcher-navigation{transition:none}}
+
+/* Anúncios publicados no painel da staff. O ícone 📢 pertence ao botão, não ao cartão. */
+#announcements-toggle{position:absolute;top:37px;left:73px;z-index:5;display:grid;place-items:center;width:42px;height:41px;border:0;background:transparent;font-size:23px;filter:drop-shadow(0 2px 4px #000a)}
+#announcements-toggle:hover{transform:scale(1.07)}
+.staff-banner{position:absolute;z-index:4;top:clamp(110px,20vh,200px);right:clamp(25px,5vw,90px);width:min(380px,43vw);max-height:240px;overflow:auto;display:flex;gap:13px;align-items:flex-start;padding:17px 14px;background:linear-gradient(135deg,#18212bf5,#111720f5);border:1px solid #63717a;border-left:4px solid var(--announcement-color);border-radius:8px;box-shadow:0 14px 35px #0009}
+.staff-banner-mark{font-size:23px;color:var(--announcement-color)}.staff-banner>div{flex:1;min-width:0}.staff-banner strong{display:block;color:#fff;font-size:16px;line-height:1.35}.staff-banner p{margin-top:7px;color:#d4dce5;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.staff-banner button{color:#d7dce5;font-size:22px;line-height:1}
+.announcement-card{--announcement-color:#b9a0ef;background:#202730;border:1px solid #48515f;border-left:4px solid var(--announcement-color);padding:15px;border-radius:6px;margin-bottom:12px}
+.announcement-card h3{font-size:16px;color:white}.announcement-card p{margin:8px 0 10px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.announcement-card small{color:#b1bdcc}
+@media(max-width:730px){#announcements-toggle{left:55px;top:34px}.staff-banner{width:min(330px,65vw);right:16px;top:110px}}
