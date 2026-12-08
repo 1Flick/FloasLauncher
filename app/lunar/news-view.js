@@ -1,6 +1,7 @@
 'use strict'
 const newsAPI=window.lunar,newsEl=id=>document.getElementById(id)
 const newsState={packs:[],announcements:[],readPack:new Set(),communityUnread:0,loaded:false}
+let newsRequestId=0,lastAppliedNewsRequest=0,lastBannerId=null
 const newsDate=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
 function relativeTime(raw){
  const d=new Date(raw),ms=d.getTime()
@@ -106,6 +107,11 @@ function banner(){
   newsEl('announcement-banner-title').textContent=live.title
   newsEl('announcement-banner-content').textContent=live.content.slice(0,230)
   banner.style.setProperty('--notice-accent',/^#[0-9a-fA-F]{6}$/.test(live.color||'')?live.color:'#b9a0ef')
+  if(lastBannerId!==live.id){
+   lastBannerId=live.id
+   banner.dataset.newNotice='true'
+   banner.addEventListener('animationend',()=>{delete banner.dataset.newNotice},{once:true})
+  }
   banner.setAttribute('aria-label','Anúncio da equipe: '+live.title+'. Abrir comunicado completo.')
  }
  const unread=newsState.announcements.filter(a=>a.unread).length+newsState.packs.filter(p=>!newsState.readPack.has(p.id)).length+newsState.communityUnread
@@ -118,10 +124,14 @@ async function refreshCommunityBadge(){
 }
 function renderNews(){renderAnn();renderChanges();renderNotifications();banner()}
 async function fetchNews({network=false}={}){
+ const requestId=++newsRequestId
  const [packs,ann]=await Promise.allSettled([
   newsAPI?.packNews?.(),
   network?newsAPI?.refreshAnnouncements?.():newsAPI?.announcements?.()
  ])
+ // A cached read may finish after a newer online refresh; never replace fresh announcements.
+ if(requestId<lastAppliedNewsRequest)return
+ lastAppliedNewsRequest=requestId
  if(packs.status==='fulfilled'&&packs.value){
   newsState.packs=Array.isArray(packs.value.history)?packs.value.history:[]
   newsState.readPack=new Set((packs.value.notifications||[]).filter(n=>n.unread===false).map(n=>n.id))
@@ -144,19 +154,20 @@ window.addEventListener('floas:news-open',async e=>{
  await fetchNews()
 })
 newsEl('announcements-refresh').addEventListener('click',()=>fetchNews({network:true}))
-if(newsAPI?.onNewsChanged)newsAPI.onNewsChanged(()=>fetchNews())
+if(newsAPI?.onNewsChanged)newsAPI.onNewsChanged(()=>fetchNews({network:true}))
 if(newsAPI){
  // Check the server immediately: cached announcements alone can hide new staff notices.
  void fetchNews({network:true})
  void refreshCommunityBadge()
- // A lightweight 10-second poll keeps the banner current without opening Anúncios.
+ // Poll the staff feed while the launcher is open, without requiring the Anúncios panel.
  let refreshPending=false
  async function checkNewAnnouncements(){
   if(refreshPending||document.hidden)return
   refreshPending=true
   try{await fetchNews({network:true})}finally{refreshPending=false}
  }
- setInterval(()=>void checkNewAnnouncements(),10000)
+ setInterval(()=>void checkNewAnnouncements(),5000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void checkNewAnnouncements()})
  window.addEventListener('focus',()=>void checkNewAnnouncements())
  setInterval(()=>{if(!document.hidden)void refreshCommunityBadge()},30000)
  window.addEventListener('focus',()=>void refreshCommunityBadge())
