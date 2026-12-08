@@ -26,6 +26,9 @@
     <symbol id="ico-gear" viewBox="0 0 24 24"><path d="M9 3h6l.7 2.2 2.1 1.2 2.3-.4 2 3.7-1.6 1.8v2.4l1.3 1.7-2.2 3.6-2.3-.4-2 1.1-.8 2.1H9.4l-.7-2.1-2-1.2-2.4.3-2-3.7 1.5-1.7v-2.3L2.4 9.5l2.1-3.6 2.2.4 2-1.2z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
     <symbol id="ico-user" viewBox="0 0 24 24"><path d="M8 3h8v8H8zM5 15h14v6H5z"/></symbol>
     <symbol id="ico-mountain" viewBox="0 0 24 24"><path d="m2 20 7-13 5 8 3-5 5 10H2Z"/><path d="m6 13 3 1 2-2"/><circle cx="16.5" cy="5" r="1.5"/></symbol>
+    <symbol id="ico-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9z"/><path d="M10 21h4"/></symbol>
+    <symbol id="ico-speaker" viewBox="0 0 24 24"><path d="M3 9h4l7-5v16l-7-5H3z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
     <symbol id="ico-up" viewBox="0 0 24 24"><path d="m4 16 8-8 8 8"/></symbol>
   </svg>
   <main id="home" aria-label="Menu principal" inert>
@@ -35,12 +38,16 @@
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
       <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
     </div></div>
+    <button type="button" id="announcement-banner" data-panel="announcements" hidden aria-label="Abrir anúncio publicado pela staff"><span id="announcement-banner-content"></span><small>Ver anúncios</small></button>
     <h1 class="game-title"><span class="title-mark"><img src="assets/lirio.svg" alt="">FloasSMP</span><span class="title-sub">Portal do jogador</span></h1>
     <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
     <section class="game-options" aria-label="Menu do FloasSMP"><div class="season-line"><i></i>FLOAS • LAUNCHER</div><h2>Menu do jogo</h2><div class="option-grid"><button class="game-option" data-panel="account" id="nav-account"><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
 <button class="game-option" id="nav-mods" data-panel="mods"><svg class="ico" aria-hidden="true"><use href="#ico-box"/></svg><span>Mods</span><b aria-hidden="true">›</b></button>
 <button class="game-option" id="nav-settings" data-panel="settings"><svg class="ico" aria-hidden="true"><use href="#ico-gear"/></svg><span>Configurações</span><b aria-hidden="true">›</b></button>
-<button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button></div></section>
+<button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button>
+<button class="game-option" id="nav-announcements" data-panel="announcements"><svg class="ico" aria-hidden="true"><use href="#ico-speaker"/></svg><span>Anúncios</span><b id="announcements-badge" aria-hidden="true">›</b></button>
+<button class="game-option" id="nav-notifications" data-panel="notifications"><svg class="ico" aria-hidden="true"><use href="#ico-bell"/></svg><span>Notificações</span><b id="notifications-badge" aria-hidden="true">›</b></button>
+<button class="game-option" id="nav-changelogs" data-panel="changelogs"><svg class="ico" aria-hidden="true"><use href="#ico-list"/></svg><span>Changelog</span><b aria-hidden="true">›</b></button></div></section>
     <div class="version" id="profile-version" hidden></div>
     <button class="scene-station" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span id="scene-caption">Portal do Tempo</span><b aria-hidden="true">›</b></button>
     <section class="start-menu" aria-label="Iniciar jogo">
@@ -91,6 +98,21 @@
           </section>
         </section>
         <section id="scenes" hidden><p class="hint">Escolha a paisagem do menu principal.</p><div id="gallery-host"></div><label class="cycle-label"><input type="checkbox" id="scene-cycle"> Alternar os cenários a cada minuto</label></section>
+        <section id="announcements" hidden>
+          <div class="section-top"><h3 class="section-heading">Anúncios da staff</h3><button class="quiet-btn" id="announcements-refresh" type="button"><svg class="ico" aria-hidden="true"><use href="#ico-reload"/></svg>Atualizar</button></div>
+          <p class="hint">Comunicados ficam salvos aqui mesmo depois que deixam o destaque do topo.</p>
+          <div id="announcements-list" class="news-feed" aria-live="polite"></div>
+        </section>
+        <section id="notifications" hidden>
+          <h3 class="section-heading">Notificações</h3>
+          <p class="hint">Avisos de anúncios e novas versões do modpack.</p>
+          <div id="notifications-list" class="news-feed" aria-live="polite"></div>
+        </section>
+        <section id="changelogs" hidden>
+          <h3 class="section-heading">Histórico de atualizações</h3>
+          <p class="hint">Arquivos adicionados, removidos e atualizados depois de cada atualização concluída do modpack.</p>
+          <div id="changelogs-list" class="news-feed" aria-live="polite"></div>
+        </section>
         <section id="settings" hidden>
           <nav class="settings-tabs" aria-label="Categorias das configurações"><button type="button" id="settings-game" data-setting-tab="game" aria-pressed="true">Jogo</button><button type="button" id="settings-appearance" data-setting-tab="appearance" aria-pressed="false">Aparência</button></nav>
           <div data-setting-page="game">
