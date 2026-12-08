@@ -70,10 +70,14 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
   }else notes.push('RAM definida manualmente preservada')
   await gameOptions(instance,settings)
   const current=await readMods(instance)
+  let remotelyTagged=new Map()
+  try{remotelyTagged=(await require('./pack-install.cjs').filePack.ledger(instance)).policies}catch{}
   if(Array.isArray(current?.mods)){
    for(const mod of current.mods){
     const modId=typeof mod.modId==='string'?mod.modId.toLowerCase():String(mod.filename||'').toLowerCase().split(/[-_ +](?=(?:mc|v)?\d|forge|fabric)/)[0].replace(/[-+]/g,'_')
-    const safe=mod.optional===true&&mod.clientOnly===true&&(COSMETIC.has(modId)||[...COSMETIC].some(id=>String(mod.filename||'').toLowerCase().startsWith(id.replaceAll('_','-')+'-')))
+    const policy=remotelyTagged.get('mods/'+mod.filename)
+    const approvedBySite=policy?.performanceClass==='cosmetic'&&policy?.performanceCost==='high'
+    const safe=mod.optional===true&&mod.clientOnly===true&&(approvedBySite||COSMETIC.has(modId)||[...COSMETIC].some(id=>String(mod.filename||'').toLowerCase().startsWith(id.replaceAll('_','-')+'-')))
     if(!safe)continue
     // Economy removes optional eye candy. Other profiles leave manual choices alone.
     if(effective==='economy'&&mod.enabled){
