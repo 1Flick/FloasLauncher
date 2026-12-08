@@ -349,6 +349,8 @@ document.addEventListener('pointerdown',event=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuPanel.classList.contains('is-open'))setLauncherMenu(false)})
 menuPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>setLauncherMenu(false)))
 $('nav-forum').addEventListener('click',async()=>{try{await api?.openForum?.()}catch(e){showNotice('Não foi possível abrir o fórum.',true)}})
+$('forum-back').addEventListener('click',()=>api?.closeForum?.())
+api?.onForumState?.(visible=>{document.body.classList.toggle('forum-mode',!!visible);$('forum-navigation').hidden=!visible;window.dispatchEvent(new CustomEvent('floas:forum-visible',{detail:{visible:!!visible}}))})
 $('nav-friends').addEventListener('click',()=>window.dispatchEvent(new CustomEvent('floas:social-open',{detail:{tab:'friends'}})))
 $('nav-messages').addEventListener('click',()=>window.dispatchEvent(new CustomEvent('floas:social-open',{detail:{tab:'messages'}})))
 $('nav-notifications').addEventListener('click',async()=>{try{await api?.openCommunity?.('notifications')}catch(e){showNotice('Não foi possível abrir as notificações.',true)}})
