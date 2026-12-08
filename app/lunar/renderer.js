@@ -327,6 +327,7 @@ $('play').addEventListener('click', () => {
         showNotice(result?.message || 'Não foi possível iniciar o perfil.', !result?.ok)
     })
 })
+$('nav-forum').addEventListener('click',async()=>{try{await api?.openForum?.()}catch(e){showNotice('Não foi possível abrir o fórum.',true)}})
 document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => openPanel(button.dataset.panel, button)))
 document.querySelectorAll('[data-window]').forEach(button => button.addEventListener('click', () => api?.windowAction(button.dataset.window)))
 document.querySelectorAll('[data-choose]').forEach(button => button.addEventListener('click', choose))
@@ -411,7 +412,9 @@ let entryAccountForm = false
 const signInApi = api?.accountSignIn || api?.signIn
 const signOutApi = api?.accountSignOut || api?.signOut
 const rememberMe = $('remember-me')
-rememberMe.checked = false
+// Preserve Minecraft sessions across launcher binary updates when Windows secure storage is available.
+// The user can still uncheck this before logging in.
+rememberMe.checked = true
 function rememberRequested() {
     return account.rememberAvailable === true && rememberMe.checked
 }
