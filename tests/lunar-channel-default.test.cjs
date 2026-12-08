@@ -57,7 +57,7 @@ test('versão vinda do índice e falha HTTP/DNS com URL ou host não são exibid
 test('bridge e handlers do jogador só oferecem estado, eventos, baixar/atualizar e cancelar',async()=>{
     let api;const ipcRenderer={invoke:(...args)=>args}
     vm.runInNewContext(await fs.readFile(path.join(root,'app/lunar/bridge.cjs'),'utf8'),{require:()=>({contextBridge:{exposeInMainWorld:(_,v)=>{api=v}},ipcRenderer})})
-    assert.deepEqual(Object.keys(api).filter(k=>/pack/i.test(k)).sort(),['cancelPack','getPack','installPack','onPack'])
+    assert.deepEqual(Object.keys(api).filter(k=>/pack/i.test(k)).sort(),['cancelPack','getPack','installPack','markPackNewsRead','onPack','packNews'])
     const main=await fs.readFile(path.join(root,'index.js'),'utf8')
     assert.doesNotMatch(main,/handle\('(source|check|install-local)'/);assert.doesNotMatch(main,/lunar-channel\.json|PORTABLE_EXECUTABLE_DIR/)
 })
