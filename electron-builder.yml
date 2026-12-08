@@ -1,6 +1,6 @@
-appId: br.lunarsmp.launcher
-productName: Lunar SMP
-artifactName: 'Lunar-SMP-${version}-Windows.${ext}'
+appId: br.floas.launcher
+productName: FloasSMP Launcher
+artifactName: 'FloasSMP-Launcher-${version}-Windows.${ext}'
 asar: true
 publish: null
 files:
@@ -8,6 +8,8 @@ files:
   - app/lunar/**/*
   - LICENSE
   - '!app/lunar/**/*.test.cjs'
+  - '!app/lunar/assets/title*.png'
+  - '!app/lunar/assets/temporada.png'
 directories:
   buildResources: build
   output: dist

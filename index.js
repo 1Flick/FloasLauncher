@@ -3,7 +3,7 @@
 const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage } = require('electron')
 const fs = require('node:fs/promises')
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
-const { createRuntimePrefs } = require('./app/lunar/runtime-prefs.cjs')
+const { createRuntimePrefs, DEFAULT_JAVA_PROVIDER } = require('./app/lunar/runtime-prefs.cjs')
 const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
@@ -14,6 +14,7 @@ const { createAccountService } = require('./app/lunar/account.cjs')
 const { createPackService } = require('./app/lunar/pack-service.cjs')
 const { channelDefault } = require('./app/lunar/channel-default.cjs')
 const { playInstance, preparePlaySession, assertCurrentGameSession } = require('./app/lunar/play.cjs')
+const { createLauncherUpdater } = require('./app/lunar/launcher-update.cjs')
 const { preflightJava } = require('./app/lunar/native-runtime.cjs')
 const { isManagedProfile } = require('./app/lunar/pack-install.cjs')
 
@@ -21,6 +22,13 @@ const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
 const empty = () => ({ instance: null, mods: [] })
 let mainWindow, selectedPath, packs, accounts, accountBoot
+let launcherUpdater, didCheckLauncher=false
+const launcherUnavailable=()=>({phase:'unavailable',version:null,percent:null,message:'A atualização automática não está disponível nesta cópia do launcher.'})
+function launcherState(){return launcherUpdater?.state() || launcherUnavailable()}
+function checkLauncher(){
+    // Não disputar a fila de operações do jogo nem aguardar um download para abrir a janela.
+    void Promise.resolve().then(()=>launcherUpdater?.check()).catch(()=>{})
+}
 let closingAfterInstall = false
 let runtimeEdit=false
 let prefs, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
@@ -34,19 +42,24 @@ const running=()=>{if(!Number.isInteger(gamePid)||gamePid<=0)return false;try{pr
 const busyGame=()=>launchPending||running()
 async function pickOldRun(){
     try{const info=JSON.parse(await fs.readFile(runMarker,'utf8'));gamePid=info.pid}catch{}
-    if(running())notifyGame({phase:'running',message:'O Minecraft iniciado pelo Lunar está em execução.',busy:true})
+    if(running())notifyGame({phase:'running',message:'O Minecraft iniciado pelo FloasSMP está em execução.',busy:true})
     else gamePid=null
 }
 async function details(){
     const [machine,options]=await Promise.all([runtimeInfo(selectedPath,app.getVersion()),prefs.read()])
-    return {...machine,...options,memoryProfile:options.memoryMiB+' MiB',javaDetail:options.javaPath?'Java escolhido por você.':options.javaProvider==='graalvm'?'GraalVM 17 · Liberica NIK.':'Eclipse Temurin 17 x64 automático.'}
+    return {...machine,...options,defaultJavaProvider:DEFAULT_JAVA_PROVIDER,memoryProfile:options.memoryMiB+' MiB',javaDetail:options.javaPath?'Java escolhido por você.':options.javaProvider==='temurin21'?'Eclipse Temurin 21 JRE · HotSpot x64.':options.javaProvider==='graalvm21'?'GraalVM 21 · Liberica NIK Core (BellSoft).':options.javaProvider==='graalvm'?'GraalVM 17 · Liberica NIK.':'Eclipse Temurin 17 x64 (compatibilidade).'}
 }
 let pending = Promise.resolve()
-app.setName('Lunar SMP')
-app.setAppUserModelId('br.lunarsmp.launcher')
+app.setName('FloasSMP Launcher')
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+    const floasDir = path.join(app.getPath('appData'), 'FloasSMP Launcher')
+    require('node:fs').mkdirSync(floasDir, {recursive:true})
+    app.setPath('userData', floasDir)
+}
+app.setAppUserModelId('br.floas.launcher')
 
 function settingsFile() {
-    return path.join(app.getPath('userData'), 'lunar-instance-choice.json')
+    return path.join(app.getPath('userData'), 'floas-instance-choice.json')
 }
 
 async function hasDistribution(){
@@ -58,7 +71,7 @@ async function detectInstance() {
         const {instancePath}=JSON.parse(await fs.readFile(settingsFile(),'utf8'))
         if(typeof instancePath==='string'&&path.isAbsolute(instancePath))return (await identifyLunarInstance(instancePath)).path
     }catch{/* Não importar caminhos nem perfis de versões anteriores. */}
-    return (await ensureLunarInstance(path.join(userDir(),'instances','lunar-smp-t3'))).path
+    return (await ensureLunarInstance(path.join(userDir(),'instances','floas-smp'))).path
 }
 
 function state() { return selectedPath ? readState(selectedPath) : Promise.resolve(empty()) }
@@ -77,6 +90,12 @@ function handle(name, action, serial = true) {
 }
 
 function installHandlers() {
+    handle('launcher-update-state',launcherState,false)
+    handle('launcher-update-check',()=>{checkLauncher();return null},false)
+    handle('launcher-update-website',async()=>{
+        await shell.openExternal('https://floas-smp.squareweb.app/downloads/FloasSMP-Launcher.exe')
+        return null
+    },false)
     const editRuntime=fn=>async (...args)=>{
         if(runtimeEdit||javaChoice.busy())return {ok:false,message:'Aguarde a alteração do Java.'}
         runtimeEdit=true
@@ -86,7 +105,7 @@ function installHandlers() {
     handle('account', async () => {await accountBoot;return accounts.accountState()}, false)
     handle('sign-in', async remember => {await accountBoot;return accounts.signIn(remember===true)}, false)
     handle('sign-out', () => {launchAbort?.abort();return accounts.signOutAndWait()}, false)
-    handle('local-profile', async (action,payload) => {await accountBoot;return accounts.localProfile(action,payload)}, false)
+    handle('local-profile', async (action,payload) => {await accountBoot;if(!['list','selectMicrosoft'].includes(action))return {ok:false,message:'Use sua conta Microsoft para jogar no FloasSMP.'};return accounts.localProfile(action,payload)}, false)
     handle('game-options', () => gameSettings(selectedPath))
     handle('save-game-options', values => saveGameSettings(selectedPath, values, {isBusy:async()=>packs.busy()||busyGame()}))
     handle('folder', kind => openFolder(selectedPath,kind,shell))
@@ -101,11 +120,11 @@ function installHandlers() {
         try{
             let javaPath=''
             if(reset!==true){
-                const result=await dialog.showOpenDialog(mainWindow,{title:'Escolha o Java 17',properties:['openFile'],...(process.platform==='win32'?{filters:[{name:'Java 17',extensions:['exe']}]}:{})})
+                const result=await dialog.showOpenDialog(mainWindow,{title:'Escolha o Java 17 ou 21',properties:['openFile'],...(process.platform==='win32'?{filters:[{name:'Java',extensions:['exe']}]}:{})})
                 if(result.canceled||!result.filePaths[0])return {ok:false,canceled:true,message:'Seleção cancelada.'}
                 javaPath=result.filePaths[0]
             }
-            await prefs.save({javaPath,javaProvider:'temurin'})
+            await prefs.save(javaPath?{javaPath}:{javaPath:'',javaProvider:DEFAULT_JAVA_PROVIDER})
             return {ok:true,message:javaPath?'Java selecionado. A versão será conferida antes da partida.':'Java automático restaurado.',...await details()}
         }catch(e){return {ok:false,message:e.code?'Não foi possível salvar o Java.':e.message}}
     }))
@@ -117,7 +136,7 @@ function installHandlers() {
     handle('diagnostics',async () => {
         const [current,env]=await Promise.all([state(),details()])
         const info=[
-            'Lunar SMP '+env.version+' | '+env.platform,
+            'FloasSMP '+env.version+' | '+env.platform,
             'Minecraft: '+(current.instance?.minecraft || 'sem perfil')+' | Loader: '+(current.instance?.loader || '—'),
             'Mods: '+current.mods.length+' / '+current.mods.filter(m=>m.enabled).length+' ativos / '+current.mods.filter(m=>m.optional).length+' opcionais',
             'RAM física: '+env.memoryGiB+' GiB | RAM do perfil: '+env.memoryProfile,
@@ -133,7 +152,7 @@ function installHandlers() {
     handle('choose', async () => {
         if (packs.busy() || busyGame()) return {...await state(),error:'Aguarde a distribuição terminar ou cancele o download antes de trocar a pasta.'}
         const result = await dialog.showOpenDialog(mainWindow, {
-            title: 'Selecione outra instância do Lunar SMP',
+            title: 'Selecione outra instância do FloasSMP',
             buttonLabel: 'Usar esta instância',
             properties: ['openDirectory'],
             ...(selectedPath ? { defaultPath: path.dirname(selectedPath) } : {})
@@ -165,9 +184,9 @@ function installHandlers() {
         if(javaChoice.busy()||runtimeEdit)return {ok:false,message:'Aguarde a alteração do Java antes de jogar.'}
         if(target!==undefined&&target!=='installed')return {ok:false,message:'Tipo de instalação inválido.'}
         if(togglingMod)return {ok:false,message:'Aguarde a alteração do mod antes de iniciar o jogo.'}
-        if(busyGame())return {ok:false,message:'O Lunar já está preparando ou executando o Minecraft.'}
+        if(busyGame())return {ok:false,message:'O launcher já está preparando ou executando o Minecraft.'}
         const session=accounts.getGameSession()
-        if(!session)return {ok:false,message:'Entre na conta Lunar ou com a Microsoft para jogar.'}
+        if(!session)return {ok:false,message:'Entre com sua conta Microsoft para jogar.'}
         // Reserve this launch synchronously, before checking the channel or doing any file I/O.
         const generation=++gameGeneration, ctrl=new AbortController()
         launchAbort=ctrl;launchAccount=session;launchPending=true
@@ -215,9 +234,9 @@ function installHandlers() {
 
 function showLauncher() {
     const win = new BrowserWindow({
-        title: 'Lunar SMP', width: 1180, height: 780, minWidth: 850, minHeight: 600,
-        backgroundColor: '#0c101e', frame: false, show: false, autoHideMenuBar: true,
-        icon: path.join(assets, 'assets', 'temporada.png'),
+        title: 'FloasSMP Launcher', width: 1180, height: 780, minWidth: 850, minHeight: 600,
+        backgroundColor: '#101123', frame: false, show: false, autoHideMenuBar: true,
+        icon: path.join(assets, 'assets', 'floas-icon.png'),
         webPreferences: {
             preload: path.join(assets, 'bridge.cjs'), sandbox: true,
             nodeIntegration: false, contextIsolation: true, webviewTag: false
@@ -235,7 +254,10 @@ function showLauncher() {
     })
     win.webContents.on('render-process-gone',()=>accounts.lockLocalSession())
     win.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
-    win.once('ready-to-show', () => win.show())
+    win.once('ready-to-show', () => {
+        win.show()
+        if(!didCheckLauncher){didCheckLauncher=true;checkLauncher()}
+    })
     win.on('focus', () => {
         if(gameView.phase==='running'&&!busyGame())notifyGame({phase:'idle',message:'Minecraft encerrado.',busy:false})
     })
@@ -266,6 +288,12 @@ else {
         mainWindow.focus()
     })
     app.whenReady().then(async () => {
+        try{
+            launcherUpdater=createLauncherUpdater({app,userDir:userDir(),onState:status=>{
+                const wc=mainWindow?.webContents
+                if(wc&&!wc.isDestroyed()&&wc.getURL()===pathToFileURL(page).href)wc.send('lunar:launcher-update',status)
+            }})
+        }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())
         javaChoice=createJavaChoice({
             runtimeDir:path.join(userDir(),'runtime'),prefs,isBusy:()=>busyGame()||runtimeEdit,
@@ -277,7 +305,7 @@ else {
         runMarker=path.join(userDir(),'lunar-running.json')
         await pickOldRun()
         try {selectedPath = await detectInstance()} catch {selectedPath=null}
-        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId,
+        accounts = createAccountService({app,shell,safeStorage,dataDir:userDir(),clientId:microsoftLogin.clientId, lunarFetch:async()=>{throw Error('Serviço de contas anterior desativado.')},
             nativeTransport: request=>authorizeNative({...request,parent:mainWindow}),
             onChange: value => {
                 if(launchAbort&&launchAccount){
@@ -291,17 +319,20 @@ else {
         packs = createPackService({
             dataDir: path.join(userDir(),'distribution-v2'), checkRunning:async({forPlay}={})=>running()||(!forPlay&&launchPending), defaultSource: channelDefault(),
             getProfile: () => selectedPath,
-            ensureProfile: async()=>selectedPath=(await ensureLunarInstance(selectedPath||path.join(userDir(),'instances','lunar-smp-t3'))).path,
+            ensureProfile: async()=>selectedPath=(await ensureLunarInstance(selectedPath||path.join(userDir(),'instances','floas-smp'))).path,
             onChange: status => {
                 if(mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('lunar:pack-status',status)
             }
         })
-        void packs.init()
+        void require('./app/lunar/floas-start.cjs').atStartup(packs,()=>!busyGame()&&!closingAfterInstall)
         installHandlers()
         showLauncher()
         app.on('activate', () => { if (!mainWindow) showLauncher() })
     })
-    app.on('will-quit', () => accounts?.dispose())
+    app.on('will-quit', () => {
+        try{launcherUpdater?.close()}catch{ /* Falha de atualização não impede o fechamento normal. */ }
+        accounts?.dispose()
+    })
     app.on('before-quit', event => {
         launchAbort?.abort()
         if(javaChoice?.busy()){event.preventDefault();void javaChoice.cancel().then(()=>app.quit());return}

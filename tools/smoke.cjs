@@ -8,6 +8,8 @@ const os = require('node:os')
 const path = require('node:path')
 
 const project = path.resolve(__dirname, '..')
+const product = require('../package.json')
+const floasEdition = product.name === 'floas-smp-launcher'
 const apple = 'appleskin-forge-mc1.20.1-2.5.1.jar'
 const library = 'CreativeCore_FORGE_v2.12.42_mc1.20.1.jar'
 const appleHash = 'e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426'
@@ -78,7 +80,7 @@ async function prepareLaunch(temp,siteOrigin){
         const routes=['register','login','session','logout'].map(v=>'https://cyraxvlr.xyz/lunar/api/v1/accounts/'+v)
         globalThis.fetch=(url,options={})=>{
             const value=String(url)
-            if(!routes.includes(value) || options.method!=='POST' || options.redirect!=='error')return stop()
+            if(!${JSON.stringify(siteOrigin)} || !routes.includes(value) || options.method!=='POST' || options.redirect!=='error')return stop()
             if(guard.accountOffline)throw Error('QA: serviço de contas indisponível')
             return baseFetch(${JSON.stringify(siteOrigin)}+new URL(value).pathname,{...options,redirect:'error'}).then(response=>{
                 Object.defineProperty(response,'url',{value});return response
@@ -87,6 +89,7 @@ async function prepareLaunch(temp,siteOrigin){
         // Only the artifact download is replaced. The real IPC, main-process commit,
         // preferences and renderer run unchanged, with a disposable userData directory.
         // The JVM archive and Forge bootstrap are independently exercised outside this UI probe.
+        if (!${floasEdition}) {
         const gpath=require('node:path'),graal=require(gpath.join(gpath.dirname(guard.entry),'app','lunar','graalvm.cjs'))
         guard.graalCalls=0
         graal.ensureGraalVM=async function(opts){
@@ -99,10 +102,12 @@ async function prepareLaunch(temp,siteOrigin){
             if(guard.rejectGraal)throw Object.assign(new Error('Download de teste indisponível.'),{publicMessage:'Download de teste indisponível.'})
             return gpath.join(expected,'graal-fixture','bin','java.exe')
         }
+        }
+        if(require(require('node:path').join(require('node:path').dirname(guard.entry),'package.json')).version!==app.getVersion())throw Error('QA: versão do produto divergente')
         app.whenReady().then(()=>session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*']},(_d,cb)=>cb({cancel:true})))
         require(${JSON.stringify(entry)})
     `,'utf8')
-    return {packed,entry,harness,executablePath:packed?path.join(isolated,'Lunar SMP.exe'):require('electron')}
+    return {packed,entry,harness,executablePath:packed?path.join(isolated,product.productName+'.exe'):(process.env.FLOAS_E2E_ELECTRON || require('electron'))}
 }
 
 async function fixture(directory, name, withMods) {
@@ -128,7 +133,7 @@ async function fixture(directory, name, withMods) {
 
 async function openTestApp(data,profile,{accountOffline=false}={}) {
     await fs.mkdir(data,{recursive:true})
-    await fs.writeFile(path.join(data,'lunar-instance-choice.json'),JSON.stringify({instancePath:profile}))
+    await fs.writeFile(path.join(data,floasEdition?'floas-instance-choice.json':'lunar-instance-choice.json'),JSON.stringify({instancePath:profile}))
     const env={...process.env,LUNAR_SMOKE_DISPOSABLE:path.resolve(data),LUNAR_TEST_ACCOUNT_NETWORK:accountOffline?'off':'on'}
     delete env.ELECTRON_RUN_AS_NODE
     const {entry,packed,harness,executablePath}=testLaunch
@@ -809,4 +814,78 @@ async function run() {
     }
 }
 
-run().catch(error => { console.error(error); process.exitCode = 1 })
+async function runFloas() {
+    const temp = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'floas-ui-')))
+    let app
+    try {
+        const instance = path.join(temp, 'instance')
+        const data = path.join(temp, 'user-data')
+        const mods = path.join(instance, 'mods')
+        const animation = 'floas-animation-ram-1.0.0-forge-1.20.1.jar'
+        const bubble = 'BubbleChat-0.2.4-beta-Ovo.1-Forge-1.20.1.jar'
+        const sha256 = '1c57f15e6ac99b73b0d41a99c76bf6ec81201857186c6f7fe5cbcf9003e385d5'
+        const fixturePath = process.env.FLOAS_E2E_OPTIONAL_JAR
+        const original = fixturePath ? await fs.readFile(fixturePath) : bytes
+        if (fixturePath) assert.equal(createHash('sha256').update(original).digest('hex'), sha256)
+        await require('../app/lunar/instance.cjs').ensureLunarInstance(instance)
+        await fs.writeFile(path.join(mods, animation), original)
+        await fs.writeFile(path.join(mods, bubble), bytes)
+        await fs.writeFile(path.join(instance, '.floas-smp-managed.json'), JSON.stringify({
+            format: 1, id: 'floas-smp', files: [{path:'mods/'+animation, sha256}]
+        }))
+        testLaunch = await prepareLaunch(temp, null)
+        app = await openTestApp(data, instance)
+        const page = await app.firstWindow()
+        const errors = []
+        page.on('pageerror', e => errors.push(e.message))
+        page.setDefaultTimeout(15000)
+        const prefs = await app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences())
+        assert.equal(prefs.contextIsolation, true)
+        assert.equal(prefs.nodeIntegration, false)
+        assert.equal(prefs.sandbox, true)
+        await page.locator('#welcome:modal #welcome-title').filter({hasText:'Entrar no FloasSMP'}).waitFor()
+        await page.keyboard.press('Escape')
+        assert.equal(await page.locator('#welcome:modal').isVisible(), true)
+        assert.equal(await page.locator('#welcome-local').isVisible(), false)
+        assert.equal(await page.locator('#welcome-sign-in').isVisible(), true)
+        assert.equal(await page.evaluate(() => typeof window.require), 'undefined')
+        assert.equal((await page.evaluate(() => window.lunar.accountState())).signedIn, false)
+        assert.match((await page.evaluate(() => window.lunar.play())).message, /Microsoft/)
+        await page.locator('#browse-pack').click()
+        const animationRow = page.locator('.mod-row').filter({hasText:animation})
+        const bubbleRow = page.locator('.mod-row').filter({hasText:bubble})
+        await animationRow.waitFor()
+        await bubbleRow.locator('.protected').waitFor()
+        assert.equal(await bubbleRow.getByRole('switch').count(), 0)
+        const denied = await page.evaluate(file => window.lunar.toggleMod(file, false), bubble)
+        assert.ok(denied.error)
+        assert.deepEqual(await fs.readFile(path.join(mods, bubble)), bytes)
+        const control = animationRow.getByRole('switch')
+        if (fixturePath) {
+            await control.click()
+            await page.waitForFunction(() => !!document.querySelector('.mod-row [role=switch][aria-checked=false]'))
+            assert.deepEqual(await fs.readFile(path.join(mods, animation+'.disabled')), original)
+            await page.locator('#filter').selectOption('disabled')
+            assert.equal(await bubbleRow.count(), 0)
+            await page.locator('#filter').selectOption('all')
+            await control.click()
+            await page.waitForFunction(() => !!document.querySelector('.mod-row [role=switch][aria-checked=true]'))
+            assert.deepEqual(await fs.readFile(path.join(mods, animation)), original)
+        } else {
+            await animationRow.locator('.protected').waitFor()
+            const rejected = await page.evaluate(file => window.lunar.toggleMod(file, false), animation)
+            assert.ok(rejected.error, 'Um arquivo com hash errado precisa continuar protegido.')
+        }
+        await page.locator('#search').fill('BubbleChat')
+        await bubbleRow.waitFor()
+        assert.equal(await animationRow.count(), 0)
+        assert.equal((await page.evaluate(() => window.lunar.playInstalled())).ok, false)
+        assert.deepEqual(errors, [])
+        console.log('FloasSMP '+product.version+' OK: interface real, login obrigatório para jogar, consulta de mods sem conta, BubbleChat protegido, busca e isolamento do renderer. '+(fixturePath?'Opcional oficial desligado e religado pela interface.':'Arquivo fora do hash oficial permaneceu protegido.'))
+    } finally {
+        try { if (app) await app.close() }
+        finally { await fs.rm(temp, {recursive:true, force:true, maxRetries:5}) }
+    }
+}
+
+;(floasEdition ? runFloas() : run()).catch(error => { console.error(error); process.exitCode = 1 })

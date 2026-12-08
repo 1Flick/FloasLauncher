@@ -12,7 +12,7 @@ const { createPackService } = require('../app/lunar/pack-service.cjs')
 const {ensureLunarInstance} = require('../app/lunar/instance.cjs')
 const {isManagedProfile} = require('../app/lunar/pack-install.cjs')
 const mc = '1.20.1', loader = 'forge-47.4.28'
-const manifest = JSON.stringify({ format: 1, id: 'lunar-smp-t3', minecraft: mc, loader })
+const manifest = JSON.stringify({ format: 1, id: 'floas-smp', minecraft: mc, loader })
 const origin = 'https://modpacks.example.org'
 const channel = origin + '/lunar/stable.json'
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -23,7 +23,7 @@ async function rig(t) {
     const dataDir = path.join(temp,'launcher-data'), profile = path.join(temp,'LunarSMP - T3')
     const mods = path.join(profile,'mods')
     await ensureLunarInstance(profile)
-    const registered = await fs.readFile(path.join(profile,'lunar-instance.json'),'utf8')
+    const registered = await fs.readFile(path.join(profile,'floas-instance.json'),'utf8')
     await fs.writeFile(path.join(mods,'Local.jar'), 'player-owned fixture')
     return { dataDir, profile, mods, registered }
 }
@@ -36,7 +36,7 @@ test('canal v1: abertura consulta só índice; Jogar reconsulta antes de instala
         '3.0': { name:'LunarMod-3.0.jar', value:'mod de teste: versão com hash anunciado incorreto' }
     }
     const packs = Object.fromEntries(Object.entries(files).map(([key, f]) =>
-        [key, storedZip({ 'lunar-pack.json':manifest, ['mods/'+f.name]:f.value })]))
+        [key, storedZip({ 'floas-pack.json':manifest, ['mods/'+f.name]:f.value })]))
     let ver = '1.0', offline = false, badHash = false
     const requests = []
     const fetchImpl = async (url, options) => {
@@ -91,7 +91,7 @@ test('canal v1: abertura consulta só índice; Jogar reconsulta antes de instala
     const installed = await state()
     assert.equal(installed.record.version,ver)
     assert.equal(installed.applied.sha256,sha(packs[ver]))
-    const markerPath = path.join(profile,'.lunar-smp-managed.json')
+    const markerPath = path.join(profile,'.floas-smp-managed.json')
     const marker = await fs.readFile(markerPath)
 
     offline=true
@@ -112,7 +112,7 @@ test('canal v1: abertura consulta só índice; Jogar reconsulta antes de instala
     assert.equal(await fs.readFile(path.join(mods,files['2.0'].name),'utf8'),files['2.0'].value)
     assert.equal(await fs.readFile(path.join(mods,'Local.jar'),'utf8'),'player-owned fixture')
     await assert.rejects(fs.access(path.join(mods,files['3.0'].name)),{code:'ENOENT'})
-    assert.equal(await fs.readFile(path.join(profile,'lunar-instance.json'),'utf8'),registered)
+    assert.equal(await fs.readFile(path.join(profile,'floas-instance.json'),'utf8'),registered)
 })
 
 test('instalação sem URL configurada: zero solicitações e nenhuma alteração no perfil', async t => {
@@ -125,7 +125,7 @@ test('instalação sem URL configurada: zero solicitações e nenhuma alteraçã
     assert.equal((await svc.init()).phase,'unconfigured')
     assert.equal(count,0)
     assert.deepEqual(await fs.readdir(mods),['Local.jar'])
-    await assert.rejects(fs.access(path.join(profile,'.lunar-smp-managed.json')),{code:'ENOENT'})
+    await assert.rejects(fs.access(path.join(profile,'.floas-smp-managed.json')),{code:'ENOENT'})
 })
 
 test('primeiro PC e ZIP direto: abertura sem payload, clique cria o perfil e repara JAR ausente do cache',async t=>{
@@ -164,7 +164,7 @@ test('ZIP local só é lido por ação explícita, sem rede; jogo aberto recusa 
     assert.equal(await isManagedProfile(profile),false)
     assert.equal((await first.installLocal(local)).ok,false)
     await assert.rejects(fs.stat(dataDir),{code:'ENOENT'})
-    await assert.rejects(fs.stat(path.join(profile,'.lunar-smp-update')),{code:'ENOENT'})
+    await assert.rejects(fs.stat(path.join(profile,'.floas-smp-update')),{code:'ENOENT'})
     busy=false
     assert.equal((await first.installLocal(local)).ok,true)
     assert.equal((await first.check()).hasPrevious,true)
@@ -226,7 +226,7 @@ test('canal público por arquivos: abertura sem payload; só cacheOnly explícit
     const {dataDir,profile,mods}=await rig(t), existing=path.join(mods,'Lua.jar'),extra=path.join(mods,'Estrela.jar')
     const save=path.join(profile,'saves','meu-mundo','level.dat');await fs.mkdir(path.dirname(save),{recursive:true});await fs.writeFile(save,'mundo pessoal')
     const items=[['Lua.jar','arquivo-Lua'],['Estrela.jar','estrela']]
-    const index={format:2,id:'lunar-smp-t3',version:'4.0',minecraft:mc,loader,
+    const index={format:2,id:'floas-smp',version:'4.0',minecraft:mc,loader,
         files:items.map(([name,bytes])=>({path:'mods/'+name,url:'arquivos/'+name,sha256:sha(bytes),size:Buffer.byteLength(bytes)}))}
     let running=false,offlineGuard=false
     const requests=[],events=[]
@@ -259,10 +259,10 @@ test('canal público por arquivos: abertura sem payload; só cacheOnly explícit
 
 test('distribuição sem sessão: falta de transporte pré-índice verifica o disco; nenhuma falha posterior ou de política recebe fallback',async t=>{
     const {dataDir,profile,mods}=await rig(t),payload='versao 2', localJar=path.join(mods,'Lua.jar')
-    const receipt=path.join(profile,'.lunar-smp-managed.json'),channelState=path.join(dataDir,'pack-channel.json')
+    const receipt=path.join(profile,'.floas-smp-managed.json'),channelState=path.join(dataDir,'pack-channel.json')
     const net=(code)=>Object.assign(Error(code),{code})
     let mode='ok',localChecks=0, transportCalls=0,stop
-    const pkg=(version='2',body=payload)=>({format:2,id:'lunar-smp-t3',version,minecraft:mc,loader,
+    const pkg=(version='2',body=payload)=>({format:2,id:'floas-smp',version,minecraft:mc,loader,
         files:[{path:'mods/Lua.jar',url:'lua.bin',size:Buffer.byteLength(body),sha256:sha(body)}]})
     const svc=createPackService({dataDir,defaultSource:channel,getProfile:()=>profile,checkRunning:async()=>false,
         verify:async(...args)=>{localChecks++;return require('../app/lunar/pack-files.cjs').verifyInstalled(...args)},

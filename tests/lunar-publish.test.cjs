@@ -11,7 +11,7 @@ const {createPackService} = require('../app/lunar/pack-service.cjs')
 const {ensureLunarInstance} = require('../app/lunar/instance.cjs')
 const sum = b => createHash('sha256').update(b).digest('hex')
 async function dir(t) {
-    const d = await fs.mkdtemp(path.join(os.tmpdir(),'lunar-publicar-'))
+    const d = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'lunar-publicar-')))
     t.after(()=>fs.rm(d,{recursive:true,force:true,maxRetries:3})); return d
 }
 test('publicador preserva ZIP e nomes; conteúdos iguais têm um objeto; manifest é reproduzível',async t=>{

@@ -1,0 +1,49 @@
+/* FloasSMP • The portal artwork and lily are shared with the official site. */
+:root{--ink:#f3f0ff;--muted:#b8b6d0;--gold:#ced0ff;--map-gold:#aba0f7;--map-edge:#8278af;--border:#514d70;--paper:#19192d;--lilac:#c2a7ff;--ice:#a7dcff}
+body{background:#101122;color:var(--ink)}
+#home,.scene{background:#11122b url("assets/portal-floas.webp") center center/cover no-repeat}
+#home::after{background:linear-gradient(90deg,#0c0b20ba,rgba(14,15,35,.38) 43%,transparent 70%),linear-gradient(to top,#0c0b1deb,rgba(15,16,36,.30) 19%,transparent 55%)}
+.floas-panorama{background-size:cover;background-position:center;background-repeat:no-repeat}
+.floas-panorama::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% + 900px);background:url("assets/bruma.webp") 0 center/900px 100% repeat-x;opacity:.57;animation:floas-drift 54s linear -11s infinite;pointer-events:none}
+@keyframes floas-drift{from{transform:translateX(-900px)}to{transform:translateX(0)}}
+.floas-still::after,.motion-off .floas-panorama::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.floas-panorama::after{animation:none}}
+.native-bar{background:linear-gradient(180deg,#121126a8,transparent);height:38px}
+.window-brand{align-items:center;display:flex;gap:7px;padding-inline:17px;color:#e9e5ff;font:600 13px/1 Georgia,serif;letter-spacing:.04em}
+.window-brand img{width:18px;height:18px}
+.game-title{width:max-content;max-width:56vw;color:white;text-shadow:0 3px 26px #120e36a1;top:clamp(85px,15vh,160px)}
+.title-mark,.welcome-wordmark{display:flex;align-items:center;gap:clamp(11px,1.2vw,20px);font:600 clamp(55px,7.4vw,107px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.067em}
+.game-title .title-mark img{width:clamp(56px,7.4vw,100px);height:auto;filter:drop-shadow(0 5px 11px #1b144c90)}
+.title-sub{display:block;margin-top:11px;padding-left:clamp(68px,8.6vw,120px);font:italic 400 clamp(19px,2.15vw,31px)/1.23 Georgia,serif;letter-spacing:-.025em;color:#d6ccff}
+.game-options h2,.drawer-sheet h2,.welcome-content h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.045em}
+.season-line,.mini-label,#player-hud small{color:#c4c8ff}.season-line i{height:1px;width:28px;background:linear-gradient(90deg,#a0deff,#cec1ff)}
+.game-option,#player-hud,.quiet-btn,.close-btn,.scene-station,.welcome-secondary,.settings-tabs button{border:1px solid #8d8ab166;background:#19182edb;color:#edebff;border-radius:7px;box-shadow:0 3px 12px #08081630}
+.game-option:hover,.game-option:focus-visible,.quiet-btn:hover,.close-btn:hover,#player-hud:hover,.scene-station:hover,.welcome-secondary:hover,.settings-tabs button:hover{background:#322a4b;border-color:#afa2d2;color:#fff}
+.game-option .ico,.scene-station .ico,#player-hud>.ico,.small-primary .ico{color:#c5c5ff}
+.play,.small-primary,.welcome-primary{background:linear-gradient(105deg,#b7caff,#c5a4f2 95%);color:#1b1631;border:1px solid #ddd3ff;border-radius:7px;box-shadow:inset 0 1px #ffffff7a,0 5px 18px #120e2c77}
+.play:hover:not(:disabled),.small-primary:hover:not(:disabled),.welcome-primary:hover:not(:disabled){background:linear-gradient(105deg,#c8dcff,#dec1ff);border-color:#efebff;color:#110e25}
+.play .ico,.welcome-primary .ico,.small-primary .ico{color:currentColor}.play::before{display:none}
+.start-menu .pack-shortcut,.start-menu .pack-shortcut:hover{border-color:#afa1ca91;background:#1f1c31ed;color:#e7dfff}
+#pack-indicator,#game-status{color:#e1dcfb;background:#171528df;border-color:#ada0e8}
+#launch-progress,#library-pack-progress,input[type=checkbox]{accent-color:#c7acff}
+#player-hud{max-width:min(330px,35vw)}.avatar-pixel{border-color:#9690be}
+#drawer{background:linear-gradient(145deg,#211e37,#151424 62%);border-left:1px solid #726b93}.panel-game{color:#d0c5f7}
+.drawer-sheet header{background:#201e33}.group-line,.setting,.drawer-sheet header{border-color:#45415d}
+.scene-tile,.mod-row,.account-row,.duplicates,.search,.toolbar select,.url,.runtime-field input{color:#e8e7f2;border-color:#57566e;background:#1b1b30}
+.scene-tile,.account-row{border-radius:8px}.tile-content small,.source-hint,.rg-hint{color:#bfbad0}.tile-content .scene-credit{color:#a8a2bb}
+.scene-tile[aria-pressed=true],.account-row[data-active=true],.settings-tabs button[aria-pressed=true]{background:#2e2745;color:#e6d9ff;border-color:#bb9fe6;box-shadow:inset 0 -1px #b7a0e6}
+#welcome{border:1px solid #9586bc8a;border-radius:16px;background:#19172c;box-shadow:0 22px 70px #080513ad;width:min(415px,calc(100% - 40px))}
+#welcome::backdrop{background:rgba(10,9,23,.43);backdrop-filter:blur(2px)}
+.welcome-banner{overflow:hidden;height:clamp(92px,16vh,132px);display:flex;justify-content:flex-start;padding-left:24px;border-bottom:1px solid #65567d8f;background:linear-gradient(90deg,#17152ae6 4%,#28204065 65%,#19172b16),url("assets/portal-floas.webp") 67% 39%/cover no-repeat}
+.welcome-wordmark{gap:8px;font-size:42px;color:#fff6ff;text-shadow:0 2px 12px #100d1d9c}.welcome-banner .welcome-wordmark img{width:45px;height:45px;filter:none}
+.welcome-content{padding:22px 24px 23px}.welcome-content h2{margin:2px 0 8px;font-size:29px}.welcome-primary,.welcome-secondary{min-height:41px}.welcome-secondary{font-weight:500}
+#remember-control label,.welcome-status:not(:empty),.game-field output{color:#d5c8ee}
+@media(max-height:640px){.game-title{top:67px}.welcome-content{padding:16px 23px}.welcome-banner{height:85px}.game-options{bottom:98px}}
+@media(max-width:590px){.game-title{top:16vh;max-width:94vw}.title-mark{font-size:50px}.game-title .title-mark img{width:50px}.title-sub{padding-left:61px}}
+
+#welcome-title:focus{outline:none}
+
+.mods-section{margin:16px 0 22px;padding:12px 12px 4px;border:1px solid #9283b943;border-radius:10px;background:#16132275}.mods-group-title{display:flex;align-items:center;gap:8px;margin:0;color:#e3d7fd;font:600 15px/1.4 system-ui}.mods-group-count{font:600 11px/1.4 system-ui;padding:2px 6px;border-radius:8px;background:#56436a;color:#f6eaff}.mods-group-help{font-size:12px;line-height:1.55;color:#c9c3d5;margin:5px 0 12px}.mods-section .mod-row{border-color:#6f62873f}
+
+.launcher-ready-bar:not([hidden]){display:block;margin:0 auto 0 20px;max-width:52%;font-size:12px;color:#d3c6ef;line-height:1.25;-webkit-app-region:drag}
+#launcher-update-progress:not([hidden]){display:block;width:100%;height:6px;margin:7px 0 12px;accent-color:#ba9fe9}

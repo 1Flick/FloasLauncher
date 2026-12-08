@@ -3,13 +3,13 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {createHash}=require('node:crypto')
 const {channelDefault}=require('../app/lunar/channel-default.cjs'),{createPackService}=require('../app/lunar/pack-service.cjs')
 const {ensureLunarInstance}=require('../app/lunar/instance.cjs')
-const official='https://cyraxvlr.xyz/lunar/canal.json',alternate='https://fixture.example.org/qa/indice.json'
+const official='https://floas-smp.squareweb.app/modpack/canal.json',alternate='https://fixture.example.org/qa/indice.json'
 const root=path.resolve(__dirname,'..')
-async function tmp(t){const dir=await fs.mkdtemp(path.join(os.tmpdir(),'lunar-oficial-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));return dir}
+async function tmp(t){const dir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'lunar-oficial-')));t.after(()=>fs.rm(dir,{recursive:true,force:true}));return dir}
 function privateState(status){
     assert.equal(typeof status.hasSource,'boolean')
     assert.equal(Object.hasOwn(status,'source'),false)
-    assert.doesNotMatch(JSON.stringify(status),/https?:|cyraxvlr\.xyz|fixture\.example\.org/i)
+    assert.doesNotMatch(JSON.stringify(status),/https?:|floas-smp\.squareweb\.app|fixture\.example\.org/i)
 }
 test('jogador: sidecar + overrides vazios, antigos, inválidos ou de outro host não substituem a distribuição nem são apagados ao abrir',async t=>{
     const dir=await tmp(t),dataDir=path.join(dir,'data'),stateFile=path.join(dataDir,'pack-channel.json'),sidecar=path.join(dir,'lunar-channel.json')
@@ -35,7 +35,7 @@ test('público: abrir, instalar sem conta e Jogar usam a distribuição embutida
     const calls=[],ev=[];const svc=createPackService({dataDir,defaultSource:channelDefault(),getProfile:()=>profile,
         checkRunning:async()=>false,onChange:s=>ev.push(s),fetchImpl:async(url,opts)=>{
             calls.push(url);assert.equal(new Headers(opts.headers).has('authorization'),false)
-            if(url===official)return Response.json({id:'lunar-smp-t3',format:2,version:'1.0.1',minecraft:'1.20.1',loader:'forge-47.4.28',
+            if(url===official)return Response.json({id:'floas-smp',format:2,version:'1.0.1',minecraft:'1.20.1',loader:'forge-47.4.28',
                 files:[{path:'mods/Fixture.jar',size:body.length,sha256:hash,url:bin}]})
             assert.equal(url,bin);return new Response(body)
         }})
@@ -48,7 +48,7 @@ test('versão vinda do índice e falha HTTP/DNS com URL ou host não são exibid
     const dataDir=await tmp(t),ev=[],svc=createPackService({dataDir,defaultSource:channelDefault(),getProfile:()=>null,
         probe:async()=>({kind:'legacy',sha256:'c'.repeat(64),version:official}),onChange:s=>ev.push(s)})
     const preview=await svc.init();assert.equal(preview.phase,'ready');assert.equal(preview.version,null);privateState(preview)
-    for(const text of ['getaddrinfo ENOTFOUND cyraxvlr.xyz','Bad response: '+official,'redirect to '+alternate]){
+    for(const text of ['getaddrinfo ENOTFOUND floas-smp.squareweb.app','Bad response: '+official,'redirect to '+alternate]){
         const failing=createPackService({dataDir,defaultSource:channelDefault(),getProfile:()=>null,probe:async()=>{throw Error(text)},onChange:s=>ev.push(s)})
         const failed=await failing.init();assert.equal(failed.phase,'error');assert.match(failed.message,/conexão/i);privateState(failed)
     }

@@ -1,0 +1,980 @@
+{
+  "format": 1,
+  "mods": [
+    {
+      "filename": "acceleratedrendering-1.0.17-1.20.1-alpha.jar",
+      "sha256": "12e0c78ac206f3dc08e6732cdb6af5d54a25ab64c8f749dd483cd06a2a18ef13",
+      "modId": "acceleratedrendering",
+      "modIds": [
+        "acceleratedrendering"
+      ],
+      "name": "Accelerated Rendering",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/accelerated-rendering"
+    },
+    {
+      "filename": "asynclogger-2.2.3+1.20.1-forge.jar",
+      "sha256": "4f585ebbf9c78339138611845faa59fdde13c7d72841acf198a39b9448a2c126",
+      "modId": "asynclogger",
+      "modIds": [
+        "asynclogger"
+      ],
+      "name": "Async Logger",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/asynclogger"
+    },
+    {
+      "filename": "AsyncParticles-20.1.4.8-1.20.1.jar",
+      "sha256": "e53677e65b9f94439ada2b6e43eb963a0a33520251686c30d5d6d93709bc327a",
+      "modId": "asyncparticles",
+      "modIds": [
+        "asyncparticles"
+      ],
+      "name": "AsyncParticles",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/asyncparticles"
+    },
+    {
+      "filename": "athena-forge-1.20.1-3.1.2.jar",
+      "sha256": "64eec9cffb8847a459536096ac396b135ffb07c7d9d13c6a47d9cd7b251276ab",
+      "modId": "athena",
+      "modIds": [
+        "athena"
+      ],
+      "name": "Athena",
+      "optional": false,
+      "reason": "Necessário para: Chipped.",
+      "requiredBy": [
+        "Chipped"
+      ],
+      "source": "https://modrinth.com/mod/athena-ctm"
+    },
+    {
+      "filename": "bbs-1.20.1-0.1.3-forge.jar",
+      "sha256": "a4d5e0ba72d5ef0fe1cb8415919d93201bc8725e2ad81b0eefb00bb7cd9bad97",
+      "modId": "bbs",
+      "modIds": [
+        "bbs"
+      ],
+      "name": "Better Block Sounds",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/bbs"
+    },
+    {
+      "filename": "bendy-lib-forge-4.0.0.jar",
+      "sha256": "dd4af8f403fc9b2f1250144c4b6cb89ea46114be50e6fa00a6c9162cfc870b2b",
+      "modId": "bendylib",
+      "modIds": [
+        "bendylib"
+      ],
+      "name": "bendy-lib",
+      "optional": false,
+      "reason": "Necessário para: Emotefix.",
+      "requiredBy": [
+        "Emotefix"
+      ],
+      "source": "https://modrinth.com/mod/bendy-lib"
+    },
+    {
+      "filename": "BetterPingDisplay-1.20.1-1.1.jar",
+      "sha256": "055e30e18e836f41879093e9e60842019d529a0205a6fa0c05e607a3cc9815db",
+      "modId": "betterpingdisplay",
+      "modIds": [
+        "betterpingdisplay"
+      ],
+      "name": "Better Ping Display",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/better-ping-display"
+    },
+    {
+      "filename": "BetterThirdPerson-Forge-1.20-1.9.0.jar",
+      "sha256": "e8b575996cc5ff40e010161cca8923b8367ce210999da7f00487d4ce0de63755",
+      "modId": "betterthirdperson",
+      "modIds": [
+        "betterthirdperson"
+      ],
+      "name": "Better Third Person",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/better-third-person"
+    },
+    {
+      "filename": "bocchium-1.20.1-0.0.3.jar",
+      "sha256": "8cd971cc5774aed3b02b67810891837adc7e348c8a45be0590d28ea110fdb9fa",
+      "modId": "bocchium",
+      "modIds": [
+        "bocchium"
+      ],
+      "name": "Bocchium",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/bocchium"
+    },
+    {
+      "filename": "bwncr-forge-1.20.1-3.17.2.jar",
+      "sha256": "d6c120a438f0b347f78d21758d0e05459e09ccd87bb9cae9ee1955ab2750afd9",
+      "modId": "bwncr",
+      "modIds": [
+        "bwncr"
+      ],
+      "name": "Bad Wither No Cookie - Reloaded",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/bad-wither-no-cookie"
+    },
+    {
+      "filename": "clean_tooltips-1.0-forge-1.20.1.jar",
+      "sha256": "8eabf2b5c4ad2005054de61b3f890a0b9e01a172200079edbf82272646d155aa",
+      "modId": "clean_tooltips",
+      "modIds": [
+        "clean_tooltips"
+      ],
+      "name": "Clean Tooltips",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/clean-tooltips"
+    },
+    {
+      "filename": "cpm-svc-compat-1.3.2.jar",
+      "sha256": "6dbd72707eb859ade2b9925c3a4c80938838a83d883bc77bee8a1d2df3f40cc2",
+      "modId": "cpmsvcc",
+      "modIds": [
+        "cpmsvcc"
+      ],
+      "name": "Customizable Player Models Simple Voice Chat compat",
+      "optional": false,
+      "reason": "Biblioteca ou integração de cliente mantida ativa para compatibilidade.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/cpmsvcc"
+    },
+    {
+      "filename": "createbetterfps-1.20.1-1.1.3.jar",
+      "sha256": "da6cffea14d931d60226233428a01b9532367a8080176247e27c1f0d781ddf51",
+      "modId": "createbetterfps",
+      "modIds": [
+        "createbetterfps"
+      ],
+      "name": "Create Better FPS",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/create-better-fps"
+    },
+    {
+      "filename": "CullLessLeaves-Reforged-1.20.1-1.0.5.jar",
+      "sha256": "b91ca5cd028b1c919e28851b984edd61874d44ad8038cdeee87315d2656cb292",
+      "modId": "culllessleaves",
+      "modIds": [
+        "culllessleaves"
+      ],
+      "name": "CullLessLeaves Reforged (Unofficial)",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/cull-less-leaves-reforged"
+    },
+    {
+      "filename": "embeddium-0.3.31+mc1.20.1.jar",
+      "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "modId": "embeddium",
+      "modIds": [
+        "embeddium",
+        "rubidium"
+      ],
+      "name": "Embeddium",
+      "optional": false,
+      "reason": "Necessário para: Create Better FPS, Enhanced Celestials 2: Shader Support, GeckolibBetterFPS, Oculus, Sodium/Embeddium Extras, Sodium/Embeddium Options API.",
+      "requiredBy": [
+        "Create Better FPS",
+        "Enhanced Celestials 2: Shader Support",
+        "GeckolibBetterFPS",
+        "Oculus",
+        "Sodium/Embeddium Extras",
+        "Sodium/Embeddium Options API"
+      ],
+      "source": "https://modrinth.com/mod/embeddium"
+    },
+    {
+      "filename": "emf_compat_core_forge_1.20.1_2.4.0.jar",
+      "sha256": "350bad85337a64335fd1f1180a24ddbf8e94627d2be96acd881216221b46fef0",
+      "modId": "emf_compat_core",
+      "modIds": [
+        "emf_compat_core"
+      ],
+      "name": "EMF Compat: Core",
+      "optional": false,
+      "reason": "Necessário para: Touch'n Motion.",
+      "requiredBy": [
+        "Touch'n Motion"
+      ],
+      "source": "https://modrinth.com/mod/emf-compat-core"
+    },
+    {
+      "filename": "emotefix-forge-1.20.1-1.0.4.jar",
+      "sha256": "6be038022c779644719818608f1300028cbca62cf321ba390c6ba5381bbafe9b",
+      "modId": "emotefix",
+      "modIds": [
+        "emotefix"
+      ],
+      "name": "Emotefix",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/emotefix"
+    },
+    {
+      "filename": "Enhanced-Celestials-2-Shaders-Forge-1.20.1-1.0.0.5.jar",
+      "sha256": "51c5b3876d6b4b9e3610173354a03b9d6af51300bd3333d5bd64a1e9d9682733",
+      "modId": "enhancedcelestials2shaders",
+      "modIds": [
+        "enhancedcelestials2shaders"
+      ],
+      "name": "Enhanced Celestials 2: Shader Support",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/enhanced-celestials-2-shader-support"
+    },
+    {
+      "filename": "enhanced_boss_bars-1.1.3-1.20.1-forge.jar",
+      "sha256": "cdcc76d7482f66bc1cb6d4029830389e416d9d928ff58de737d289dd22e9e758",
+      "modId": "enhanced_boss_bars",
+      "modIds": [
+        "enhanced_boss_bars"
+      ],
+      "name": "Enhanced Boss Bars (Fabric/Forge/NeoForge)",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/enhanced-boss-bars-mod"
+    },
+    {
+      "filename": "entity_model_features-3.3.15-1.20.1-forge.jar",
+      "sha256": "f8dff1cff32c44a9d699ea429b0e48193175341331571da2c3d13ecb9756d9f3",
+      "modId": "entity_model_features",
+      "modIds": [
+        "entity_model_features"
+      ],
+      "name": "[EMF] Entity Model Features [Fabric & Forge]",
+      "optional": false,
+      "reason": "Necessário para: EMF Compat: Core, Touch'n Motion.",
+      "requiredBy": [
+        "EMF Compat: Core",
+        "Touch'n Motion"
+      ],
+      "source": "https://modrinth.com/mod/entity-model-features"
+    },
+    {
+      "filename": "entity_texture_features-7.2.8-1.20.1-forge.jar",
+      "sha256": "818871aa5407d5f55a18d0b36e77dad40b5bbce339464ec5995fc326eeba4939",
+      "modId": "entity_texture_features",
+      "modIds": [
+        "entity_texture_features"
+      ],
+      "name": "[ETF] Entity Texture Features - [Fabric & Forge]",
+      "optional": false,
+      "reason": "Necessário para: [EMF] Entity Model Features [Fabric & Forge].",
+      "requiredBy": [
+        "[EMF] Entity Model Features [Fabric & Forge]"
+      ],
+      "source": "https://modrinth.com/mod/entitytexturefeatures"
+    },
+    {
+      "filename": "entityculling-forge-1.12.2-mc1.20.1.jar",
+      "sha256": "d82f6350b6e4b5ac48d4054ad5a54469ab14f019040e9053f38c192b4b1adc9d",
+      "modId": "entityculling",
+      "modIds": [
+        "entityculling"
+      ],
+      "name": "Entity Culling Fabric/Forge",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/entityculling"
+    },
+    {
+      "filename": "EquipmentCompare-1.20.1-forge-1.3.7.jar",
+      "sha256": "21805771b6fe1a05abf7c6c87689a60e97b167179ba31a5c4c2b47fb0a3b7632",
+      "modId": "equipmentcompare",
+      "modIds": [
+        "equipmentcompare"
+      ],
+      "name": "Equipment Compare [Neo/Forge]",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/equipment-compare"
+    },
+    {
+      "filename": "EuphoriaPatcher-1.11.2-r5.10-forge.jar",
+      "sha256": "e93eb7a319fc79e4928f170fd408a61dd58bac515da58931989c04a7c1158c0f",
+      "modId": "euphoria_patcher",
+      "modIds": [
+        "euphoria_patcher"
+      ],
+      "name": "Euphoria Patches",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/euphoria-patches"
+    },
+    {
+      "filename": "fancytabsections-6.3-FORGE-1.20.1.jar",
+      "sha256": "75e2d0ba2889c52fa75fc05533962b8265ff2cb3e9f3d4e42df407ccc9c4bea0",
+      "modId": "fancytabsections",
+      "modIds": [
+        "fancytabsections"
+      ],
+      "name": "Fancy Tab Sections",
+      "optional": false,
+      "reason": "Necessário para: Starcatcher.",
+      "requiredBy": [
+        "Starcatcher"
+      ],
+      "source": "https://modrinth.com/mod/fancytabsections"
+    },
+    {
+      "filename": "fast-ip-ping-v1.0.12-mc1.20.4-forge.jar",
+      "sha256": "559115ba1031affa8733c89c4558f44cc97471210f28de7437270684b4242f7a",
+      "modId": "fastipping",
+      "modIds": [
+        "fastipping"
+      ],
+      "name": "Fast IP Ping",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/fast-ip-ping"
+    },
+    {
+      "filename": "fism+1.20.1-forge-1.0.6.jar",
+      "sha256": "802f42831d8d2e3779206db8fdca1e52675a1564db53bfe0e0818c14135f8350",
+      "modId": "fism",
+      "modIds": [
+        "fism"
+      ],
+      "name": "Faster Iris Shadow Mapper [FISM]",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/fism"
+    },
+    {
+      "filename": "flickerfix-1.20.1-4.0.1.jar",
+      "sha256": "6f154f6bd798cdf5a9f3f90c743b396b2162308c69d9713af22091a18a4746b6",
+      "modId": "flickerfix",
+      "modIds": [
+        "flickerfix"
+      ],
+      "name": "FlickerFix",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/flickerfix"
+    },
+    {
+      "filename": "fusion-1.3.16-forge-mc1.20.1.jar",
+      "sha256": "a146fe1ccc05715b5e6e3d732c48fcb0ab1698b372e725c23d900b5efa46f349",
+      "modId": "fusion",
+      "modIds": [
+        "fusion"
+      ],
+      "name": "Fusion (Connected Textures)",
+      "optional": false,
+      "reason": "Necessário para: Connected Glass, Dawn Of Time.",
+      "requiredBy": [
+        "Connected Glass",
+        "Dawn Of Time"
+      ],
+      "source": "https://modrinth.com/mod/fusion-connected-textures"
+    },
+    {
+      "filename": "gbf-1.0.1.jar",
+      "sha256": "f3bec0b361bb99d5fcb3c1210c54e7f83b1013c547845cc5f1474276bb6c030a",
+      "modId": "gbf",
+      "modIds": [
+        "gbf"
+      ],
+      "name": "GeckolibBetterFPS",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/geckolibbetterfps"
+    },
+    {
+      "filename": "gnetum-2.5.2-1.20.1-forge.jar",
+      "sha256": "bee35b3a7cae8a0a1859e6cee8ba108a7a230969bf4c6478616faf7f4d7857d9",
+      "modId": "gnetum",
+      "modIds": [
+        "gnetum"
+      ],
+      "name": "Gnetum",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/gnetum"
+    },
+    {
+      "filename": "holdmyitems-1.20.1-4v2.1.jar",
+      "sha256": "10c51898ddddfee687f0023bb3c33705c7cf73bdd75ab7ddd553104df79e9114",
+      "modId": "holdmyitems",
+      "modIds": [
+        "holdmyitems"
+      ],
+      "name": "Hold My Items - Reforged",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/hold-my-items-reforged"
+    },
+    {
+      "filename": "ImmediatelyFast-Forge-1.5.5+1.20.4.jar",
+      "sha256": "82db19cc65b5c11a444498fb4b8cbcb0393c043e794cb5bf368631a0af765035",
+      "modId": "immediatelyfast",
+      "modIds": [
+        "immediatelyfast"
+      ],
+      "name": "ImmediatelyFast",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/immediatelyfast"
+    },
+    {
+      "filename": "immersivehotbar-1.3.0-forge-1.20.1.jar",
+      "sha256": "7b09ae514426b6248fa7c9595a65118c689f51905dc60872bea8648abcbba36f",
+      "modId": "immersivehotbar",
+      "modIds": [
+        "immersivehotbar"
+      ],
+      "name": "Immersive Hotbar",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/immersive-hotbar"
+    },
+    {
+      "filename": "jeed-1.20-2.2.6.jar",
+      "sha256": "a8612a231e8e8372ad1868460b157374f1f4a9e818cad44b722cd9c48c9fc537",
+      "modId": "jeed",
+      "modIds": [
+        "jeed"
+      ],
+      "name": "Just Enough Effect Descriptions (JEED)",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/just-enough-effect-descriptions-jeed"
+    },
+    {
+      "filename": "jeioptimizer-1.20.1-1.2.7-15.74.jar",
+      "sha256": "8d8c33c3e9aca6bbb5555cadbf5adb09b96d1745bd0d8e0490441d2be405bac7",
+      "modId": "jeioptimizer",
+      "modIds": [
+        "jeioptimizer"
+      ],
+      "name": "JEIOptimizer",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/jeioptimizer"
+    },
+    {
+      "filename": "JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "sha256": "13e2012375d16663192cf67f5e4139335e5dcbeaf2adf7e8a4816b013802f96a",
+      "modId": "justenoughprofessions",
+      "modIds": [
+        "justenoughprofessions"
+      ],
+      "name": "Just Enough Professions (JEP)",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/just-enough-professions-jep"
+    },
+    {
+      "filename": "JustEnoughResources-1.20.1-1.4.0.247.jar",
+      "sha256": "311d3a83db489d27b96cd15deb690ce64c78cffb552c25c3dff85956a14ec09e",
+      "modId": "jeresources",
+      "modIds": [
+        "jeresources"
+      ],
+      "name": "Just Enough Resources (JER)",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/just-enough-resources-jer"
+    },
+    {
+      "filename": "justzoom_forge_3.1.0_MC_1.20.1.jar",
+      "sha256": "2ff10338b7d706c379b40040265b15c7c5a530a42df4fadc5e7e5d28ffabca26",
+      "modId": "justzoom",
+      "modIds": [
+        "justzoom"
+      ],
+      "name": "Just Zoom",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/just-zoom"
+    },
+    {
+      "filename": "languagereload-forge-1.20.1-1.0.1-all.jar",
+      "sha256": "d8c7b892ce254dfd4b8722e5b45a5e688423970a5f5cefee96b7303ff44ceec6",
+      "modId": "languagereload",
+      "modIds": [
+        "languagereload"
+      ],
+      "name": "LanguageReloadUnofficial",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/languagereloadunofficial"
+    },
+    {
+      "filename": "legendaryblockentities-0.12.0.jar",
+      "sha256": "e1a43230c042c05c52038428a1ecac888f8d843a8da98f5862f0e4f2f880118c",
+      "modId": "legendaryblockentities",
+      "modIds": [
+        "legendaryblockentities"
+      ],
+      "name": "Legendary Block Entities",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/legendary-block-entities"
+    },
+    {
+      "filename": "libtooltips-2.3.2-FORGE-1.20.1.jar",
+      "sha256": "9d5876cd7f1ae1fec544a1801a6b8d1322b417074690116503fb966b59846560",
+      "modId": "libtooltips",
+      "modIds": [
+        "libtooltips"
+      ],
+      "name": "LibTooltips",
+      "optional": false,
+      "reason": "Necessário para: Starcatcher.",
+      "requiredBy": [
+        "Starcatcher"
+      ],
+      "source": "https://modrinth.com/mod/libtooltips"
+    },
+    {
+      "filename": "lightspeed-1.20.1-2.0.5+hotfix.jar",
+      "sha256": "ae6b0dcb8b76c1a22efefb018d73be320f43c050e5ac3a7ccc018fe16513b743",
+      "modId": "lightspeed",
+      "modIds": [
+        "lightspeed"
+      ],
+      "name": "LightSpeedRe - Launch optimizations",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/lightspeedre"
+    },
+    {
+      "filename": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "sha256": "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08",
+      "modId": "mousetweaks",
+      "modIds": [
+        "mousetweaks"
+      ],
+      "name": "Mouse Tweaks",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/mouse-tweaks"
+    },
+    {
+      "filename": "NBTac-FORGE-1.20.1-2.1.jar",
+      "sha256": "61a05c38115f9846fd4273f52a0e918aea38932092885d830b52fab216bd5bb9",
+      "modId": "nbtac",
+      "modIds": [
+        "nbtac"
+      ],
+      "name": "NBT Autocomplete",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/nbt-autocomplete"
+    },
+    {
+      "filename": "obe-1.20.1-forge-1.2.16-srg.jar",
+      "sha256": "d6e549d5badc0ab75f91b9a111226032101d4317b0406cbd9c3afe959b6c4ad0",
+      "modId": "obe",
+      "modIds": [
+        "obe"
+      ],
+      "name": "Optimized Block Entities [OBE]",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/obe"
+    },
+    {
+      "filename": "oculus-mc1.20.1-1.8.0.jar",
+      "sha256": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef",
+      "modId": "oculus",
+      "modIds": [
+        "oculus"
+      ],
+      "name": "Oculus",
+      "optional": false,
+      "reason": "Necessário para: Create Better FPS, Enhanced Celestials 2: Shader Support.",
+      "requiredBy": [
+        "Create Better FPS",
+        "Enhanced Celestials 2: Shader Support"
+      ],
+      "source": "https://modrinth.com/mod/oculus"
+    },
+    {
+      "filename": "OverflowingBars-v8.0.1-1.20.1-Forge.jar",
+      "sha256": "43304f93366c8581b51c8d5198ebb2b1b726787c3aff5d280a4ef8971bdd0ea7",
+      "modId": "overflowingbars",
+      "modIds": [
+        "overflowingbars"
+      ],
+      "name": "Overflowing Bars",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/overflowing-bars"
+    },
+    {
+      "filename": "particle_core-0.3.3+1.20.1+forge.jar",
+      "sha256": "bd4023e4618333f3e6020a7d6f4db3ae7e8fe41b39a43f47e6a1da4fbd80bc1b",
+      "modId": "particle_core",
+      "modIds": [
+        "particle_core"
+      ],
+      "name": "Particle Core",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/particle-core"
+    },
+    {
+      "filename": "rrls-4.0.6.1+mc1.20.1-forge.jar",
+      "sha256": "2269a36dee5124e89fa5ee7c64b2c3f6dee078b9ab193dc5279f953d82bad1f9",
+      "modId": "rrls",
+      "modIds": [
+        "rrls"
+      ],
+      "name": "Remove Reloading Screen",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/rrls"
+    },
+    {
+      "filename": "seamless-loading-screen-2.0.3+1.20.1-forge.jar",
+      "sha256": "59a1458b587b97eb7a398c1098efe638ef5f43909e916fe18ce489ab0a58a4af",
+      "modId": "seamless_loading_screen",
+      "modIds": [
+        "seamless_loading_screen"
+      ],
+      "name": "Seamless Loading Screen",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/seamless-loading-screen"
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "modId": "simplytooltips",
+      "modIds": [
+        "simplytooltips"
+      ],
+      "name": "Simply Tooltips",
+      "optional": false,
+      "reason": "Necessário para: Simply Swords [Fabric & Forge].",
+      "requiredBy": [
+        "Simply Swords [Fabric & Forge]"
+      ],
+      "source": "https://modrinth.com/mod/simply-tooltips"
+    },
+    {
+      "filename": "smart_particles-20.1.10-Forge.jar",
+      "sha256": "98626e365334600fca7236cb7ec59ec0a95c20c7260f8a470cb6f7389977e102",
+      "modId": "smart_particles",
+      "modIds": [
+        "smart_particles"
+      ],
+      "name": "Smart Particles",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/smart-particles"
+    },
+    {
+      "filename": "sodiumextras-forge-1.0.7-1.20.1.jar",
+      "sha256": "ce9a13c5f07e350f9c0b86af9e096aedb91cbc72996e59646da61ec724f1e4df",
+      "modId": "sodiumextras",
+      "modIds": [
+        "sodiumextras"
+      ],
+      "name": "Sodium/Embeddium Extras",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/sodium-extras"
+    },
+    {
+      "filename": "sodiumoptionsapi-forge-1.0.10-1.20.1.jar",
+      "sha256": "37ec0b6248f04e856e6e5ba2066c4ded9981ce128282a9b45cdb10b67b9c8415",
+      "modId": "sodiumoptionsapi",
+      "modIds": [
+        "sodiumoptionsapi"
+      ],
+      "name": "Sodium/Embeddium Options API",
+      "optional": false,
+      "reason": "Necessário para: Sodium/Embeddium Extras.",
+      "requiredBy": [
+        "Sodium/Embeddium Extras"
+      ],
+      "source": "https://modrinth.com/mod/sodium-options-api"
+    },
+    {
+      "filename": "Sounds-2.2.1+1.20.1+forge.jar",
+      "sha256": "2fa22c59f967e963c97e7d4374a8713247402fa6c87654b3057a1c248217c7fd",
+      "modId": "sounds",
+      "modIds": [
+        "sounds"
+      ],
+      "name": "Sound​s",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/sound"
+    },
+    {
+      "filename": "Stellar.View-1.20.1-0.5.3-Forge.jar",
+      "sha256": "6184b19b8f0c535eba0b80341bc97c80c46d7c1cf2594d1f261a16a442f85e6e",
+      "modId": "stellarview",
+      "modIds": [
+        "stellarview"
+      ],
+      "name": "Stellar View",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/stellarview"
+    },
+    {
+      "filename": "stop_rendering-forge-1.0.3.jar",
+      "sha256": "e8815eef012a889f29523180b0443c762070685a0da45754e1fac9b0950c189e",
+      "modId": "stop_rendering",
+      "modIds": [
+        "stop_rendering"
+      ],
+      "name": "StopRendering",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://www.curseforge.com/minecraft/mc-mods/stoprendering"
+    },
+    {
+      "filename": "visualhealth-forge-1.20.1-2.0.4.jar",
+      "sha256": "550a31c051599655d3ca66ca2e92d6967e8a4835a45ccf02596b6fa8548b41d1",
+      "modId": "visual_health",
+      "modIds": [
+        "visual_health"
+      ],
+      "name": "Visual Health",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/visualhealth"
+    },
+    {
+      "filename": "watermedia-2.1.37.jar",
+      "sha256": "cdd8e1b50e4dee0892c5ed02724cea6b1a74d2b718c7e974c9cfc0efa8c10389",
+      "modId": "watermedia",
+      "modIds": [
+        "watermedia"
+      ],
+      "name": "WATERMeDIA: Multimedia API",
+      "optional": false,
+      "reason": "Necessário para: WATERFrAMES: Multimedia Displays, WATERMeDIA: Platform Extension (OBSOLETE), WATERViSION: Videoplayer.",
+      "requiredBy": [
+        "WATERFrAMES: Multimedia Displays",
+        "WATERMeDIA: Platform Extension (OBSOLETE)",
+        "WATERViSION: Videoplayer"
+      ],
+      "source": "https://modrinth.com/mod/watermedia"
+    },
+    {
+      "filename": "watermedia_youtube_plugin-2.1.2.jar",
+      "sha256": "95c2841103b4d1e0c222f29b49d9500c0d5306772aa18c6eb11925be6ff7507e",
+      "modId": "watermedia_youtube_plugin",
+      "modIds": [
+        "watermedia_youtube_plugin"
+      ],
+      "name": "WATERMeDIA: Platform Extension (OBSOLETE)",
+      "optional": false,
+      "reason": "Necessário para: WATERMeDIA: Multimedia API.",
+      "requiredBy": [
+        "WATERMeDIA: Multimedia API"
+      ],
+      "source": "https://modrinth.com/mod/watermedia-platform-extension"
+    },
+    {
+      "filename": "WeatherRefind-forge-1.20.1-v2.0.jar",
+      "sha256": "fe24e9f0edd601ec7483e145a496fa2fcedb9d74cc65f64464c84a4b4359515b",
+      "modId": "weatherrefind",
+      "modIds": [
+        "weatherrefind"
+      ],
+      "name": "Weather Refined",
+      "optional": true,
+      "reason": "Exclusivo de cliente. Pode ser desligado sem remover uma dependência declarada do modpack.",
+      "requiredBy": [],
+      "source": "https://modrinth.com/mod/weatherrefind"
+    },
+    {
+      "filename": "BadOptimizations-3.0.1-1.20.1.jar",
+      "sha256": "7df548380c3ee25108bb18b0d52354387ab1ec95808b85b3b478ed1c6d3279df",
+      "modId": "badoptimizations",
+      "name": "BadOptimizations",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "FloasOptimizer-1.0.2.jar",
+      "sha256": "c207245ef2c9489f34a1d2f120b159df6bfdd892644394e285862385041da58a",
+      "modId": "ultraoptimizer",
+      "name": "FloasOptimizer",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "Ixeris-4.6.11-1.20.1-forge.jar",
+      "sha256": "ea9a3c718bdf7981c37c702a2e861e689c05be10f1d9934237d9661fda501b05",
+      "modId": "ixeris",
+      "name": "Ixeris",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "Kerria-1.4.0-1.20.1-forge.jar",
+      "sha256": "b7df9a2faff0b8f8829c56766b0c844c03b3401794bea721d84e4b0fa951c8db",
+      "modId": "kerria",
+      "name": "Kerria",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "arcane_anvil_fixer-forge-1.20.1+0.0.2.jar",
+      "sha256": "02b2ff4bc3885947c3d9bce845658caf10d9bd2da9519698e0d0800510e42a1b",
+      "modId": "arcane_anvil_fixer",
+      "name": "Arcane Anvil JEI Fixer",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "bons_and_furious-1.1.0.1.jar",
+      "sha256": "331c81b24ca14ebaed2ad3362a7f43e5664780e54292f53456453eaf2c101756",
+      "modId": "bons_and_furious",
+      "name": "Bons and Furious",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "fastjei-2.4-all.jar",
+      "sha256": "d3529e6773b6ab9ce18a32e53418579c914020ca0a9883d3bccc161cee9f6cc0",
+      "modId": "fastjei",
+      "name": "FastJEI",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "flerovium-forge-1.20.1-1.2.19-all.jar",
+      "sha256": "d61acdac6509bae8e5a962876cb623d451fd625eb105a16e020d160de5635b25",
+      "modId": "flerovium",
+      "name": "Flerovium",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "floas-animation-ram-1.0.0-forge-1.20.1.jar",
+      "sha256": "1c57f15e6ac99b73b0d41a99c76bf6ec81201857186c6f7fe5cbcf9003e385d5",
+      "modId": "floasanimram",
+      "name": "Floas Animation RAM",
+      "optional": true,
+      "clientOnly": true,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "lightercitadel-1.0.jar",
+      "sha256": "352e2d173eadc3fa1cf72381d6351a66cc610619e94bce6222f27803c30e1a0f",
+      "modId": "lightercitadel",
+      "name": "LighterCitadel",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+      "sha256": "12f96ecb8e61e0b3d3f0ca5701f479904904501dd251aa7bb60205afdf6bc2ce",
+      "modId": "packetfixer",
+      "name": "Packet Fixer",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "quick-pack-forge-1.5.2-1.20.1-all-srg.jar",
+      "sha256": "229532253ad4961bde1ce83648c7f0bde80e4fb99401e58000c439ad75fc3ac1",
+      "modId": "quick_pack",
+      "name": "Quick Pack",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    },
+    {
+      "filename": "smoothmovement-1.20.1-3.3.jar",
+      "sha256": "786aa66c049beb3ef5d5c8302d6f372a6e17165253cca02d39b3f19ee2efe0ae",
+      "modId": "smoothmovement",
+      "name": "Smooth Movement",
+      "optional": true,
+      "clientOnly": false,
+      "reason": "O FloasSMP permite desativar esta versão no cliente.",
+      "requiredBy": []
+    }
+  ]
+}

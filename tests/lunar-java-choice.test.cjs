@@ -26,7 +26,7 @@ test('3.6.1 migra para Temurin sem perder RAM/manual; escolha persiste só após
     assert.equal((await choice.select('graalvm')).ok,false)
     assert.deepEqual(JSON.parse(await fs.readFile(file,'utf8')),{memoryMiB:10240,javaPath:manual})
     fail=false;assert.equal((await choice.select('graalvm')).ok,true)
-    const reopened=createRuntimePrefs(root);assert.equal((await reopened.read()).javaProvider,'graalvm')
+    const reopened=createRuntimePrefs(root,{total:32*1024**3});assert.equal((await reopened.read()).javaProvider,'graalvm')
     assert.equal((await reopened.read()).javaPath,'');assert.equal((await reopened.read()).memoryMiB,10240)
     assert.deepEqual(progress.at(-1),{provider:'graalvm',downloadedBytes:100,totalBytes:100})
     busy=true;assert.equal((await choice.select('temurin')).ok,false)

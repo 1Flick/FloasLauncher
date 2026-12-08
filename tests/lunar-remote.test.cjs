@@ -11,7 +11,7 @@ const source = 'https://pack.example.org/latest'
 const zip = Buffer.from('504b0506000000000000000000000000000000000000', 'hex') // valid empty test ZIP
 const sum = createHash('sha256').update(zip).digest('hex')
 async function setup(t) {
-    const cacheDir = await fs.mkdtemp(path.join(os.tmpdir(), 'lunar-remote-'))
+    const cacheDir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'lunar-remote-')))
     t.after(() => fs.rm(cacheDir, { recursive: true, force: true }))
     return (fetchImpl, options) => syncRemote({ source, cacheDir, fetchImpl, ...options })
 }

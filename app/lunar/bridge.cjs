@@ -47,6 +47,15 @@ contextBridge.exposeInMainWorld('lunar', {
         ipcRenderer.on('lunar:pack-status', listener)
         return () => ipcRenderer.removeListener('lunar:pack-status', listener)
     },
+    launcherUpdateState: () => ipcRenderer.invoke('lunar:launcher-update-state'),
+    checkLauncherUpdate: () => ipcRenderer.invoke('lunar:launcher-update-check'),
+    openLauncherDownload: () => ipcRenderer.invoke('lunar:launcher-update-website'),
+    onLauncherUpdate: fn => {
+        if(typeof fn!=='function')return ()=>{}
+        const listen=(_event,status)=>fn(status)
+        ipcRenderer.on('lunar:launcher-update',listen)
+        return ()=>ipcRenderer.removeListener('lunar:launcher-update',listen)
+    },
     getState: () => ipcRenderer.invoke('lunar:state'),
     chooseInstance: () => ipcRenderer.invoke('lunar:choose'),
     toggleMod: (id, enabled) => ipcRenderer.invoke('lunar:toggle', id, enabled),

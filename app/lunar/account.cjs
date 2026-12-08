@@ -43,12 +43,12 @@ function authorizationCode({ clientId, shell, signal, verifier, scope }) {
             const q = new URLSearchParams(req.url.slice(2))
             if (q.getAll('state').length !== 1 || q.get('state') !== state) return answer(400,'Resposta não reconhecida.')
             if (q.has('error')) {
-                answer(200,'Você pode voltar ao Lunar SMP.')
+                answer(200,'Você pode voltar ao FloasSMP.')
                 return end(q.get('error') === 'access_denied' ? cancelled() : fail('A Microsoft não autorizou a entrada.'))
             }
             const code = q.get('code')
             if (q.getAll('code').length !== 1 || !code || code.length > 12000) return answer(400,'Resposta incompleta.')
-            answer(200,'Resposta recebida. Volte ao Lunar SMP para conferir a entrada.')
+            answer(200,'Resposta recebida. Volte ao FloasSMP para conferir a entrada.')
             end(null,{code,redirect})
         })
         server.maxConnections = 10
@@ -265,7 +265,7 @@ function createAccountService({clientId:registeredId='',dataDir,safeStorage,shel
         const pending=!!active||!!localJob||!!restore
         restore?.abort();restore=null;active?.abort(cancelled());active=null;localJob?.abort();revokeLocal();cachedMS=null;kind=null
         const cleared=forget();rememberMessage=cleared?'':'Não foi possível apagar a sessão salva neste dispositivo.'
-        notify();return result(cleared,rememberMessage||(pending?'Entrada cancelada.':'Você saiu do Lunar SMP.'))
+        notify();return result(cleared,rememberMessage||(pending?'Entrada cancelada.':'Você saiu do FloasSMP.'))
     }
     async function signOutAndWait(){const r=signOut();await logoutJob;return r}
     async function localProfile(action,payload={}){

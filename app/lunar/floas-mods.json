@@ -1,0 +1,2813 @@
+{
+  "format": 1,
+  "mods": [
+    {
+      "filename": "acceleratedrendering-1.0.17-1.20.1-alpha.jar",
+      "sha256": "12e0c78ac206f3dc08e6732cdb6af5d54a25ab64c8f749dd483cd06a2a18ef13",
+      "optional": false,
+      "name": "Accelerated Rendering",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "accessories-neoforge-1.0.0-beta.48+1.20.1.jar",
+      "sha256": "1da10e840cbbf08338a1690c3045d21a6b7c46681fa69ef3054698c97cb98e0d",
+      "optional": false,
+      "name": "Accessories",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "alex-mobs-tweaks-omni-1.3.8.jar",
+      "sha256": "de07472ba579025814fb80df6d941f7ef9477f8938aaba6f60a7f95159da11d2",
+      "optional": false,
+      "name": "[AMT] | Alex's Mobs: Tweaks",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "alexscaves-2.0.2.jar",
+      "sha256": "131e205ce3eed384d701b336d8a0d4a671108ed56b6eff6014f0e407db2997f0",
+      "optional": false,
+      "name": "Alex's Caves",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "alexsmobs-1.22.9.jar",
+      "sha256": "16bc5bcc19db9029c24f951346ec71098e6f5b0afef96e61894a2e9407aad37c",
+      "optional": false,
+      "name": "Alex's Mobs",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "alltheleaks-1.1.6-1.20.1-forge.jar",
+      "sha256": "6f5ad3c243b7425e181a61e973d31c7c415dd467e49638d3c5c2ffd25142dca0",
+      "optional": false,
+      "name": "AllTheLeaks (Memory Leak Fix)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "almanac-forge-1.20.1-1.26.11.1.jar",
+      "sha256": "b230b2a50d14314a6c2df25d925e0caa8fc6e322cebf20a6de420b67db3686ed",
+      "optional": false,
+      "name": "Almanac Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "amendments-1.20-2.2.6.jar",
+      "sha256": "46c7e1276bc77a0843267a6aeee381af61f16bedc7949447fff49eeb7aeb7917",
+      "optional": false,
+      "name": "Amendments",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "another_furniture-forge-1.20.1-3.0.4.jar",
+      "sha256": "421074f4dbb3fd8a5446c03378be70f14bd95feb56b8de7f992b89a5851a8c6d",
+      "optional": false,
+      "name": "Another Furniture",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ApothicAttributes-1.20.1-1.3.7.jar",
+      "sha256": "68487b11c0d4e2f67a85f2b04bf65e99ac15294f2923f4391f83e9542293187a",
+      "optional": false,
+      "name": "Apothic Attributes",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "appleskin-forge-mc1.20.1-2.5.1.jar",
+      "sha256": "e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426",
+      "optional": false,
+      "name": "AppleSkin",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Aquaculture-1.20.1-2.5.7.jar",
+      "sha256": "4c96cf0dd3363a8e15f9ef6b6bfc00ac7d4791e8e9eeebe19b8092c59e800f8f",
+      "optional": false,
+      "name": "Aquaculture 2",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "aquamirae-forge-1.20.1-6.4.0.jar",
+      "sha256": "1a9c845ba2e1fe0bbf321a66453e26e62bb6b528849be2f8281db9f17a0c7aca",
+      "optional": false,
+      "name": "Aquamirae 🧩 Forge/NeoForge",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "architectury-9.2.14-forge.jar",
+      "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+      "optional": false,
+      "name": "Architectury API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "areaeffectcloud3d-1.0.4.jar",
+      "sha256": "be56747d150d32e86768dec08ef67a7b1d3be485beadb96e9a63283c198822c5",
+      "optional": false,
+      "name": "Area Effect Clouds 3D",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "arsenal-forge-1.5.1+1.20.1.jar",
+      "sha256": "f8e6d8610c936d0f19b003f87bebbf31f48572c48e8a8ffbe7bd9941e7bd0549",
+      "optional": false,
+      "name": "Arsenal (RPG Series)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "arsmagicalegacy-1.20.1-1.5.0.jar",
+      "sha256": "967cd17c347341987a4fa900734a03b29cb7b8beae2bfc06e257a5dbd4fd7e7c",
+      "optional": false,
+      "name": "Ars Magica: Legacy",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ars_elemental-1.20.1-0.6.8.0.jar",
+      "sha256": "2172db18ab7a4f43da49a2bb245b3d90f1c6cd8f7ce7905870dbc60e3f5ad40b",
+      "optional": false,
+      "name": "Ars Elemental",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ars_nouveau-1.20.1-4.12.7-all.jar",
+      "sha256": "1f1debc282a0c379c1141f2840ea294eede6f6b544c589663f40bbe17b59a1af",
+      "optional": false,
+      "name": "Ars Nouveau",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "artifacts-forge-9.5.20.jar",
+      "sha256": "d9e5413bab156b00896c780272ff00bc5dbdc7b3c8fb3ebc70696272b300afe4",
+      "optional": false,
+      "name": "Artifacts",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "asynclogger-2.2.3+1.20.1-forge.jar",
+      "sha256": "4f585ebbf9c78339138611845faa59fdde13c7d72841acf198a39b9448a2c126",
+      "optional": false,
+      "name": "Async Logger",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "AsyncParticles-20.1.4.8-1.20.1.jar",
+      "sha256": "e53677e65b9f94439ada2b6e43eb963a0a33520251686c30d5d6d93709bc327a",
+      "optional": false,
+      "name": "AsyncParticles",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "athena-forge-1.20.1-3.1.2.jar",
+      "sha256": "64eec9cffb8847a459536096ac396b135ffb07c7d9d13c6a47d9cd7b251276ab",
+      "optional": false,
+      "name": "Athena",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "AutoLeveling-1.20-1.19b.jar",
+      "sha256": "94f58df41f70036a7a212e8832593bf0b066d58325f645d0189b08e15b2ddeb5",
+      "optional": false,
+      "name": "Auto Leveling",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "azurelib-neo-1.20.1-3.2.11.jar",
+      "sha256": "065ed69a8c743556b9c3f0f3e01e0b7a448740f6744bf16dec37d4c866469a4e",
+      "optional": false,
+      "name": "AzureLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "balm-forge-1.20.1-7.3.44.jar",
+      "sha256": "ad11d968770bb1ce73377626b6f1dcd4ae6f8be1ef6f37cee9b872b8176aebd3",
+      "optional": false,
+      "name": "Balm",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "baubley-heart-canisters-1.20.1-1.2.0.jar",
+      "sha256": "0bc56a648bb4f5d61a1eb6ddf4539736a64da250c58385d543c0ebbb1ee0cc2f",
+      "optional": false,
+      "name": "Baubley Heart Canisters",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "bbs-1.20.1-0.1.3-forge.jar",
+      "sha256": "a4d5e0ba72d5ef0fe1cb8415919d93201bc8725e2ad81b0eefb00bb7cd9bad97",
+      "optional": false,
+      "name": "Better Block Sounds",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "beautify-2.0.2.jar",
+      "sha256": "d14eca2341539a9186599e335c72315a4210f90f8e2d8007200c1da70b27bf15",
+      "optional": false,
+      "name": "Beautify!",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "bendy-lib-forge-4.0.0.jar",
+      "sha256": "dd4af8f403fc9b2f1250144c4b6cb89ea46114be50e6fa00a6c9162cfc870b2b",
+      "optional": false,
+      "name": "bendy-lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BetterPingDisplay-1.20.1-1.1.jar",
+      "sha256": "055e30e18e836f41879093e9e60842019d529a0205a6fa0c05e607a3cc9815db",
+      "optional": false,
+      "name": "Better Ping Display",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BetterThirdPerson-Forge-1.20-1.9.0.jar",
+      "sha256": "e8b575996cc5ff40e010161cca8923b8367ce210999da7f00487d4ce0de63755",
+      "optional": false,
+      "name": "Better Third Person",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "sha256": "c587b49931e62f89c2673936a5e7269c6daabb713dbcc30813cb0f76da37e01d",
+      "optional": false,
+      "name": "Biomes O' Plenty",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BlackMoon2-1.20.1-Forge-Fabric-1.0.2.jar",
+      "sha256": "7b9dc213ca669c88ea0730da715f18580464aa7dee5120332f59e83672adac34",
+      "optional": false,
+      "name": "Black Moon 2",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "block_factorys_bosses-2.1.2-forge-1.20.1.jar",
+      "sha256": "8c61087aa483f90861451682519582e03fa76e773d855e35180a8ed3428938bc",
+      "optional": false,
+      "name": "Bosses'Rise - Epic Souls like boss fights",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "bocchium-1.20.1-0.0.3.jar",
+      "sha256": "8cd971cc5774aed3b02b67810891837adc7e348c8a45be0590d28ea110fdb9fa",
+      "optional": false,
+      "name": "Bocchium",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BOMD-Forge-1.20.1-1.1.1.jar",
+      "sha256": "4530411d4cd1004f3a6ad248c6bda667c364ee4fd345ceb7a20c947ef093e3be",
+      "optional": false,
+      "name": "Bosses of Mass Destruction [Forge | NeoForge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+      "sha256": "9f242f4f3330f3d0d985f5f3ce9a92fe09016ff9c6162252f201d17009b28d7d",
+      "optional": false,
+      "name": "Born in Chaos",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BubbleChat-0.2.4-beta-Ovo.1-Forge-1.20.1.jar",
+      "sha256": "cb059fa8ab05df7205234c4f0dbd2785d231a69ad901cb4b0126143c24246935",
+      "optional": false,
+      "name": "BubbleChat-0.2.4-beta-Ovo.1-Forge-1.20.1",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "bwncr-forge-1.20.1-3.17.2.jar",
+      "sha256": "d6c120a438f0b347f78d21758d0e05459e09ccd87bb9cae9ee1955ab2750afd9",
+      "optional": false,
+      "name": "Bad Wither No Cookie - Reloaded",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "byepregen-1.20.1-1.1.3.3-all.jar",
+      "sha256": "9f932cc8015a45a4b11dcd55d5ee44cebc97656e62947b5e98bd58bdbec96deb",
+      "optional": false,
+      "name": "Bye?Pregen!",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "c2me_base-0.2.0+alpha.11+forge.1-all-dev(4).jar",
+      "sha256": "032350a7de880de85c89b9e9d3414c151b6918a7fab6db17a2f684b7918322d7",
+      "optional": false,
+      "name": "C2MER",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Camerapture-1.10.12+mc1.20.1-forge.jar",
+      "sha256": "d4e35231c00608f75a8155120d7e0457fae7181e2cb796f5844e550e921b04e2",
+      "optional": false,
+      "name": "Camerapture",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "carryon-forge-1.20.1-2.1.2.7.jar",
+      "sha256": "d7470921fc5ff988788d43409083f62478aecc91f4b81d7e6b63c80c933d4613",
+      "optional": false,
+      "name": "Carry On",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "carryonextend-forge-1.5.1-1.20.1.jar",
+      "sha256": "257e7e1ee4039b69d7c7af82be5670b7bdad36c0bd41686f22d6831dcb5a017b",
+      "optional": false,
+      "name": "Carry On Extend",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "celestisynth-1.20.1-1.3.4-all.jar",
+      "sha256": "d16e4bda6f2f493364d36026905dfcdaf4f042f12b919fa7c04c6030c09000b7",
+      "optional": false,
+      "name": "Celestisynth: Wishes and Hells",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "celestisynth_fix-0.1.jar",
+      "sha256": "35b375cbc065b508b0884b4f7f99b3c68580c7520a7bc838d96b1da6695bd766",
+      "optional": false,
+      "name": "Celestisynth Fix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "celestweaks-beta-0.9.9a.jar",
+      "sha256": "276cb9c80d00781e03724a3b9303e2041514680a43762f0fd8bb1f137296c250",
+      "optional": false,
+      "name": "Celestweaks",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "CerbonsApi-Forge-1.20.1-1.0.0.jar",
+      "sha256": "b764f411ddcf4612b27774166d227d3bc92741e1a89ac0590aa3dbba432ab249",
+      "optional": false,
+      "name": "CERBON's API [Forge | Fabric | NeoForge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "chalk-1.20.1-1.6.7.jar",
+      "sha256": "ff3531adba026a5891e098e791a8ac7a1efa5c800657216548867befd26ace51",
+      "optional": false,
+      "name": "Chalk",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "champions-forge-20.1.1.6.jar",
+      "sha256": "89363086a41faf79472f825b6ed01cee93ed42a8401f040c56afbc8cd8b0e44a",
+      "optional": false,
+      "name": "Champions Unofficial",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ChaosMoon2-1.20.1-Forge-1.0.0.jar",
+      "sha256": "6b1cd3650ef22c5e33e89daea8eddfe52c510c6459a3b83f53ec608dce095ad8",
+      "optional": false,
+      "name": "Chaos Moon 2",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "chipped-forge-1.20.1-3.0.7.jar",
+      "sha256": "300e02535342b710fb34409821de9d097b0d8b17f56a57a17d75d05c4c1c5b63",
+      "optional": false,
+      "name": "Chipped",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Chunky-1.3.146.jar",
+      "sha256": "996a3c9b53e6c0e0850fb9e78d3546d2c37a1b789ddaf529b17e4fe62ab23141",
+      "optional": false,
+      "name": "Chunky (Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Cinematic Interaction-Forge-1.20.1-0.18.30.jar",
+      "sha256": "450633a9df4f5735ca484beb7168343e3919e182a08fd915fc13e2edb24b0443",
+      "optional": false,
+      "name": "Cinematic Interactions",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cinematiccataclysm-1.0.1-1.20.1.jar",
+      "sha256": "2bd504cd4fa0d1cd8981d4e4f26a37a8bb0e900b8011b3cbb0ec048f824eb139",
+      "optional": false,
+      "name": "Cinematic Cataclysm",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "citadel-2.6.3-1.20.1.jar",
+      "sha256": "56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce",
+      "optional": false,
+      "name": "Citadel",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "clean_tooltips-1.0-forge-1.20.1.jar",
+      "sha256": "8eabf2b5c4ad2005054de61b3f890a0b9e01a172200079edbf82272646d155aa",
+      "optional": false,
+      "name": "Clean Tooltips",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cloth-config-11.1.136-forge.jar",
+      "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+      "optional": false,
+      "name": "Cloth Config API (Fabric/Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cluttered-[Forge]-3.0.3-1.20.1.jar",
+      "sha256": "c910256a0b14a9dd0eb0395201730d12fdd5cb793b5bc3f3ecc58566485f26af",
+      "optional": false,
+      "name": "Cluttered",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "collections_of_optimizations-6.0.12-all.jar",
+      "sha256": "ca4647ea208275b439b25ca49812509459674b2bb05ab6b8851e670edbbd6621",
+      "optional": false,
+      "name": "Collections Of Optimizations",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "connectedglass-1.1.14-forge-mc1.20.1.jar",
+      "sha256": "a00e37b978c6d73110157879373fe3e97784bbf0c8d4e5fc8dbd9f00e1113fc0",
+      "optional": false,
+      "name": "Connected Glass",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Connectible Chains-forge-1.20.1-1.1.1.jar",
+      "sha256": "23106f03ac434864d2dc32a7f8266bd46fd746102f0d6ec44452e87fd2d9c151",
+      "optional": false,
+      "name": "Connectible Chains [FORGE]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "constructionwand-1.20.1-2.11.jar",
+      "sha256": "b55ca6f0e734bad848adb06949675136f1d05cb4fb3efdde084c9842c40e1eec",
+      "optional": false,
+      "name": "Construction Wand",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "coolrain-1.20.1-Forge-1.0.3.jar",
+      "sha256": "a8183b429b7a15b876b83256ab7a5038175936f7074f0ff78535016f49b18a2e",
+      "optional": false,
+      "name": "Cool Rain Reforged",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "copycats-3.0.10+mc.1.20.1-forge.jar",
+      "sha256": "684a7a65a576d84bee4250b3cc10ddcaa66958cee05b541b1cd99df8bdc0185e",
+      "optional": false,
+      "name": "Create: Copycats+",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Corgilib-Forge-1.20.1-4.0.3.6.jar",
+      "sha256": "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298",
+      "optional": false,
+      "name": "CorgiLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "coroutil-forge-1.20.1-1.3.7.jar",
+      "sha256": "11448808a42c17425cf2ea39701841008683d6ad6e2838a34eef0253251a870f",
+      "optional": false,
+      "name": "CoroUtil",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "corpse-forge-1.20.1-1.0.23.jar",
+      "sha256": "8d77c5fc8dc981c750a8e66d4665f055457f748f0ce49a303d9bc50347bdbf7c",
+      "optional": false,
+      "name": "Corpse",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cosmeticarmorreworked-1.20.1-v1a.jar",
+      "sha256": "c790e8671625b05ec0aa19272e0ea74ea95619f953e3c6f39a6736af0d386804",
+      "optional": false,
+      "name": "Cosmetic Armor Reworked",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cpm-svc-compat-1.3.2.jar",
+      "sha256": "6dbd72707eb859ade2b9925c3a4c80938838a83d883bc77bee8a1d2df3f40cc2",
+      "optional": false,
+      "name": "Customizable Player Models Simple Voice Chat compat",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Create Encased-1.20.1-1.7.2-fix2.jar",
+      "sha256": "e6d5ac12965c132e696f1007a1ef720b88030a2337781d5499095f527c46f658",
+      "optional": false,
+      "name": "Create Encased",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create-1.20.1-6.0.7.jar",
+      "sha256": "b8b77f9539025f126a0adb286cead2a5c69eafd7906c97135ad3ca2ca66b9219",
+      "optional": false,
+      "name": "Create",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create-stuff-additions_forge-1.20.1_v2.1.5a.jar",
+      "sha256": "99d2d486ac558a8df1333146a7e19ea81eb1b2daeda11af8b1f3c90324718497",
+      "optional": false,
+      "name": "Create Stuff 'N Additions",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "createaddition-1.20.1-1.3.3.jar",
+      "sha256": "9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db",
+      "optional": false,
+      "name": "Create Crafts & Additions",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "createbetterfps-1.20.1-1.1.3.jar",
+      "sha256": "da6cffea14d931d60226233428a01b9532367a8080176247e27c1f0d781ddf51",
+      "optional": false,
+      "name": "Create Better FPS",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "createdeco-2.0.3-1.20.1-forge.jar",
+      "sha256": "7d6dd0094d18d6bab64fcd7de680ea736015d1a1ffc472d3fe03122bc7aa0864",
+      "optional": false,
+      "name": "Create Deco",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "CreateNumismatics-1.0.15+forge-mc1.20.1.jar",
+      "sha256": "b26bc89d0c000c1e445dd2b3140667d3910299f995186311d1074f7909dc1699",
+      "optional": false,
+      "name": "Create: Numismatics",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "createstuffadditionsfix-forge-1.20.1-0.0.0.1.jar",
+      "sha256": "2863e0903cbf9604ce1dc776df469bd6c749608efba8c996a331395f6d527d87",
+      "optional": false,
+      "name": "CreateStuffAdditions Fix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create_connected-1.1.8-mc1.20.1-all.jar",
+      "sha256": "ae74cbc66f49c9d92b49cd29880a1947ca85900bca7781476f82f13b45558f35",
+      "optional": false,
+      "name": "Create: Connected",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create_easy_structures-0.2-forge-1.20.1.jar",
+      "sha256": "b8303eaa03edc0b86034505d61452a2cee168ba56af8b3c8db969d2cce9dfb3b",
+      "optional": false,
+      "name": "Create: Easy Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create_enchantment_industry-1.3.3-for-create-6.0.6.jar",
+      "sha256": "8a8b1ba1d5348cf737701697f534ce7570f28b4d00557f9b8b2eca1e7aaefc71",
+      "optional": false,
+      "name": "Create: Enchantment Industry",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "create_repair-forge-1.20.1-0.0.1-all.jar",
+      "sha256": "10495f4872ffd30f55992227625de2d574d39482256f4970f60fd49e7bd0fdd1",
+      "optional": false,
+      "name": "Create Repair",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
+      "sha256": "8d90a490c590613f79e51066bd885e5d93f947ab12790740c9b7cbd4e49b2676",
+      "optional": false,
+      "name": "CreativeCore",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cristellib-1.1.6-forge.jar",
+      "sha256": "3856ad565ea45d6189452d813e2f021b365b686d3b1adae5f747c56a1e535d9f",
+      "optional": false,
+      "name": "Cristel Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "crittersandcompanions-forge-1.20.1-2.7.1.jar",
+      "sha256": "468bdf80d5a38bd1389be28c39ed0016d62078bd81f82577f1dbd54aae672c33",
+      "optional": false,
+      "name": "Critters and Companions",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Croptopia-1.20.1-FORGE-4.0.1.jar",
+      "sha256": "bbd35cbdbe8b9d20a70ab79a42781a82f19f51de068861c431879becbce66d28",
+      "optional": false,
+      "name": "Croptopia",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "CullLessLeaves-Reforged-1.20.1-1.0.5.jar",
+      "sha256": "b91ca5cd028b1c919e28851b984edd61874d44ad8038cdeee87315d2656cb292",
+      "optional": false,
+      "name": "CullLessLeaves Reforged (Unofficial)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "cupboard-1.20.1-4.2.jar",
+      "sha256": "6a384b880c2429e017f83657438e1fc00d091592cc2860d6d2986094bac5d48f",
+      "optional": false,
+      "name": "Cupboard",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "curios-forge-5.14.1+1.20.1.jar",
+      "sha256": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+      "optional": false,
+      "name": "Curios API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "CustomPlayerModels-1.20-0.6.27a.jar",
+      "sha256": "f4964fb5b008eea1401853c6ba19a623b5fd6f10e3e14c77d686d999a0bb7c42",
+      "optional": false,
+      "name": "Customizable Player Models",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Data_Anchor-forge-1.20.1-1.0.0.24.jar",
+      "sha256": "0f9b60913d7f06c907d8d3cf1de433285c79eb195aaf90d63d145e0fb4387bcd",
+      "optional": false,
+      "name": "Data Anchor",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "dawnoftimebuilder-forge-1.20.1-1.5.54.jar",
+      "sha256": "73e41254edfb0bed589920185eaee7270e12e0905642a473fee4ab5790c9afdf",
+      "optional": false,
+      "name": "Dawn Of Time",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "deeperdarker-forge-1.20.1-1.3.3.jar",
+      "sha256": "d07dc6155e0b751c7d1ec26dabb7284a41798c85e48b0d809fd1254e489ed455",
+      "optional": false,
+      "name": "Deeper and Darker",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "deuf-1.20.1-1.3.jar",
+      "sha256": "cc208a8eb0f9d3a4a4774ee190656954d93ae50b8d49886484cd955dbe8ec8b4",
+      "optional": false,
+      "name": "DEUF - Duplicate Entity UUID Fix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "dummmmmmy-1.20-2.0.12-forge.jar",
+      "sha256": "bd7f168ec56f14a25d36d9d0dc4d281e88f77b1ba678907b5c570e5c051a5ca4",
+      "optional": false,
+      "name": "MmmMmmMmmMmm (Target Dummy)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "DungeonsArise-1.20.x-2.1.58-release.jar",
+      "sha256": "f8f1254dbe7ed7c1d5403f20361a36f0d0587c82b71313e3f427c7f1ce7c8a90",
+      "optional": false,
+      "name": "When Dungeons Arise - Forge!",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "easy_mob_spawn_control-1.7.8.jar",
+      "sha256": "354eaa33893b8758c44d1892ee6066d450150d80ffb24ee181e6b72339e9d123",
+      "optional": false,
+      "name": "Easy Mob Spawn Control",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ecologics-forge-1.20.1-2.2.7.jar",
+      "sha256": "1d9f7d1f460c1550fc67687c71881f567e6e0f66bb852156e44580e880fe97f6",
+      "optional": false,
+      "name": "Ecologics",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "efficient_hashing-forge-1.0.2+1.20.1.jar",
+      "sha256": "9447e9826ca9d52000c349e1b1bb6596db76c1ec3f79ea1155d6fe13e6c7fb31",
+      "optional": false,
+      "name": "EfficientHashing",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "embeddium-0.3.31+mc1.20.1.jar",
+      "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "optional": false,
+      "name": "Embeddium",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "emf_compat_core_forge_1.20.1_2.4.0.jar",
+      "sha256": "350bad85337a64335fd1f1180a24ddbf8e94627d2be96acd881216221b46fef0",
+      "optional": false,
+      "name": "EMF Compat: Core",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Emojiful-Forge-1.20.1-4.2.1.jar",
+      "sha256": "807da9b448ef27bc8b459763de46ebcac4594e9682a46da0b65ca3a557681a01",
+      "optional": false,
+      "name": "Emojiful",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+      "sha256": "ffaac96e37e6fa950080e2eb4aa361aa8b7bd6c4370862f39893ac2d266d7c14",
+      "optional": false,
+      "name": "Emotecraft (Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "emotefix-forge-1.20.1-1.0.4.jar",
+      "sha256": "6be038022c779644719818608f1300028cbca62cf321ba390c6ba5381bbafe9b",
+      "optional": false,
+      "name": "Emotefix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "enemyexpansion-2.3.1-forge-1.20.1.jar",
+      "sha256": "c7b13fc90273427594aaf83e436999c0ea5ecb44b30a8049dcd3323ce23e7268",
+      "optional": false,
+      "name": "Enemy Expansion",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Enhanced-Celestials-2-Core-Forge-1.20.1-1.0.3.4.jar",
+      "sha256": "6c039a553a5b91d3e3e862fa455b58ba405bae5a396dfd70c985ce787d8ea57a",
+      "optional": false,
+      "name": "Enhanced Celestials 2: Core",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Enhanced-Celestials-2-Shaders-Forge-1.20.1-1.0.0.5.jar",
+      "sha256": "51c5b3876d6b4b9e3610173354a03b9d6af51300bd3333d5bd64a1e9d9682733",
+      "optional": false,
+      "name": "Enhanced Celestials 2: Shader Support",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "enhanced_boss_bars-1.1.3-1.20.1-forge.jar",
+      "sha256": "cdcc76d7482f66bc1cb6d4029830389e416d9d928ff58de737d289dd22e9e758",
+      "optional": false,
+      "name": "Enhanced Boss Bars (Fabric/Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "entityculling-forge-1.12.2-mc1.20.1.jar",
+      "sha256": "d82f6350b6e4b5ac48d4054ad5a54469ab14f019040e9053f38c192b4b1adc9d",
+      "optional": false,
+      "name": "Entity Culling Fabric/Forge",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "entity_model_features-3.3.15-1.20.1-forge.jar",
+      "sha256": "f8dff1cff32c44a9d699ea429b0e48193175341331571da2c3d13ecb9756d9f3",
+      "optional": false,
+      "name": "[EMF] Entity Model Features [Fabric & Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "entity_texture_features-7.2.8-1.20.1-forge.jar",
+      "sha256": "818871aa5407d5f55a18d0b36e77dad40b5bbce339464ec5995fc326eeba4939",
+      "optional": false,
+      "name": "[ETF] Entity Texture Features - [Fabric & Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "EpheroLib-1.20.1-FORGE-1.2.0.jar",
+      "sha256": "8924a015f28348c806e6680addc2d5a8bcaf8439dd51ce48ce3b2f2b0e522407",
+      "optional": false,
+      "name": "EpheroLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "EquipmentCompare-1.20.1-forge-1.3.7.jar",
+      "sha256": "21805771b6fe1a05abf7c6c87689a60e97b167179ba31a5c4c2b47fb0a3b7632",
+      "optional": false,
+      "name": "Equipment Compare [Neo/Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "EuphoriaPatcher-1.11.2-r5.10-forge.jar",
+      "sha256": "e93eb7a319fc79e4928f170fd408a61dd58bac515da58931989c04a7c1158c0f",
+      "optional": false,
+      "name": "Euphoria Patches",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Explorify-v1.6.6.mod.jar",
+      "sha256": "76aa6b3392b316c8bbc9f8a5005818bb882ceb8a2762a5971fb2d96414521a77",
+      "optional": false,
+      "name": "Explorify – Dungeons & Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fancymenu_forge_3.8.1_MC_1.20.1.jar",
+      "sha256": "ba1ddf0f61def8ea87e7757ebb45f1390e1da0f7ebce1aff299b0a169b045858",
+      "optional": false,
+      "name": "FancyMenu",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fancytabsections-6.3-FORGE-1.20.1.jar",
+      "sha256": "75e2d0ba2889c52fa75fc05533962b8265ff2cb3e9f3d4e42df407ccc9c4bea0",
+      "optional": false,
+      "name": "Fancy Tab Sections",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fantasy-weapons-1.0-1.20.1-forge.jar",
+      "sha256": "3261bcef79cbc8d487d72657e9e777cff14cbdc857ab28fdaf004e67959effe1",
+      "optional": false,
+      "name": "Fantasy Weapons (Medieval Series)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "FarmersDelight-1.20.1-1.3.4.jar",
+      "sha256": "34f03eb671ea1ca579b00c98e4541404cb96d1a292014aed9cc5eb45ad8afbce",
+      "optional": false,
+      "name": "Farmer's Delight",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "FarmersStructures-1.0.4-1.20.jar",
+      "sha256": "f2b928394535398a609ec91858fbc63d2233fa957db83fda3372eefa645d02df",
+      "optional": false,
+      "name": "Farmers Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "farsight-1.20.1-5.8.jar",
+      "sha256": "7d1de17e7c144df2a26ea0f6ec7e679ea2d290e8afa843452dac22ee20de1d49",
+      "optional": false,
+      "name": "Farsight [Forge/Neo]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fast-ip-ping-v1.0.12-mc1.20.4-forge.jar",
+      "sha256": "559115ba1031affa8733c89c4558f44cc97471210f28de7437270684b4242f7a",
+      "optional": false,
+      "name": "Fast IP Ping",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "FastEvent-1.20.1-1.1.1.jar",
+      "sha256": "fad6bd3c5d882a924934f119d4df83570c24610a06c4f76ac2c36b487edc7727",
+      "optional": false,
+      "name": "FastEvent",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "FastLeafDecay-32.jar",
+      "sha256": "ce48db06bfb5830c147969793771a8f8b5a5774b182543b906bc439efd4e9469",
+      "optional": false,
+      "name": "Fast Leaf Decay",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "faunify-forge-1.20.1-1.3.3.jar",
+      "sha256": "65e908c6c0aacb0178e949517c0b15ab951e738b0679d708aca13111e17d6246",
+      "optional": false,
+      "name": "Faunify",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fdlib-1.0.9-1.20.1.jar",
+      "sha256": "27dc0b1bd0ec9fae0ab97ebeb09cc4d8cf16cdae7eae12d2e0e49c0264e0cd6b",
+      "optional": false,
+      "name": "FDLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ferritecore-6.0.1-forge.jar",
+      "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
+      "optional": false,
+      "name": "FerriteCore ((Neo)Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fism+1.20.1-forge-1.0.6.jar",
+      "sha256": "802f42831d8d2e3779206db8fdca1e52675a1564db53bfe0e0818c14135f8350",
+      "optional": false,
+      "name": "Faster Iris Shadow Mapper [FISM]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "flickerfix-1.20.1-4.0.1.jar",
+      "sha256": "6f154f6bd798cdf5a9f3f90c743b396b2162308c69d9713af22091a18a4746b6",
+      "optional": false,
+      "name": "FlickerFix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "FloasOptimizer-1.0.2.jar",
+      "sha256": "c207245ef2c9489f34a1d2f120b159df6bfdd892644394e285862385041da58a",
+      "optional": false,
+      "name": "FloasOptimizer-1.0.2",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "forbidden_arcanus-1.20.1-2.2.6.jar",
+      "sha256": "f45d9d919b5e2ee2574fbfac340293420db80327c543dcf9c1b4fd3a79c8cc61",
+      "optional": false,
+      "name": "Forbidden and Arcanus",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "forgivingvoid-forge-1.20.1-10.0.3.jar",
+      "sha256": "9f6cee0d586a5f756b60fc9584adc391328e9ad452c054d39ad8746d0c8a677f",
+      "optional": false,
+      "name": "Forgiving Void",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fusion-1.3.16-forge-mc1.20.1.jar",
+      "sha256": "a146fe1ccc05715b5e6e3d732c48fcb0ab1698b372e725c23d900b5efa46f349",
+      "optional": false,
+      "name": "Fusion (Connected Textures)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "optional": false,
+      "name": "Fzzy Config",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "GatewaysToEternity-1.20.1-4.2.6.jar",
+      "sha256": "f6101d9f11b1aed6f97473b797b47201d03d8a9dcb2294f4bcb9d5f5cdbf413f",
+      "optional": false,
+      "name": "Gateways to Eternity",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "gbf-1.0.1.jar",
+      "sha256": "f3bec0b361bb99d5fcb3c1210c54e7f83b1013c547845cc5f1474276bb6c030a",
+      "optional": false,
+      "name": "GeckolibBetterFPS",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "geckolib-forge-1.20.1-4.8.6.jar",
+      "sha256": "6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019",
+      "optional": false,
+      "name": "GeckoLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "gnetum-2.5.2-1.20.1-forge.jar",
+      "sha256": "bee35b3a7cae8a0a1859e6cee8ba108a7a230969bf4c6478616faf7f4d7857d9",
+      "optional": false,
+      "name": "Gnetum",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "gtbcs_spell_lib-3.1.2-1.20.1.jar",
+      "sha256": "7abfce5826f63316f37e6495bb180b940370a76a455dce290f9666b4f94add9e",
+      "optional": false,
+      "name": "GTBC's SpellLib/API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "handcrafted-forge-1.20.1-3.0.6.jar",
+      "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79",
+      "optional": false,
+      "name": "Handcrafted",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "hiddennames-1.20.1-1.0.6.jar",
+      "sha256": "37fdbed9298d72c1d1b9400bbfb024e6f6bd01a39c3dbd184aa8e836971b3a4b",
+      "optional": false,
+      "name": "Hidden Names",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "holdmyitems-1.20.1-4v2.1.jar",
+      "sha256": "10c51898ddddfee687f0023bb3c33705c7cf73bdd75ab7ddd553104df79e9114",
+      "optional": false,
+      "name": "Hold My Items - Reforged",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Iceberg-1.20.1-forge-1.1.25.jar",
+      "sha256": "91ad6b459e0c7a16a9f3dc90230248a696600ceec6646aa23263559b8648dbc3",
+      "optional": false,
+      "name": "Iceberg [Neo/Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "IDA_v2.1.3-1.20.1.jar",
+      "sha256": "98845c6d5d64603ff85e5b7a97a376ad7bbd3bbbfa706bdbf629695941945c61",
+      "optional": false,
+      "name": "Integrated Dungeons Arise",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ImmediatelyFast-Forge-1.5.5+1.20.4.jar",
+      "sha256": "82db19cc65b5c11a444498fb4b8cbcb0393c043e794cb5bf368631a0af765035",
+      "optional": false,
+      "name": "ImmediatelyFast",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "immersivehotbar-1.3.0-forge-1.20.1.jar",
+      "sha256": "7b09ae514426b6248fa7c9595a65118c689f51905dc60872bea8648abcbba36f",
+      "optional": false,
+      "name": "Immersive Hotbar",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "immersive_melodies-0.8.5-1.20.1-forge.jar",
+      "sha256": "bd7c4537148c6248541259432a49eacc25a2b49f4f9cd91091286c7e3897875e",
+      "optional": false,
+      "name": "Immersive Melodies",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "insanelib-1.23.4.6.jar",
+      "sha256": "cadc3902d8bb6d454f6b5039381da3995220640a1945b65400a2a16f4052a318",
+      "optional": false,
+      "name": "InsaneLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "integrated_api-forge-1.20.1-1.10.0.jar",
+      "sha256": "d92228a7a92542dd001926ab4070bb4589ed2aa9bc86f0e230f6072c1e8c4fe6",
+      "optional": false,
+      "name": "Integrated API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "integrated_patches-v1.3.0-1.20.1.jar",
+      "sha256": "bba69342afac8531b3b185b6d44e808d03fd72958322e3ea8a4d7f7a4b4695d4",
+      "optional": false,
+      "name": "Integrated Patches",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "irons_lib-1.20.1-2.4.0.jar",
+      "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d",
+      "optional": false,
+      "name": "Iron's Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c",
+      "optional": false,
+      "name": "Iron's Spells 'n Spellbooks",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "itlt-1.20.01-2.2.1.jar",
+      "sha256": "bb18f33fe6d6d80a2e1f7d2f3eb6bbf7f514a1f5da13f6cd15082138f1c4163d",
+      "optional": false,
+      "name": "It's the little things",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Jade-1.20.1-Forge-11.13.3.jar",
+      "sha256": "a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4",
+      "optional": false,
+      "name": "Jade 🔍",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "JadeAddons-1.20.1-Forge-5.5.1.jar",
+      "sha256": "faf39cd0326e5127004be0b0c96ba7d52fa40cf9c7f85854bd47e3ebfc402f4c",
+      "optional": false,
+      "name": "Jade Addons (Neo/Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "jamlib-forge-1.3.6+1.20.1-patch.1.jar",
+      "sha256": "ad71c5ad93d305fd9c1f1dcecea2b7431886452baca5b324e80ba3c1241a3e3b",
+      "optional": false,
+      "name": "JamLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "jeed-1.20-2.2.6.jar",
+      "sha256": "a8612a231e8e8372ad1868460b157374f1f4a9e818cad44b722cd9c48c9fc537",
+      "optional": false,
+      "name": "Just Enough Effect Descriptions (JEED)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "jei-1.20.1-forge-15.75.0.244.jar",
+      "sha256": "55bcbee33cae77741b98f5a62a9e2085bf12a76565f0b4d035cab635fd01445c",
+      "optional": false,
+      "name": "Just Enough Items (JEI)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "jeioptimizer-1.20.1-1.2.7-15.74.jar",
+      "sha256": "8d8c33c3e9aca6bbb5555cadbf5adb09b96d1745bd0d8e0490441d2be405bac7",
+      "optional": false,
+      "name": "JEIOptimizer",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "journeymap-forge-1.20.1-6.0.8.jar",
+      "sha256": "8339f7215bfb7de44f90cac02dafdbb65d0cf2e0cc024638e1db1afcdfa591bd",
+      "optional": false,
+      "name": "JourneyMap",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "JustEnoughProfessions-forge-1.20.1-3.0.1.jar",
+      "sha256": "13e2012375d16663192cf67f5e4139335e5dcbeaf2adf7e8a4816b013802f96a",
+      "optional": false,
+      "name": "Just Enough Professions (JEP)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "JustEnoughResources-1.20.1-1.4.0.247.jar",
+      "sha256": "311d3a83db489d27b96cd15deb690ce64c78cffb552c25c3dff85956a14ec09e",
+      "optional": false,
+      "name": "Just Enough Resources (JER)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "justzoom_forge_3.1.0_MC_1.20.1.jar",
+      "sha256": "2ff10338b7d706c379b40040265b15c7c5a530a42df4fadc5e7e5d28ffabca26",
+      "optional": false,
+      "name": "Just Zoom",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "knightlib-forge-1.20.1-2.1.0.jar",
+      "sha256": "745b7d8e5ca555aa420eff25c39c0dc73d853310439aa4602928e2203509e83c",
+      "optional": false,
+      "name": "Knight Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "knightquest-forge-1.20.1-1.9.7.jar",
+      "sha256": "0346f51f0585eed76575ffaaaf411e2a0a15c45724192ddf1c0cf643986a9e2c",
+      "optional": false,
+      "name": "Knight Quest [Reforged]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "sha256": "e78686b92c3761ec26eb9d3c53efdd3d6ca77981cbd3723995e1163b7103ae0b",
+      "optional": false,
+      "name": "Konkrete",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "kotlinforforge-4.13.0-all.jar",
+      "sha256": "519df112f1341b6d715c53a86700ce9ae448b6ce48ca9f5b67c470344d9d3e5e",
+      "optional": false,
+      "name": "Kotlin for Forge",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "languagereload-forge-1.20.1-1.0.1-all.jar",
+      "sha256": "d8c7b892ce254dfd4b8722e5b45a5e688423970a5f5cefee96b7303ff44ceec6",
+      "optional": false,
+      "name": "LanguageReloadUnofficial",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "legendaryblockentities-0.12.0.jar",
+      "sha256": "e1a43230c042c05c52038428a1ecac888f8d843a8da98f5862f0e4f2f880118c",
+      "optional": false,
+      "name": "Legendary Block Entities",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "legendarymonsters-2.2.4 MC 1.20.1.jar",
+      "sha256": "e5910b0b0a7aa5442ec83a827d08e0609f20041a04e22a656835bb419bf042d9",
+      "optional": false,
+      "name": "Legendary Monsters",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "letmedespawn-forge-1.20.1-1.26.11.1.jar",
+      "sha256": "1ebb0dab42f0e4d22650c5819ffea6484d3c5421464444a6e3d774a52d0c6824",
+      "optional": false,
+      "name": "Let Me Despawn",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "libtooltips-2.3.2-FORGE-1.20.1.jar",
+      "sha256": "9d5876cd7f1ae1fec544a1801a6b8d1322b417074690116503fb966b59846560",
+      "optional": false,
+      "name": "LibTooltips",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lightspeed-1.20.1-2.0.5+hotfix.jar",
+      "sha256": "ae6b0dcb8b76c1a22efefb018d73be320f43c050e5ac3a7ccc018fe16513b743",
+      "optional": false,
+      "name": "LightSpeedRe - Launch optimizations",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lionfishapi-3.0.jar",
+      "sha256": "d2fdaf7e9bc53fde7da4a86ab17018a3ed6c16fc2d46de5054e5a83e2bef7871",
+      "optional": false,
+      "name": "Lionfish API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lithostitched-forge-1.20.1-1.4.12.jar",
+      "sha256": "9a35a29c05b4318f90ee71b084c8c3a55c9a755b8643262c54288257f7b62adc",
+      "optional": false,
+      "name": "Lithostitched",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "LocalizedChat-forge-1.20.1-5.1.3.jar",
+      "sha256": "7f5acaf89d4aacb042fd765ca69ff0540837b693e8450ddefff00a36795be3b1",
+      "optional": false,
+      "name": "Localized Chat",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lootr-forge-1.20-0.7.35.94.jar",
+      "sha256": "01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51",
+      "optional": false,
+      "name": "Lootr (Forge & NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lootr_liaison-1.3.1-1.20.1-forge.jar",
+      "sha256": "519d5d26a7fb2f03dc1c2a911dc305061be21353928e9e13bfe500663b31c270",
+      "optional": false,
+      "name": "Lootr Liaison",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "L_Enders_Cataclysm-3.31.jar",
+      "sha256": "c29dcf940168208517b72f2d9965828b106a6b94cbea55d5001558c69a27b362",
+      "optional": false,
+      "name": "L_Ender 's Cataclysm",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mavapi-1.1.4-mc1.20.1.jar",
+      "sha256": "4b4948fe9af6c9d94f1d27f0957beea0d855ca92cfe370170664c2ebaef62311",
+      "optional": false,
+      "name": "More Axolotl Variants API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mavm-1.2.6-mc1.20.1.jar",
+      "sha256": "5cc230ed7f1a12576703363585cf78d769ae57eea8e760a75d31260ddd9accc4",
+      "optional": false,
+      "name": "More Axolotl Variants Mod",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MaxHealthFix-Forge-1.20.1-12.0.4.jar",
+      "sha256": "8f069f68323db45e27cb0bb6807006398ca46618c1c21f89957a4814441ebb85",
+      "optional": false,
+      "name": "Max Health Fix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mcda-5.0.2.jar",
+      "sha256": "cf3e3a0ed472b6e9af30708286b7232ceeab8cf5d755c5e91cd446cda0b8a359",
+      "optional": false,
+      "name": "MC Dungeons Armors",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MCreatorMemFix-1.0.4.jar",
+      "sha256": "3eb2bab5ac5a8b451623918a589b5dd6e60909764b76ac521a69790eb6062088",
+      "optional": false,
+      "name": "MCreatorMemFix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+      "sha256": "933e2a7e79c4594f965f7f7d00b1f28a98ec2a180ad8f9f90310a266fe5cf5d8",
+      "optional": false,
+      "name": "Melody",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mezz_config-1.20.1-forge-0.7.1.jar",
+      "sha256": "e7321d592293a09461f3a7dbc19d46f790c7ada63931e6f986cede87dbcbea1c",
+      "optional": false,
+      "name": "MezzConfig",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mixin-booster-0.1.3+1.20.1.jar",
+      "sha256": "b311e0bed06affaf28c1e7cf62c464c429178f5bce4b958ad651996560fbb61f",
+      "optional": false,
+      "name": "Mixin Booster - 🦀 Sp🧽nge Mixin Ultimate ⚡ Exterminator ☠️ MK2 ++ (strong effect) 🦀",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "modernfix-forge-5.28.9-mc1.20.1.jar",
+      "sha256": "2f328aac0c3f1610cb09ee1d995d20b744b0fecf2b213502bb64a179ba7bb23a",
+      "optional": false,
+      "name": "ModernFix",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MoogsSoaringStructures-universal-1.20-2.2.0.jar",
+      "sha256": "48b3e9fdc7667e008199a927c03a224467f31745ec90267bc07091ea71a6ea4d",
+      "optional": false,
+      "name": "MSS - Moog's Soaring Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MoogsStructureLib-forge-1.20-3.4.2.jar",
+      "sha256": "e608ce2e206b5cca513ab1b79a5eba40237e65d910998118041277909d5488b9",
+      "optional": false,
+      "name": "Moog's Structure Lib (moogs_structures)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MoogsVoyagerStructures-universal-1.20-5.1.3.jar",
+      "sha256": "94cbcbea535729eab2f33bfb7fe27428cb18a3d294ad117a71c263857226f1ee",
+      "optional": false,
+      "name": "MVS - Moog's Voyager Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "moonlight-1.20-2.16.39-forge.jar",
+      "sha256": "b8488c5004906c8d16f764dd121eaf1c01c7ef614a3f8d6b029f05c9bbcd7754",
+      "optional": false,
+      "name": "Moonlight Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "sha256": "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08",
+      "optional": false,
+      "name": "Mouse Tweaks",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "MRU-1.0.4+1.20.1+forge.jar",
+      "sha256": "520c07bceb8987c4bb355d32b495ae03e4f106553df47b1a9691a08420016fa2",
+      "optional": false,
+      "name": "MRU",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "mutil-1.20.1-6.3.0.jar",
+      "sha256": "a027af93336e820e95072f3d9d913497e3883f7fa487f1381e42023fcd2ec3c8",
+      "optional": false,
+      "name": "mutil",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "naturalist-5.0pre2+forge-1.20.1.jar",
+      "sha256": "2bdf7df54d5d0287016aa0f4228e426be74ce83a4ef30c7107d3010056a1d4d2",
+      "optional": false,
+      "name": "Naturalist",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "naturalsizes-1.2.2-forge-1.20.1.jar",
+      "sha256": "25c9b2e809002ad8d3de00a342ccb9afcfca5c31534bb8bf919e25187b219c63",
+      "optional": false,
+      "name": "Natural Sizes (Mob Scale Randomizer)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "NaturesCompass-1.20.1-1.12.0-forge.jar",
+      "sha256": "bc3601e9e050802569647de843fe9d3160934c5f31412cba62ca2ea8c1485197",
+      "optional": false,
+      "name": "Nature's Compass",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "NBTac-FORGE-1.20.1-2.1.jar",
+      "sha256": "61a05c38115f9846fd4273f52a0e918aea38932092885d830b52fab216bd5bb9",
+      "optional": false,
+      "name": "NBT Autocomplete",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "nightlights-1.20.1-1.1.jar",
+      "sha256": "714775d9b8aee7fa16df51e1b6f1e95cc3cfe6986eb19648fbbee7fe9ff6cbdb",
+      "optional": false,
+      "name": "Night Lights",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Not Enough Recipe Book-FORGE-0.4.1+1.20.1.jar",
+      "sha256": "8f05afb56310b21e91d2f1d1200a9c0d98a34a9689b9b6288a6507c0498b299d",
+      "optional": false,
+      "name": "Not Enough Recipe Book [NERB]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "notenoughcrashes-4.4.9+1.20.1-forge.jar",
+      "sha256": "e944656f2671b87d52af9756c48bcfb5b90956bef1a40bf1b5fcae731a367518",
+      "optional": false,
+      "name": "Not Enough Crashes (Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "obe-1.20.1-forge-1.2.16-srg.jar",
+      "sha256": "d6e549d5badc0ab75f91b9a111226032101d4317b0406cbd9c3afe959b6c4ad0",
+      "optional": false,
+      "name": "Optimized Block Entities [OBE]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "obscure_api-18.jar",
+      "sha256": "14f099e9b8c1cae0c98b5ccb792d5eaf56b71c456cf2c2d59de3c175be3e3b7e",
+      "optional": false,
+      "name": "Obscure API 🧩 Forge",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "oceansdelight-1.0.2-1.20.jar",
+      "sha256": "ea6ae6bd1459046b7d7fd2c515a80b6966ff2c629bdf22d6298f0a73432b932d",
+      "optional": false,
+      "name": "Ocean's Delight",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "OctoLib-FORGE-0.5.0.2-1.20.1.jar",
+      "sha256": "ba29d707cb19c718f39a035218bab3f72046f734943a9be5d30efff82345b259",
+      "optional": false,
+      "name": "ShatterLib | OctoLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "oculus-mc1.20.1-1.8.0.jar",
+      "sha256": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef",
+      "optional": false,
+      "name": "Oculus",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "OverflowingBars-v8.0.1-1.20.1-Forge.jar",
+      "sha256": "43304f93366c8581b51c8d5198ebb2b1b726787c3aff5d280a4ef8971bdd0ea7",
+      "optional": false,
+      "name": "Overflowing Bars",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "particle_core-0.3.3+1.20.1+forge.jar",
+      "sha256": "bd4023e4618333f3e6020a7d6f4db3ae7e8fe41b39a43f47e6a1da4fbd80bc1b",
+      "optional": false,
+      "name": "Particle Core",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Patchouli-1.20.1-85-FORGE.jar",
+      "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5",
+      "optional": false,
+      "name": "Patchouli",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Pehkui-3.8.2+1.20.1-forge.jar",
+      "sha256": "54210f454c166f65a1bcbbfe4ea52e6f73e07844a793c7132f1af4076a0f42fc",
+      "optional": false,
+      "name": "Pehkui",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "PickUpNotifier-v8.0.0-1.20.1-Forge.jar",
+      "sha256": "b343d2068413d895deb45417f56d2c823fe07b173879c1b03575eebfc189011d",
+      "optional": false,
+      "name": "Pick Up Notifier",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Placebo-1.20.1-8.6.3.jar",
+      "sha256": "1cdf906cfbcbb5e5be2ef1bb721f79a24b01bd2ac559c8cdbfb7693f62421571",
+      "optional": false,
+      "name": "Placebo",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "plasmovoice-forge-1.20.1-2.1.17.jar",
+      "sha256": "2f2ae3a5856b44b460e72030a95318fc3657ae4c24ee3f3e16bcb5cbaa42e20d",
+      "optional": false,
+      "name": "Plasmo Voice",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "optional": false,
+      "name": "playerAnimator",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "PlayerRevive_FORGE_v2.0.31_mc1.20.1.jar",
+      "sha256": "beeb560232c8ee691ea446d53194358902eed8ed38d198515906ac724bdde1fb",
+      "optional": false,
+      "name": "PlayerRevive",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "plushie_buddies-1.0.2-1.20.1.jar",
+      "sha256": "7abcf56aed4501d2132e5a8ddfbcd176c15570d48494b74f8d5baa4cf395582f",
+      "optional": false,
+      "name": "Plushie Buddies",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "polymorph-forge-0.49.11+1.20.1.jar",
+      "sha256": "cb633f3a3220ccfd00efbb57fb37bf7be44b5266195103af26add462fa71d86a",
+      "optional": false,
+      "name": "Polymorph",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "progressivebosses-4.3.12.jar",
+      "sha256": "bdc585265d31246b5c7a2f32ff8b39efc5bfd500aa11aab6d26ada306c7b9bd1",
+      "optional": false,
+      "name": "Progressive Bosses",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "punchy-moves-1.0.9b-forge-1.20.1.jar",
+      "sha256": "62ff917a2e405409dc5c1320e04159fc0d84c127a63c7b42f103e27672c03d75",
+      "optional": false,
+      "name": "Punchy! Moves",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "PuzzlesLib-v8.1.36-1.20.1-Forge.jar",
+      "sha256": "103f1d46c16023e346802a9b2024db885cf8dc3a43ee5106bcd5ed8165073efd",
+      "optional": false,
+      "name": "Puzzles Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Quark-4.0-462.jar",
+      "sha256": "c90b96f049d92825c4a103721988c80d72e5ad380d17be46a0f53e114874c478",
+      "optional": false,
+      "name": "Quark",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "ranged_weapon_api-forge-2.3.4+1.20.1.jar",
+      "sha256": "f39b67ba0294dd1fa52c3b62aedcc8e19b972dd76f6eeb234b9c9f001201743d",
+      "optional": false,
+      "name": "Ranged Weapon API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "redeco-1.14.1-forge-1.20.1.jar",
+      "sha256": "bc71bd840f5098e82229f938a0862f80c7a91df7ef031c845bdfcb0a5f77523a",
+      "optional": false,
+      "name": "Re:Deco - Vanilla Furniture",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "redirected-forge-1.0.0-1.20.1.jar",
+      "sha256": "f8968454baec53f196404fc8b01b79bd9749da35c031575babe091f2a7241e88",
+      "optional": false,
+      "name": "Redirected",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "RegionsUnexploredForge-0.5.6+1.20.1.jar",
+      "sha256": "5ba96a83d12c0e2eb3b22c0fa11262ff6d49ba8d2ebd03e1c59ab47ea7dcc2c6",
+      "optional": false,
+      "name": "Regions Unexplored",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "reintegrated_chipped-1.0.0.jar",
+      "sha256": "45600bf76016d71c31235d3bba8288c993def6776f8944dc8adc7d8684088285",
+      "optional": false,
+      "name": "Reintegrated: Chipped",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "resourcefullib-forge-1.20.1-2.1.29.jar",
+      "sha256": "b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8",
+      "optional": false,
+      "name": "Resourceful Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "rightclickharvest-forge-4.7.2-1.20.1.jar",
+      "sha256": "a84589c918fe3800320b3ef12663b7158711947743194e629e783a8d86a6259b",
+      "optional": false,
+      "name": "RightClickHarvest",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "rimulib-1.3.2-forge.jar",
+      "sha256": "7f1c631f6a3836d2feda143a66221d6f1378d3238a4fd3c4f2fda3af142bc082",
+      "optional": false,
+      "name": "Rimulib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "rrls-4.0.6.1+mc1.20.1-forge.jar",
+      "sha256": "2269a36dee5124e89fa5ee7c64b2c3f6dee078b9ab193dc5279f953d82bad1f9",
+      "optional": false,
+      "name": "Remove Reloading Screen",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "saintsdragons-0.9.88+forge-1.20.1.jar",
+      "sha256": "289f353515928b888dda0eebd2a67da0c0ebaacdd317f5f27b1548ea7ba9fdd5",
+      "optional": false,
+      "name": "Saint's Dragons",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "samurai_dynasty-0.0.51-1.20.1-forge.jar",
+      "sha256": "be95a714c1d5b2e577cf2d05c6158782cc484951d08ef0ea17b3c31b80f544df",
+      "optional": false,
+      "name": "Samurai Dynasty",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "seamless-loading-screen-2.0.3+1.20.1-forge.jar",
+      "sha256": "59a1458b587b97eb7a398c1098efe638ef5f43909e916fe18ce489ab0a58a4af",
+      "optional": false,
+      "name": "Seamless Loading Screen",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Searchables-forge-1.20.1-1.0.3.jar",
+      "sha256": "c1a76e93886210574d3f298c0461241fb711e52ac22c7a04d3236840f29e6576",
+      "optional": false,
+      "name": "Searchables",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "selling_bin-1.4.3-FORGE-1.20.1.jar",
+      "sha256": "8d04a6e0872c091f36d025a7a9d0d7ee394aa7d761d424ddc1963393720d46f3",
+      "optional": false,
+      "name": "wd's Selling Bin",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "shield_api-forge-2.2.0+1.20.1.jar",
+      "sha256": "25c66aff657fe190202b7e6d775d105fce44c11a481a3c0aa123f28eeb8a45d4",
+      "optional": false,
+      "name": "Shield API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "simplehats-forge-1.20.1-0.4.0a.jar",
+      "sha256": "feda3e674f2db27da910344a7909bcdb88e0a7d3202a4d58426677e27a4e7f43",
+      "optional": false,
+      "name": "Simple Hats",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "simplymore-forge-neoforge-1.1.4+1.20.1.jar",
+      "sha256": "50a14bf8d1aad4a38843d5fa88db71a8a2aecf03c65a558bf4a56ce71a828e17",
+      "optional": false,
+      "name": "Simply More",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "optional": false,
+      "name": "Simply Swords [Fabric & Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "optional": false,
+      "name": "Simply Tooltips",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "SL-Library-PRE-2.0-1.20.1-Forge.jar",
+      "sha256": "e190fa6a221fd81f111f76bbaf12506b7d8cfe077d7e49bbe7c4016583e3ebd5",
+      "optional": false,
+      "name": "SL Library",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "SLM-Shaders-3.0.1-1.20.1+[Forge].jar",
+      "sha256": "4758e423d734f611b6e71b2ca18c9215a12938a53b0cc667f86c6f7481be23c7",
+      "optional": false,
+      "name": "SLM: Shader",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "smart_particles-20.1.10-Forge.jar",
+      "sha256": "98626e365334600fca7236cb7ec59ec0a95c20c7260f8a470cb6f7389977e102",
+      "optional": false,
+      "name": "Smart Particles",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sodiumextras-forge-1.0.7-1.20.1.jar",
+      "sha256": "ce9a13c5f07e350f9c0b86af9e096aedb91cbc72996e59646da61ec724f1e4df",
+      "optional": false,
+      "name": "Sodium/Embeddium Extras",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sodiumoptionsapi-forge-1.0.10-1.20.1.jar",
+      "sha256": "37ec0b6248f04e856e6e5ba2066c4ded9981ce128282a9b45cdb10b67b9c8415",
+      "optional": false,
+      "name": "Sodium/Embeddium Options API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sophisticatedbackpacks-1.20.1-3.26.22.2264.jar",
+      "sha256": "b20930c71bc7f78df68289d8fa44299114687ae2b060a90e36d8f2a9494d742b",
+      "optional": false,
+      "name": "Sophisticated Backpacks",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sophisticatedcore-1.20.1-1.5.42.2509.jar",
+      "sha256": "e68b948fe5174aa1e149441e6efdb1e593cd6b6a6774049d611a7eecca1c0668",
+      "optional": false,
+      "name": "Sophisticated Core",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sophisticatedstorage-1.20.1-1.5.25.2254.jar",
+      "sha256": "61e0b44a9c243093577574efefc591d39bb0a43ec22f6d6af9cefd72f532a4ca",
+      "optional": false,
+      "name": "Sophisticated Storage",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Sounds-2.2.1+1.20.1+forge.jar",
+      "sha256": "2fa22c59f967e963c97e7d4374a8713247402fa6c87654b3057a1c248217c7fd",
+      "optional": false,
+      "name": "Sound​s",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "spark-1.10.53-forge.jar",
+      "sha256": "eba275ba9bb0cb5b542913c3138c6eeff6a752898266d63d125d185f26ac99ed",
+      "optional": false,
+      "name": "spark",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "sparsestructures-forge-1.20.1-3.0.jar",
+      "sha256": "7cdd38cf72aa764cccc98c8626b434f05a488a23a1339c2b0a0de6a7edec5435",
+      "optional": false,
+      "name": "Sparse Structures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "spell_engine-forge-1.10.10+1.20.1.jar",
+      "sha256": "db7996c0fca65d50c9392dbc514c4de8a7ecccd1d8582052849515b9e7c3a1f8",
+      "optional": false,
+      "name": "Spell Engine",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "spell_power-forge-1.6.1+1.20.1.jar",
+      "sha256": "03dd31bebf21816a1199454b635e8713e78a5e3bb7ce817618db06aa198e8f48",
+      "optional": false,
+      "name": "Spell Power Attributes",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Stackable Potions-forge-1.20.1-1.0.0.jar",
+      "sha256": "14868a8936e10f1dccb6d6f0c56ae678b929db9b7d14b97bfc1116960d752b53",
+      "optional": false,
+      "name": "StackablePotions [Forge]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "starcatcher-3.3.10-FORGE-1.20.1.jar",
+      "sha256": "951874d545f09385b031d64c6660f3fe6310a8f1a3de6962316a0b663ab665f8",
+      "optional": false,
+      "name": "Starcatcher",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "starlight-1.1.2+forge.1cda73c.jar",
+      "sha256": "e90763c86d362c7cb427dbb70e89985c11a882fdd69ae7d04ac2e23a106eb500",
+      "optional": false,
+      "name": "Starlight (Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+      "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf",
+      "optional": false,
+      "name": "Create: Steam 'n' Rails",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Stellar.View-1.20.1-0.5.3-Forge.jar",
+      "sha256": "6184b19b8f0c535eba0b80341bc97c80c46d7c1cf2594d1f261a16a442f85e6e",
+      "optional": false,
+      "name": "Stellar View",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "stop_rendering-forge-1.0.3.jar",
+      "sha256": "e8815eef012a889f29523180b0443c762070685a0da45754e1fac9b0950c189e",
+      "optional": false,
+      "name": "StopRendering",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "StreamsReflowing-1.20.1-forge-2.17.5.jar",
+      "sha256": "7c31fc5f74ed083324ed58f11edfd5925b5bd01a0c04538eef5bbcf7fe7affff",
+      "optional": false,
+      "name": "Streams Reflowing",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Structory_1.20.x_v1.3.5.jar",
+      "sha256": "43f4b4b88bb9caa1114928a93e787335e56171b5233a545bf2f4da1ce9fe943b",
+      "optional": false,
+      "name": "Structory",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "supermartijn642corelib-1.1.26b-forge-mc1.20.1.jar",
+      "sha256": "52c4c7b9c10d6a27c9d261770f02c321d346300373ea42cf36942ffa12d8c7d9",
+      "optional": false,
+      "name": "SuperMartijn642's Core Lib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "supplementaries-1.20-3.1.45-forge.jar",
+      "sha256": "120608f1a43a63701ba24f42f3d3fe2baa9e846b22d2483a5c5b3614c4e3bdca",
+      "optional": false,
+      "name": "Supplementaries",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "tarotcards-1.20-1.7.0.jar",
+      "sha256": "2ef1cd1476ba6ccb81eba28f9247271c3318b2f154b2623af17453125dccfdce",
+      "optional": false,
+      "name": "Tarot Cards",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1",
+      "optional": false,
+      "name": "TerraBlender (Forge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "tetra-1.20.1-6.17.0.jar",
+      "sha256": "261ea9e0a09b314f8db58d02e75a9f543238f2e3dfe950f605e592686f631e6f",
+      "optional": false,
+      "name": "Tetra",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "the-shooting-star-demo-1.6.1-forge.jar",
+      "sha256": "65f00b6b38eebecede76f6cad17b12001a877ab2564b782fc41a740bbd18de44",
+      "optional": false,
+      "name": "The Shooting Star [Demo]",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "touch_n_motion_forge_1.20.1_1.0.5.jar",
+      "sha256": "4213cf9941eb21a91f868ed89df3a2287b19e8ab90de95a36e1383852326c87f",
+      "optional": false,
+      "name": "Touch'n Motion",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Towns-and-Towers-1.12-Fabric+Forge.jar",
+      "sha256": "9c8115af7109579da990249fdd67b38323a45be70f8a3a962b61da69c7021984",
+      "optional": false,
+      "name": "Towns and Towers",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "trashslot-forge-1.20.1-15.1.5.jar",
+      "sha256": "7f038937dffeebc3885d347c47622d504a562da0bcce7873c50f2753db0a3746",
+      "optional": false,
+      "name": "TrashSlot",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "traveloptics-7.2.0-1.20.1.jar",
+      "sha256": "10d88807fbe2228c7d96c2b5f65fe19de627404911e9ea0feb4d1dc878179768",
+      "optional": false,
+      "name": "T.O Magic 'n Extras - Iron's Spells Addon",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Twigs-1.20.1-3.1.0.jar",
+      "sha256": "5adc1265827dcc0534940523a57366e9d58ba72800021b667469e02d48cf6640",
+      "optional": false,
+      "name": "Twigs",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "txnilib-forge-1.0.24-1.20.1.jar",
+      "sha256": "71ca69345ef763903213e0b0db3c9c07d2a090ad311d1de66c31798a813a9d0e",
+      "optional": false,
+      "name": "TxniLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "undead_unleashed-2.0.6-forge-1.20.1.jar",
+      "sha256": "7d661c9056879208b3035a8c102fde022d9c90ca1cb5e2a4c9862e3f9527dd17",
+      "optional": false,
+      "name": "Undead Unleashed - Continued",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "uniqueaccessories-2.0.1-forge-mc1.20.1.jar",
+      "sha256": "61c67eaeb9896a82a0646caa1a0c62fdf61ed7714f9115688dbcb8a3a07fe82b",
+      "optional": false,
+      "name": "Unique Accessories",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "u_sea-1.2.5+mc1.19-1.21.11.jar",
+      "sha256": "4388981774f844f7f42e712ae34406d90b2b2e2119e76c36dbff8a2e3a5ee923",
+      "optional": false,
+      "name": "Unnamed Sea",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "valhelsia_core-forge-1.20.1-1.1.2.jar",
+      "sha256": "d52ae1941c76ff57ee61943b38b5ae95a1e4bffa39604946bee1cfe52964f690",
+      "optional": false,
+      "name": "Valhelsia Core",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "variantsandventures-forge-1.0.30-mc1.20.1.jar",
+      "sha256": "cd69ebd6d7044f1933671f533b67cfb395bcd894d3c81763cb7a819abfe05641",
+      "optional": false,
+      "name": "Variants&Ventures",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "visualhealth-forge-1.20.1-2.0.4.jar",
+      "sha256": "550a31c051599655d3ca66ca2e92d6967e8a4835a45ccf02596b6fa8548b41d1",
+      "optional": false,
+      "name": "Visual Health",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "vivecraft-1.20.1-1.3.15-forge.jar",
+      "sha256": "28c886302752eda6c057517e335005df03e51a1c0f0da04a647718a0f2584b56",
+      "optional": false,
+      "name": "Vivecraft",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "voicechat-forge-1.20.1-2.6.22.jar",
+      "sha256": "f171e99fa99f007ef013af5306f6c490fe79a11be7e1b18940147d75ced045b9",
+      "optional": false,
+      "name": "Simple Voice Chat",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Voiceless Survival-forge-1.20.1-2.2.0.jar",
+      "sha256": "800bf5446e1cd5d3f82eba5ef18508de22309ab65c94a36f5dd7e22937f24106",
+      "optional": false,
+      "name": "Voiceless Survival",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "waterframes-FORGE-mc1.20.1-v2.1.22.jar",
+      "sha256": "e7727c11b4d32aa25a7f1176cddef5f230f6f6b6dda3e37bf418b7f025b39ed8",
+      "optional": false,
+      "name": "WATERFrAMES: Multimedia Displays",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "watermedia-2.1.37.jar",
+      "sha256": "cdd8e1b50e4dee0892c5ed02724cea6b1a74d2b718c7e974c9cfc0efa8c10389",
+      "optional": false,
+      "name": "WATERMeDIA: Multimedia API",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "watermedia_youtube_plugin-2.1.2.jar",
+      "sha256": "95c2841103b4d1e0c222f29b49d9500c0d5306772aa18c6eb11925be6ff7507e",
+      "optional": false,
+      "name": "WATERMeDIA: Platform Extension (OBSOLETE)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "watervision-FG-mc1.20.1-v0.1.0-alpha.jar",
+      "sha256": "c04fb6d0996061c2e9d03efd2dd8eea6434355dfcb9618670bd52d632e00b90b",
+      "optional": false,
+      "name": "WATERViSION: Videoplayer",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "waystones-forge-1.20.1-14.1.21.jar",
+      "sha256": "fd6fe3c645328ea7be5bc6723d02c881e34650e0cbd4527ba59e42fa4cbe3c80",
+      "optional": false,
+      "name": "Waystones",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "WeatherRefind-forge-1.20.1-v2.0.jar",
+      "sha256": "fe24e9f0edd601ec7483e145a496fa2fcedb9d74cc65f64464c84a4b4359515b",
+      "optional": false,
+      "name": "Weather Refined",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "whatslaggin-1.0.17.jar",
+      "sha256": "1f08448fcf9c7b64a42206015794ce54e76a83b020152d39d3ec75e6e9d450b8",
+      "optional": false,
+      "name": "What's Laggin?",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "WWOO-FABRIC+FORGE+QUILT-2.0.0.jar",
+      "sha256": "82c5548aad49558d61bdb64a915788e2e80064547dcdbbd21cc8131da2b50700",
+      "optional": false,
+      "name": "William Wythers' Overhauled Overworld",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "xlpackets-forge-1.20.1-1.0.5.jar",
+      "sha256": "963cece41e7752554e7230ffcfd96c5b4aec955866b46bf89b12b51f07f33423",
+      "optional": false,
+      "name": "XXL Packets",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar",
+      "sha256": "bd05da3d9df29b914165583f1c6dfd918a138996447ff32c0418329824027a8f",
+      "optional": false,
+      "name": "YetAnotherConfigLib",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "YungsApi-1.20-Forge-4.0.6.jar",
+      "sha256": "101c30d01d0cf9d86190f578eb1e43bd06b64092e95662a00ef52946f472c7b1",
+      "optional": false,
+      "name": "YUNG's API (Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "sha256": "6632e7bcc58325098e85bcb755483de7cb3af92a5ea548f3b5c0162cbf0dc1dc",
+      "optional": false,
+      "name": "YUNG's Better Mineshafts (Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "sha256": "24b3bdc844755e8a39571b5000d8dd829543f7b150d154016ccd926e47d06a71",
+      "optional": false,
+      "name": "YUNG's Better Witch Huts (Forge/NeoForge)",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Zeta-1.0-31.jar",
+      "sha256": "cd1786902a79434f8fd762d741019d9c8a79725fef7e30a89c153c934e1e6a9e",
+      "optional": false,
+      "name": "Zeta",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "zfastnoise-1.0.13+1.20+forge.jar",
+      "sha256": "314839dca62dd9202f1d94c7563222fb2f7e69495c5c5b85e1b12448d290e5e8",
+      "optional": false,
+      "name": "Fast Noise",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "[forge]ctov-3.4.14.jar",
+      "sha256": "c4b0326efa655b180cc2b9d87994ca639ee4415debbf45788f665e9f4f864d3c",
+      "optional": false,
+      "name": "ChoiceTheorem's Overhauled Village",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "BadOptimizations-3.0.1-1.20.1.jar",
+      "sha256": "7df548380c3ee25108bb18b0d52354387ab1ec95808b85b3b478ed1c6d3279df",
+      "optional": false,
+      "name": "BadOptimizations",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Ixeris-4.6.11-1.20.1-forge.jar",
+      "sha256": "ea9a3c718bdf7981c37c702a2e861e689c05be10f1d9934237d9661fda501b05",
+      "optional": false,
+      "name": "Ixeris",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "Kerria-1.4.0-1.20.1-forge.jar",
+      "sha256": "b7df9a2faff0b8f8829c56766b0c844c03b3401794bea721d84e4b0fa951c8db",
+      "optional": false,
+      "name": "Kerria",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "arcane_anvil_fixer-forge-1.20.1+0.0.2.jar",
+      "sha256": "02b2ff4bc3885947c3d9bce845658caf10d9bd2da9519698e0d0800510e42a1b",
+      "optional": false,
+      "name": "Arcane Anvil JEI Fixer",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "bons_and_furious-1.1.0.1.jar",
+      "sha256": "331c81b24ca14ebaed2ad3362a7f43e5664780e54292f53456453eaf2c101756",
+      "optional": false,
+      "name": "Bons and Furious",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "fastjei-2.4-all.jar",
+      "sha256": "d3529e6773b6ab9ce18a32e53418579c914020ca0a9883d3bccc161cee9f6cc0",
+      "optional": false,
+      "name": "FastJEI",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "flerovium-forge-1.20.1-1.2.19-all.jar",
+      "sha256": "d61acdac6509bae8e5a962876cb623d451fd625eb105a16e020d160de5635b25",
+      "optional": false,
+      "name": "Flerovium",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "floas-animation-ram-1.0.0-forge-1.20.1.jar",
+      "sha256": "1c57f15e6ac99b73b0d41a99c76bf6ec81201857186c6f7fe5cbcf9003e385d5",
+      "optional": false,
+      "name": "Floas Animation RAM",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "lightercitadel-1.0.jar",
+      "sha256": "352e2d173eadc3fa1cf72381d6351a66cc610619e94bce6222f27803c30e1a0f",
+      "optional": false,
+      "name": "LighterCitadel",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+      "sha256": "12f96ecb8e61e0b3d3f0ca5701f479904904501dd251aa7bb60205afdf6bc2ce",
+      "optional": false,
+      "name": "Packet Fixer",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "quick-pack-forge-1.5.2-1.20.1-all-srg.jar",
+      "sha256": "229532253ad4961bde1ce83648c7f0bde80e4fb99401e58000c439ad75fc3ac1",
+      "optional": false,
+      "name": "Quick Pack",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    },
+    {
+      "filename": "smoothmovement-1.20.1-3.3.jar",
+      "sha256": "786aa66c049beb3ef5d5c8302d6f372a6e17165253cca02d39b3f19ee2efe0ae",
+      "optional": false,
+      "name": "Smooth Movement",
+      "category": "FloasSMP",
+      "classification": "Incluído no modpack",
+      "reason": "A distribuição padrão mantém este mod ativado."
+    }
+  ]
+}

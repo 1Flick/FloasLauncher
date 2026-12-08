@@ -2,7 +2,7 @@
 const fs = require('node:fs/promises')
 const path = require('node:path')
 const {createHash, randomUUID} = require('node:crypto')
-const {publicationZip} = require('../app/lunar/pack-install.cjs')
+const {publicationZip, filePack} = require('../app/lunar/pack-install.cjs')
 const {validateManifest} = require('../app/lunar/pack-files.cjs')
 
 const maxFile = 512 * 1024 ** 2
@@ -44,7 +44,7 @@ async function preparePublication(input, version, dest) {
             files.sort((a,b)=>order(a.path,b.path))
             const included = new Set(files.map(f=>f.path))
             const configFiles = Array.from(declared || []).filter(p=>included.has(p)).sort(order)
-            const manifest = {format:2,id:'lunar-smp-t3',version,minecraft:'1.20.1',loader:'forge-47.4.28',
+            const manifest = {format:2,id:filePack.ID,version,minecraft:filePack.MC,loader:filePack.LOADER,
                 ...(configFiles.length?{configFiles}:{}),files}
             validateManifest(manifest,'https://pack.exemplo.com/canal.json')
             const text = JSON.stringify(manifest)+'\n'

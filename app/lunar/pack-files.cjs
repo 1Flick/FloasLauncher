@@ -11,26 +11,28 @@ const timed=(signal,ms)=>signal?AbortSignal.any([signal,AbortSignal.timeout(ms)]
 
 function validateManifest(raw,baseURL) {
     if(raw?.format!==2||raw.id!==P.ID||raw.minecraft!==P.MC||raw.loader!==P.LOADER)
-        fail('Índice incompatível com Lunar SMP T3, Minecraft 1.20.1 e Forge 47.4.28.')
+        fail('Índice incompatível com FloasSMP, Minecraft 1.20.1 e Forge 47.4.28.')
+    if (raw.manual?.length || raw.missing?.length) fail('Distribuição incompleta: há arquivos sem origem automática. A equipe precisa completar o canal.')
     if(typeof raw.version!=='string'||!raw.version.trim()||raw.version.length>100||/[\x00-\x1f\x7f]/.test(raw.version))
-        fail('Versão inválida no índice Lunar.')
-    if(!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>P.COUNT)fail('Quantidade de arquivos inválida no índice Lunar.')
+        fail('Versão inválida no índice do Floas.')
+    if(!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>P.COUNT)fail('Quantidade de arquivos inválida no índice do Floas.')
     const base=baseURL?H.remoteURL(String(baseURL)):undefined
     const declared=P.declaredConfigs(raw.configFiles), tree=new Map(),files=[]
     let total=0,jars=0
     for(const item of raw.files){
         const rel=item?.path
-        if(typeof rel!=='string'||!P.allowedFile(rel,declared))fail('Caminho não permitido no índice Lunar.')
+        if(typeof rel!=='string'||!P.allowedFile(rel,declared))fail('Caminho não permitido no índice do Floas.')
         const bits=P.segments(rel)
         for(let i=1;i<=bits.length;i++){
             const name=bits.slice(0,i).join('/'),key=P.fold(name),dir=i<bits.length,old=tree.get(key)
-            if(old && (old.name!==name || !old.dir || !dir))fail('Caminhos duplicados ou ambíguos no índice Lunar.')
+            if(old && (old.name!==name || !old.dir || !dir))fail('Caminhos duplicados ou ambíguos no índice do Floas.')
             tree.set(key,{name,dir})
         }
         const max=P.configFile(rel)?(/\.png$/i.test(rel)?16*MB:2*MB):P.MAX_FILE
         if(!Number.isSafeInteger(item.size)||item.size<0||item.size>max||(!item.size && !P.configFile(rel))||
-            (total+=item.size)>P.MAX_TOTAL)fail('Tamanho inválido ou limite de 8 GiB excedido no índice Lunar.')
-        if(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/i.test(item.sha256))fail('SHA-256 inválido no índice Lunar.')
+            (total+=item.size)>P.MAX_TOTAL)fail('Tamanho inválido ou limite de 8 GiB excedido no índice do Floas.')
+        if(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/i.test(item.sha256))fail('SHA-256 inválido no índice do Floas.')
+        if(P.requiresShippedHash(rel) && P.shippedHash(rel)!==item.sha256.toLowerCase())fail('Configuração fora da versão publicada do Floas: '+rel)
         if(P.auditedHash(rel) && P.auditedHash(rel)!==item.sha256.toLowerCase())fail('O índice não contém a versão auditada do layout FancyMenu.')
         const url=H.remoteURL(item.url,base).href
         files.push({path:rel,size:item.size,sha256:item.sha256.toLowerCase(),url})

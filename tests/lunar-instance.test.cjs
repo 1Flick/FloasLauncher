@@ -6,6 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 const { ensureLunarInstance, identifyLunarInstance, makeInstanceTools, readState:productionRead } = require('../app/lunar/instance.cjs')
 const {createHash}=require('node:crypto')
+const {policy:installedPolicy, exact:auditedBuild}=require('../app/lunar/client-choices.cjs')
 
 const client = 'MouseTweaks-forge-mc1.20.1-2.25.1.jar'
 const library = 'CreativeCore_FORGE_v2.12.42_mc1.20.1.jar'
@@ -16,17 +17,36 @@ const policy={format:1,mods:[
     {filename:library,sha256:digest,name:'CreativeCore',category:'Biblioteca',classification:'Obrigatório',optional:false,reason:'Biblioteca usada por outros mods do pack.'}
 ]}
 const {readState,toggleMod}=makeInstanceTools(policy)
+
+test('a política distribuída libera os treze mods escolhidos pela build e protege o BubbleChat', () => {
+    const optionalIds = [
+        'floasanimram', 'fastjei', 'arcane_anvil_fixer', 'quick_pack', 'lightercitadel', 'kerria',
+        'bons_and_furious', 'ixeris', 'badoptimizations', 'flerovium', 'smoothmovement', 'packetfixer',
+        'ultraoptimizer'
+    ]
+    for (const id of optionalIds) {
+        const matches = installedPolicy.mods.filter(row => row.modId === id)
+        assert.equal(matches.length, 1, id)
+        const [row] = matches
+        assert.equal(auditedBuild(row.filename, row.sha256)?.optional, true, id)
+        assert.equal(auditedBuild(row.filename, '0'.repeat(64)), null, id)
+    }
+    const bubble = installedPolicy.mods.filter(row => /^BubbleChat-/i.test(row.filename))
+    assert.equal(bubble.length, 1)
+    assert.equal(auditedBuild(bubble[0].filename, bubble[0].sha256)?.optional, false)
+})
+
 async function fixture(t) {
     const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'lunar-fixture-')))
     t.after(() => fs.rm(root, { recursive: true, force: true }))
     const mods = path.join(root, 'mods')
     await ensureLunarInstance(root)
-    const manifest=path.join(root,'lunar-instance.json')
+    const manifest=path.join(root,'floas-instance.json')
     const json=JSON.parse(await fs.readFile(manifest,'utf8'))
     json.name='Lunar T3 de teste';json.doNotExport='segredo-de-teste'
     const save = () => fs.writeFile(manifest,JSON.stringify(json))
     await save()
-    await fs.writeFile(path.join(root,'.lunar-smp-managed.json'),JSON.stringify({format:1,id:'lunar-smp-t3',files:[{path:'mods/'+client,sha256:digest}]}))
+    await fs.writeFile(path.join(root,'.floas-smp-managed.json'),JSON.stringify({format:1,id:'floas-smp',files:[{path:'mods/'+client,sha256:digest}]}))
     await fs.writeFile(path.join(mods, client), payload)
     await fs.writeFile(path.join(mods, library), 'obrigatório')
     return { root, mods, json, save, manifest }
@@ -40,7 +60,7 @@ test('inventário real do diretório, descrição amigável e privacidade do per
     const state = await readState(root)
     assert.deepEqual(state.instance, { name: 'Lunar T3 de teste', path: root, minecraft: '1.20.1', loader: 'Forge 47.4.28' })
     assert.equal(state.mods.length, 3)
-    assert.deepEqual(state.mods[0], { id: client, name: 'Mouse Tweaks', filename: client, enabled: true, optional: true, category: 'Interface',classification:'Cliente opcional',reason:policy.mods[0].reason,guard:'' })
+    assert.deepEqual(state.mods[0], { id: client, name: 'Mouse Tweaks', filename: client, enabled: true, optional: true, optionalBuild: true, clientOnly: false, category: 'Interface',classification:'Cliente opcional',reason:policy.mods[0].reason,guard:'' })
     assert.equal(state.mods.find(x=>x.id===library).reason,policy.mods[1].reason)
     assert.match(state.mods.find(x=>!x.enabled).reason,/fora do catálogo/i)
     assert.equal(state.mods.find(m => !m.enabled).name, 'Outra Lib')
@@ -72,7 +92,7 @@ test('operações simultâneas pela janela são serializadas', async t => {
 
 test('IDs não confiáveis, bibliotecas e booleanos inválidos não alteram arquivos', async t => {
     const { root, mods } = await fixture(t)
-    for (const [id, value] of [[library, false], ['../lunar-instance.json', false], [client, 'false']]) {
+    for (const [id, value] of [[library, false], ['../floas-instance.json', false], [client, 'false']]) {
         assert.ok((await toggleMod(root, id, value)).error)
     }
     assert.deepEqual((await fs.readdir(mods)).sort(), [client, library].sort())
@@ -95,7 +115,7 @@ test('hash de build obrigatório, pasta sem marcador de instalação e jogo inco
     await fs.writeFile(path.join(mods,client),'arquivo modificado fora do launcher')
     assert.equal((await readState(root)).mods.find(m=>m.id===client).optional,false)
     await fs.writeFile(path.join(mods,client),payload)
-    await fs.unlink(path.join(root,'.lunar-smp-managed.json'))
+    await fs.unlink(path.join(root,'.floas-smp-managed.json'))
     assert.equal((await readState(root)).mods.find(m=>m.id===client).optional,false)
     json.minecraft='1.19.4';await save()
     assert.equal((await readState(root)).instance,null)
@@ -107,7 +127,7 @@ test('provisiona o perfil nativo de forma idempotente e nunca adota uma pasta al
     const instance=await ensureLunarInstance(root)
     assert.deepEqual(await identifyLunarInstance(root),instance)
     assert.deepEqual(await ensureLunarInstance(root),instance)
-    assert.deepEqual((await fs.readdir(root)).sort(),['config','lunar-instance.json','mods'])
+    assert.deepEqual((await fs.readdir(root)).sort(),['config','floas-instance.json','mods','resourcepacks'])
     assert.deepEqual((await readState(root)).mods,[])
     const other=path.join(dir,'pessoal');await fs.mkdir(other);await fs.writeFile(path.join(other,'meu.txt'),'preservar')
     await assert.rejects(ensureLunarInstance(other),/já contém/)
@@ -126,8 +146,8 @@ test('junction/link para uma pasta de mods fora do perfil é rejeitado', async t
 })
 
 test('perfil em uso ou lock externo: recusa o toggle e mantém o lock, recibo e bytes',async t=>{
-    const {root,mods}=await fixture(t),p=path.join(mods,client),lock=path.join(root,'.lunar-smp-update')
-    const receipt=await fs.readFile(path.join(root,'.lunar-smp-managed.json'))
+    const {root,mods}=await fixture(t),p=path.join(mods,client),lock=path.join(root,'.floas-smp-update')
+    const receipt=await fs.readFile(path.join(root,'.floas-smp-managed.json'))
     for(const isBusy of [()=>true,(()=>{let n=0;return ()=>++n===2})()]){
         assert.match((await toggleMod(root,client,false,isBusy)).error,/jogo|uso/i)
         assert.deepEqual(await fs.readFile(p),payload)
@@ -137,13 +157,13 @@ test('perfil em uso ou lock externo: recusa o toggle e mantém o lock, recibo e 
     assert.equal((await readState(root)).mods.find(v=>v.id===client).optional,false)
     assert.match((await toggleMod(root,client,false)).error,/atualização/i)
     assert.equal(await fs.readFile(path.join(lock,'journal.json'),'utf8'),'fixture do instalador')
-    assert.deepEqual(await fs.readFile(p),payload);assert.deepEqual(await fs.readFile(path.join(root,'.lunar-smp-managed.json')),receipt)
+    assert.deepEqual(await fs.readFile(p),payload);assert.deepEqual(await fs.readFile(path.join(root,'.floas-smp-managed.json')),receipt)
 })
 
 test('família com outra versão, ledger ambíguo, hard link ou política malformada nunca habilita troca',async t=>{
     const {root,mods}=await fixture(t),p=path.join(mods,client),v=path.join(mods,'MouseTweaks-forge-1.20.1-2.25.2.jar')
     await fs.writeFile(v,'outra versão');assert.match((await toggleMod(root,client,false)).error,/conflit/i);await fs.unlink(v)
-    const receipt=path.join(root,'.lunar-smp-managed.json'),orig=await fs.readFile(receipt),j=JSON.parse(orig);j.files.push({...j.files[0]})
+    const receipt=path.join(root,'.floas-smp-managed.json'),orig=await fs.readFile(receipt),j=JSON.parse(orig);j.files.push({...j.files[0]})
     await fs.writeFile(receipt,JSON.stringify(j));assert.match((await toggleMod(root,client,false)).error,/recibo/i);await fs.writeFile(receipt,orig)
     const alias=path.join(root,'alias-bytes');await fs.link(p,alias)
     assert.equal((await readState(root)).mods.find(m=>m.id===client).optional,false)
@@ -164,7 +184,7 @@ test('preferência .jar.disabled sobrevive ao sync por arquivo e à validação 
     const {installFiles,verifyInstalled}=require('../app/lunar/pack-files.cjs')
     const {root,mods}=await fixture(t)
     assert.equal((await toggleMod(root,client,false)).error,undefined)
-    const manifest={format:2,id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28',version:'fixture-1',configFiles:[],
+    const manifest={format:2,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28',version:'fixture-1',configFiles:[],
         files:[{path:'mods/'+client,size:payload.length,sha256:digest,url:'https://fixture.example.org/build.bin'}]}
     let requests=0
     const result=await installFiles(manifest,root,{fetchImpl:async()=>{requests++;throw Error('Transferência inesperada')}})

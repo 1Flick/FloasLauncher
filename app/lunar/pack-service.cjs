@@ -58,7 +58,7 @@ function publicChannelFetch(fetcher,source) {
 }
 
 function createPackService({ dataDir, defaultSource = '', getProfile, ensureProfile, onChange = () => {},
-    fetchImpl, checkRunning = javaBusy, sync = syncRemote, probe, files, verify, inspect = inspectPack, install = installPack, managed = isManagedProfile }) {
+    fetchImpl, checkRunning = javaBusy, sync = syncRemote, probe, files, verify, inspect = inspectPack, install = installPack, managed = isManagedProfile, activateTextures = require("./floas-textures.cjs").activate }) {
     const stateFile = path.join(dataDir,'pack-channel.json'), cacheDir = path.join(dataDir,'downloads')
     // Lazy resolution also allows offline/manual ZIP installations independent of the channel transport.
     const catalog = probe || (args => require('./pack-files.cjs').probeIndex(args))
@@ -144,7 +144,7 @@ function createPackService({ dataDir, defaultSource = '', getProfile, ensureProf
     }
     async function resolveProfile(forPlay) {
         const profile=forPlay && ensureProfile ? await ensureProfile() : getProfile()
-        if(!profile)throw Error('Não foi possível preparar a pasta do Lunar SMP. Escolha uma instância válida nas configurações.')
+        if(!profile)throw Error('Não foi possível preparar a pasta do FloasSMP. Escolha uma instância válida nas configurações.')
         return profile
     }
     async function guard(signal,forPlay) {
@@ -162,7 +162,7 @@ function createPackService({ dataDir, defaultSource = '', getProfile, ensureProf
             outcome=await installFiles(prepared.manifest,profile,{fetchImpl,signal,onProgress})
         }else{
             const meta=prepared.meta||await inspect(prepared.filePath)
-            if(meta.type!=='lunar')throw Error('Esta distribuição exige um ZIP completo do Lunar SMP.')
+            if(meta.type!=='lunar')throw Error('Esta distribuição exige um ZIP completo do FloasSMP.')
             const same=installedHere(profile,record.sha256)
             if(!same || !await verifyLocal(profile,{signal})){
                 await guard(signal,forPlay)
@@ -174,7 +174,9 @@ function createPackService({ dataDir, defaultSource = '', getProfile, ensureProf
         if(outcome && outcome.type!=='lunar')throw Error('Formato do pacote alterado. Verifique novamente.')
         if(!(hasPrevious=await managed(profile)))throw Error('A instalação do modpack não pôde ser confirmada.')
         const skipped=outcome?.skipped??(installedHere(profile,record.sha256)?disk.applied?.skipped:0)??0
-        await save({...disk,...(local?{}:{record}),applied:{profile,sha256:record.sha256,version:record.version||null,origin:local?'local':'channel',skipped}})
+        const textureSources=prepared.kind==='files'?(prepared.manifest?.files??[]).map(f=>f.path):[...(await require('./pack-install.cjs').filePack.ledger(profile)).files.keys()]
+        const textureDefaults=await activateTextures(profile,textureSources,disk.applied?.profile===profile?disk.applied.textureDefaults:[])
+        await save({...disk,...(local?{}:{record}),applied:{profile,textureDefaults,sha256:record.sha256,version:record.version||null,origin:local?'local':'channel',skipped}})
         signal.throwIfAborted()
         const suffix=skipped?' '+skipped+' itens opcionais de configuração ou recursos não foram importados.':''
         return emit('current',(outcome?'Modpack verificado e instalado.':'Modpack verificado.')+suffix,{version:record.version||null})

@@ -59,7 +59,7 @@ test('Jogar com nickname consulta o índice sempre, aplica atualização, não e
     const root=await temp(t),profile=path.join(root,'perfil'),dataDir=path.join(root,'metadados')
     const channel='https://mods.example.org/lunar/canal.json',asset='https://mods.example.org/lunar/files/fixture.bin'
     let bytes=Buffer.from('lunar QA fixture'),release='1.0.0',unreachable=false
-    const manifest=()=>({format:2,id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28',version:release,files:[
+    const manifest=()=>({format:2,id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28',version:release,files:[
         {path:'mods/Fixture.jar',url:asset,sha256:createHash('sha256').update(bytes).digest('hex'),size:bytes.length}]})
     const requested=[],who=localSession()
     const svc=createPackService({getProfile:()=>profile,ensureProfile:async()=>(await ensureLunarInstance(profile)).path,

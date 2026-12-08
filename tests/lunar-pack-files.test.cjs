@@ -8,8 +8,8 @@ const {createHash}=require('node:crypto')
 const {probeIndex,validateManifest,installFiles,verifyInstalled}=require('../app/lunar/pack-files.cjs')
 const {syncRemote}=require('../app/lunar/pack-remote.cjs')
 const base='https://files.example.org/t3/latest.json'
-const meta={id:'lunar-smp-t3',minecraft:'1.20.1',loader:'forge-47.4.28'}
-const marker='.lunar-smp-managed.json',lock='.lunar-smp-update'
+const meta={id:'floas-smp',minecraft:'1.20.1',loader:'forge-47.4.28'}
+const marker='.floas-smp-managed.json',lock='.floas-smp-update'
 const jar='mods/AppleSkin-1.0.jar',extra='mods/Example-2.jar',cfg='config/appleskin-client.toml'
 const sum=s=>createHash('sha256').update(s).digest('hex')
 const wait=async()=>{throw Error('Não deveria transferir um arquivo')}
@@ -29,7 +29,7 @@ async function fixture(t){
     const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'lunar-v2-pkg-')))
     t.after(()=>fs.rm(root,{recursive:true,force:true}))
     const at=p=>path.join(root,p),write=async(p,s)=>{await fs.mkdir(path.dirname(at(p)),{recursive:true});await fs.writeFile(at(p),s)}
-    await write('lunar-instance.json',JSON.stringify({format:1,...meta}))
+    await write('floas-instance.json',JSON.stringify({format:1,...meta}))
     return {root,at,write,read:p=>fs.readFile(at(p),'utf8'),missing:p=>assert.rejects(fs.lstat(at(p)),{code:'ENOENT'})}
 }
 test('sondagem: ZIP sem tráfego, rotas opacas só HEAD até confirmação de JSON; v1 sem download de ZIP',async()=>{
@@ -56,7 +56,7 @@ test('índice v2 redirecionado: uma leitura só de metadados; URLs relativas, ha
     p.raw.files.reverse();p.raw.files[0].url='https://mirror.example.org/changed-url'
     let checked=await syncRemote({source:base,fetchImpl,cacheDir:root,previous:r.record})
     assert.equal(checked.changed,false);assert.equal(checked.kind,'files')
-    assert.deepEqual(await fs.readdir(root),['lunar-instance.json'])
+    assert.deepEqual(await fs.readdir(root),['floas-instance.json'])
     p.raw.files[0].sha256='e'.repeat(64)
     await assert.rejects(probeIndex({source:base,fetchImpl,previous:r.record}),/nova versão/)
     p.raw.version='0.9'
@@ -117,24 +117,30 @@ test('não sobrescreve arquivos fora do registro; adota somente JAR byte-idênti
     assert.equal(got.downloadedBytes,0);assert.deepEqual(JSON.parse(await f.read(marker)).files.map(f=>f.path),[jar])
     assert.equal(await f.read(cfg),'jogador')
 })
-test('layout FancyMenu: hash fixo já no índice, conflito pessoal sem sobrescrita, recuperação só com bytes auditados',async t=>{
-    const f=await fixture(t),rel='config/fancymenu/customization/title_screen_layout.txt'
-    const digest='536ac4b90c7f9dfbbd6e79673660af619e58a2e2a7a2031b320ce65de31573fe'
+test('layouts desconhecidos são rejeitados; assets protegidos exigem o hash publicado e conservam cópias pessoais',async t=>{
+    const f=await fixture(t)
+    const legacy='config/fancymenu/customization/title_screen_layout.txt'
+    assert.throws(()=>validateManifest(pack({[jar]:'aa',[legacy]:'antigo'}).raw,base),/não permitido/)
+    const rel='config/Obscuria/Data/aquamirae_cover.png'
+    const digest=require('../app/lunar/floas-config-hashes.json')[rel]
+    assert.match(digest,/^[0-9a-f]{64}$/)
     const p=pack({[jar]:'aa'});await installFiles(p.raw,f.root,{fetchImpl:p.fetchImpl})
     const q=pack({[jar]:'aa',[rel]:'conteudo simulado'},'2')
-    assert.throws(()=>validateManifest(q.raw,base),/auditada/)
-    const layout=q.raw.files.find(e=>e.path===rel);layout.sha256=digest
-    await f.write(rel,'layout local')
+    assert.throws(()=>validateManifest(q.raw,base),/fora da versão publicada/)
+    const asset=q.raw.files.find(e=>e.path===rel);asset.sha256=digest
+    await f.write(rel,'capa local')
     await assert.rejects(installFiles(q.raw,f.root,{fetchImpl:wait}),/nunca gerenciado/)
-    assert.equal(await f.read(rel),'layout local')
-    // Seed ONLY the historical ledger in this disposable fixture; the real audited resource is not redistributed.
+    assert.equal(await f.read(rel),'capa local')
+    // Record the original digest in the disposable fixture; keep the actual asset out of the test.
     const previous=JSON.parse(await f.read(marker));previous.files.push({path:rel,sha256:digest})
     await f.write(marker,JSON.stringify(previous));assert.equal(await verifyInstalled(f.root),false)
     await assert.rejects(installFiles(q.raw,f.root,{fetchImpl:q.fetchImpl}),/SHA-256/)
-    assert.deepEqual(q.calls,[layout.url]);assert.deepEqual(JSON.parse(await f.read(marker)),previous)
+    assert.deepEqual(q.calls,[asset.url]);assert.deepEqual(JSON.parse(await f.read(marker)),previous)
     assert.equal(await verifyInstalled(f.root),false)
     const clean=await installFiles(p.raw,f.root,{fetchImpl:wait})
-    assert.equal(clean.removed,1);await f.missing(rel);assert.equal(await verifyInstalled(f.root),true)
+    assert.equal(clean.removed,0);assert.equal(await f.read(rel),'capa local')
+    assert.deepEqual(JSON.parse(await f.read(marker)).files.map(e=>e.path),[jar])
+    assert.equal(await verifyInstalled(f.root),true)
 })
 test('transferências incorretas/privadas e cancelamento não publicam mudanças; rollback mesmo após primeiro commit físico',async t=>{
     const f=await fixture(t),p=pack({[jar]:'old',[extra]:'AAA'})

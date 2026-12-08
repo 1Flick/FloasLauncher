@@ -1,4 +1,4 @@
-name: Lunar SMP Â· Windows
+name: FloasSMP Launcher · Windows
 on: [push, workflow_dispatch]
 permissions:
   contents: read
@@ -13,11 +13,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Obter o mod opcional usado no teste da interface
+        shell: pwsh
+        run: |
+          $hash = '1c57f15e6ac99b73b0d41a99c76bf6ec81201857186c6f7fe5cbcf9003e385d5'
+          $jar = Join-Path $env:RUNNER_TEMP "floas-ui-$hash.jar"
+          Invoke-WebRequest -Uri "https://floas-smp.squareweb.app/modpack/blobs/$hash.bin" -OutFile $jar -UserAgent 'FloasSMP-Launcher'
+          if ((Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash -ne $hash) { throw 'SHA-256 do mod de teste divergente.' }
+          "FLOAS_E2E_OPTIONAL_JAR=$jar" >> $env:GITHUB_ENV
       - run: npm run test:ui
       - run: npm run dist:win
+      - name: Testar o aplicativo empacotado
+        run: node tools/smoke.cjs --pacote
       - uses: actions/upload-artifact@v4
         with:
-          name: Lunar-SMP-Windows
-          path: |
-            dist/*-Windows.exe
-            dist/lunar-channel.json
+          name: FloasSMP-Launcher-Windows
+          path: dist/FloasSMP-Launcher-*-Windows.exe
+          if-no-files-found: error

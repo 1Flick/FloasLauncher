@@ -72,7 +72,7 @@ async function get(url, headers, fetcher, signal, method='GET') {
         signal.throwIfAborted()
         const res = await fetcher(current.href, {
             method, redirect: 'manual', credentials: 'omit', referrerPolicy: 'no-referrer', signal,
-            headers: { 'user-agent': 'LunarSMP-Launcher', accept: 'application/zip, application/json, application/octet-stream',
+            headers: { 'user-agent': 'FloasSMP-Launcher', accept: 'application/zip, application/json, application/octet-stream',
                 'accept-encoding': 'identity', ...headers }
         })
         if (![301,302,303,307,308].includes(res.status)) return { res, current }

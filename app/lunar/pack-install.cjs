@@ -9,17 +9,21 @@ const {pipeline} = require('node:stream/promises')
 const yauzl = require('yauzl')
 const {identifyLunarInstance} = require('./instance.cjs')
 
-const ID = 'lunar-smp-t3', MC = '1.20.1', LOADER = 'forge-47.4.28'
-const MARK = '.lunar-smp-managed.json', LOCK = '.lunar-smp-update'
+const ID = 'floas-smp', MC = '1.20.1', LOADER = 'forge-47.4.28'
+const MARK = '.floas-smp-managed.json', LOCK = '.floas-smp-update'
 const MB = 1024 ** 2, MAX_TOTAL = 8 * 1024 * MB, MAX_FILE = 512 * MB, COUNT = 16000
 const roots = new Set(['mods','config','defaultconfigs','resourcepacks','shaderpacks','datapacks'])
 const configs = new Set(['ambientsounds-client.json','appleskin-client.toml','betterfpsdist.json',
     'cull-less-leaves.json','dynamic_fps.json','embeddium-options.json','entityculling.json',
     'mousetweaks.cfg','oculus.properties','sodium-extra-options.json','sodiumextras-client.toml'])
-// T3 title layout: empty executable lists, inactive browser/GLSL, local PNGs only.
-// A new FancyMenu layout is not an ordinary config; audit it before admitting another digest.
-const layouts = new Map([['config/fancymenu/customization/title_screen_layout.txt',
-    '536ac4b90c7f9dfbbd6e79673660af619e58a2e2a7a2031b320ce65de31573fe']])
+const shippedConfig=require('./floas-config-hashes.json')
+const shippedHash=rel=>Object.hasOwn(shippedConfig,rel)?shippedConfig[rel]:null
+// Ordinary audited text settings remain updateable; nonstandard assets need a new reviewed digest.
+function requiresShippedHash(rel){
+    if(!shippedHash(rel))return false
+    try {declaredConfigs([rel]);return false}catch{return true}
+}
+const layouts=new Map()
 const fail = s => { throw new Error(s) }
 const fold = s => s.normalize('NFC').toLowerCase()
 const sha = b => createHash('sha256').update(b).digest('hex')
@@ -52,6 +56,8 @@ function declaredConfigs(value) {
     return out
 }
 function validateConfigContent(buffer, rel) {
+    if (shippedHash(rel) && sha(buffer)===shippedHash(rel)) return
+    if (requiresShippedHash(rel)) fail('O conteúdo não corresponde à configuração publicada pelo Floas: '+rel)
     if (layouts.has(rel)) {
         if (sha(buffer) !== layouts.get(rel)) fail('Layout FancyMenu não corresponde à versão auditada da temporada.')
         return
@@ -67,9 +73,10 @@ function validateConfigContent(buffer, rel) {
 }
 function allowedFile(rel, declared) {
     const [root, file] = segments(rel)
-    if (layouts.has(rel)) return true
+    if (layouts.has(rel) || shippedHash(rel)) return true
     const direct = rel.split('/').length === 2
     if (root === 'mods') return direct && /\.jar$/i.test(file)
+    if (root === 'resourcepacks' && !direct) return /^resourcepacks\/[^/]+\/(?:pack\.(?:mcmeta|png)|assets\/.+\.(?:png|mcmeta|json|ogg|ttf|otf|properties|txt|lang|vsh|fsh|glsl|bin|jem|jpm|bbmodel))$/i.test(rel)
     if (['datapacks','resourcepacks','shaderpacks'].includes(root)) return direct && /\.zip$/i.test(file)
     if (root === 'config' || root === 'defaultconfigs') {
         if (declared?.has(rel)) return true
@@ -126,7 +133,7 @@ async function withZip(zipPath, fn) {
             }
             if (dir) dirs.push(rel); else entries.push(e)
         }
-        const lunar = all.get('lunar-pack.json')
+        const lunar = all.get('floas-pack.json')
         if (!lunar) {
             // This layout has no version metadata: it is a manual T3 pack, not an
             // arbitrary profile backup. The compatible destination is still checked.
@@ -158,11 +165,11 @@ async function withZip(zipPath, fn) {
             if (!data.some(e=>e.fileName.startsWith('mods/'))) fail('O ZIP sem manifesto precisa conter pelo menos um mods/*.jar.')
             return await fn(zip,{type:'lunar',layout:'folders',minecraft:MC,loader:LOADER,files:data.length,skipped},data,declared)
         }
-        if (lunar.fileName !== 'lunar-pack.json') fail('Nome do manifesto Lunar inválido.')
+        if (lunar.fileName !== 'floas-pack.json') fail('Nome do manifesto Floas inválido.')
         const buf = await downloadEntry(zip,lunar,null,2*MB)
         let j
         try { j = JSON.parse(buf.toString('utf8').replace(/^\uFEFF/,'')) } catch { fail('Manifesto do ZIP não é JSON válido.') }
-        if (j?.format !== 1 || j.id !== ID || j.minecraft !== MC || j.loader !== LOADER) fail('O pacote não corresponde ao Lunar SMP T3 / Forge 47.4.28.')
+        if (j?.format !== 1 || j.id !== ID || j.minecraft !== MC || j.loader !== LOADER) fail('O pacote não corresponde ao FloasSMP / Forge 47.4.28.')
         const declared = declaredConfigs(j.configFiles)
         const declaredDirs = new Set()
         for (const rel of declared) {
@@ -289,7 +296,7 @@ async function installPack(zipPath,selected,onProgress = () => {}) {
 
 // A single journal, lock, conflict policy and commit/undo path for both source formats.
 // The file index supplies checksums up front; fetch only planned writes, before committing.
-async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,signal) {
+async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,signal,clientPolicy=require('./client-choices.cjs')) {
         const root = await rootFor(selected), lock = path.join(root,LOCK), before = await ledger(root)
         try { await fs.mkdir(lock) } catch (e) {
             if (e.code === 'EEXIST') fail('Instalação em andamento ou interrompida. Feche o jogo e verifique '+lock+'; preserve os backups e consulte journal.json antes de tentar novamente.')
@@ -303,7 +310,7 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
             if (fresh.hash !== before.hash) fail('O perfil mudou. Tente novamente.')
             await fs.mkdir(stage); await fs.mkdir(backup)
             signal?.throwIfAborted()
-            const incoming = await prepare(stage)
+            const incoming = await prepare(stage), disabledChoices=await clientPolicy.read(root)
             const mods = path.join(root,'mods'), local = (await checked(mods,'dir')) ? await fs.readdir(mods) : []
             const byFamily = new Map()
             for (const f of local.filter(n=>/\.jar(?:\.disabled)?$/i.test(n))) {
@@ -347,13 +354,24 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
                 }
                 let actual = now.rel
                 if (rel.startsWith('mods/') && !now.hash) {
-                    const peers = (byFamily.get(family(rel)) || []).filter(x => x.canonical !== rel)
+                    // Distinct projects can have the same filename prefix (main mod and shader addon).
+                    // Only ignore peers present together with verified builds in BOTH the release and receipt.
+                    const peers = (byFamily.get(family(rel)) || []).filter(x => {
+                        if(x.canonical===rel)return false
+                        const p=incoming.get(x.canonical)
+                        return !(p && p.hash===before.files.get(x.canonical) && clientPolicy.canCoexist?.(rel.slice(5),add.hash,x.canonical.slice(5),p.hash))
+                    })
                     if (peers.some(x=>!before.files.has(x.canonical) || incoming.has(x.canonical))) fail('Conflito com outra versão local do mod: '+rel)
                     if (peers.some(x=>x.off)) actual = rel+'.disabled'
                 }
+                if(rel.startsWith('mods/') && disabledChoices.size){
+                    actual=clientPolicy.desired(disabledChoices,rel.slice(5),add.hash,actual.endsWith('.disabled'),family)?rel+'.disabled':rel
+                }
+                const reposition=!!now.hash && now.rel!==actual
+                if(reposition)plans.push({rel:now.rel,expected:now.hash,add:null})
                 next.push({path:rel,sha256:add.hash})
-                if (now.hash === add.hash) { result.preserved++; continue }
-                plans.push({rel:actual,expected:now.hash,add})
+                if (!reposition && now.hash === add.hash) { result.preserved++; continue }
+                plans.push({rel:actual,expected:reposition?null:now.hash,add})
                 if (now.hash) result.updated++; else result.installed++
             }
             if(stageWrites) Object.assign(result,await stageWrites(stage,plans.filter(p=>p.add).map(p=>p.add)),{layout:'files'})
@@ -413,5 +431,5 @@ async function applyPack(selected,onProgress,info,declared,prepare,stageWrites,s
         }
 }
 module.exports = {inspectPack,installPack,isManagedProfile,publicationZip:{withZip,downloadEntry,validateConfigContent},
-    filePack:{ID,MC,LOADER,MAX_TOTAL,MAX_FILE,COUNT,fold,segments,declaredConfigs,allowedFile,validateConfigContent,configFile,editableConfig,auditedHash,applyPack,
+    filePack:{ID,MC,LOADER,MAX_TOTAL,MAX_FILE,COUNT,fold,shippedHash,requiresShippedHash,segments,declaredConfigs,allowedFile,validateConfigContent,configFile,editableConfig,auditedHash,applyPack,
         rootFor,ledger,LOCK,exists,current,target}}
