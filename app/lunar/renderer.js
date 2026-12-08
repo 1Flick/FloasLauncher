@@ -415,6 +415,7 @@ const rememberMe = $('remember-me')
 // Preserve Minecraft sessions across launcher binary updates when Windows secure storage is available.
 // The user can still uncheck this before logging in.
 rememberMe.checked = true
+let rememberDefaultApplied=false
 function rememberRequested() {
     return account.rememberAvailable === true && rememberMe.checked
 }
@@ -426,7 +427,8 @@ function drawRememberChoice() {
     if(control.parentNode!== $(slot)) $(slot).append(control)
     control.hidden=!accountReady || account.status==='waiting'
     rememberMe.disabled=!accountReady || account.rememberAvailable!==true || authLock
-    if(account.rememberAvailable!==true) rememberMe.checked=false
+    if(accountReady&&!rememberDefaultApplied){rememberMe.checked=account.rememberAvailable===true;rememberDefaultApplied=true}
+    if(accountReady&&account.rememberAvailable!==true) rememberMe.checked=false
     $('remember-help').hidden=!accountReady || account.rememberAvailable!==false
 }
 
