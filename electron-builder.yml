@@ -1,0 +1,20 @@
+appId: br.lunarsmp.launcher
+productName: Lunar SMP
+artifactName: 'Lunar-SMP-${version}-Windows.${ext}'
+asar: true
+publish: null
+files:
+  - index.js
+  - app/lunar/**/*
+  - LICENSE
+  - '!app/lunar/**/*.test.cjs'
+directories:
+  buildResources: build
+  output: dist
+win:
+  icon: build/icon.png
+  target:
+    - target: portable
+      arch: [x64]
+portable:
+  requestExecutionLevel: user

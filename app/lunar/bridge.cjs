@@ -1,0 +1,56 @@
+'use strict'
+const { contextBridge, ipcRenderer } = require('electron')
+contextBridge.exposeInMainWorld('lunar', {
+    accountState: () => ipcRenderer.invoke('lunar:account'),
+    accountSignIn: (remember=false) => ipcRenderer.invoke('lunar:sign-in',remember===true),
+    accountSignOut: () => ipcRenderer.invoke('lunar:sign-out'),
+    saveRuntime: values => ipcRenderer.invoke('lunar:save-runtime',values),
+    chooseJava: reset => ipcRenderer.invoke('lunar:choose-java',reset===true),
+    selectJavaRuntime: provider => ipcRenderer.invoke('lunar:select-java-runtime',provider),
+    onJavaDownload: fn => {
+        if(typeof fn!=='function')return ()=>{}
+        const listener=(_e,status)=>fn(status)
+        ipcRenderer.on('lunar:java-download',listener)
+        return ()=>ipcRenderer.removeListener('lunar:java-download',listener)
+    },
+    gameStatus: () => ipcRenderer.invoke('lunar:game-status'),
+    onGameStatus: fn => {
+        if(typeof fn!=='function')return ()=>{}
+        const listener=(_e,status)=>fn(status)
+        ipcRenderer.on('lunar:game-status',listener)
+        return ()=>ipcRenderer.removeListener('lunar:game-status',listener)
+    },
+    localProfile: (action,payload={}) => ipcRenderer.invoke('lunar:local-profile', action,payload),
+    onAccount: fn => {
+        if(typeof fn !== 'function') return () => {}
+        const listener = (_event, value) => fn(value)
+        ipcRenderer.on('lunar:account-changed',listener)
+        return () => ipcRenderer.removeListener('lunar:account-changed', listener)
+    },
+    gameSettings: () => ipcRenderer.invoke('lunar:game-options'),
+    saveGameSettings: values => ipcRenderer.invoke('lunar:save-game-options',values),
+    openFolder: kind => ipcRenderer.invoke('lunar:folder',kind),
+    runtimeInfo: () => ipcRenderer.invoke('lunar:runtime'),
+    copyDiagnostics: () => ipcRenderer.invoke('lunar:diagnostics'),
+    onProfileFound: fn => {
+        if (typeof fn !== 'function') return () => {}
+        const listener = () => fn()
+        ipcRenderer.on('lunar:profile-found', listener)
+        return () => ipcRenderer.removeListener('lunar:profile-found', listener)
+    },
+    getPack: () => ipcRenderer.invoke('lunar:pack'),
+    cancelPack: () => ipcRenderer.invoke('lunar:cancel'),
+    installPack: () => ipcRenderer.invoke('lunar:install'),
+    onPack: fn => {
+        if (typeof fn !== 'function') return () => {}
+        const listener = (_event, status) => fn(status)
+        ipcRenderer.on('lunar:pack-status', listener)
+        return () => ipcRenderer.removeListener('lunar:pack-status', listener)
+    },
+    getState: () => ipcRenderer.invoke('lunar:state'),
+    chooseInstance: () => ipcRenderer.invoke('lunar:choose'),
+    toggleMod: (id, enabled) => ipcRenderer.invoke('lunar:toggle', id, enabled),
+    play: () => ipcRenderer.invoke('lunar:play'),
+    playInstalled: () => ipcRenderer.invoke('lunar:play','installed'),
+    windowAction: action => ipcRenderer.invoke('lunar:window', action)
+})

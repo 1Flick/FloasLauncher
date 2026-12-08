@@ -1,0 +1,28 @@
+# Custom Language File for Launcher Customizer
+
+[ejs.app]
+title = "The Awakening SMP"
+
+[ejs.landing]z
+mediaGitHubURL = "https://theawakening.com.br"
+mediaTwitterURL = "https://x.com/TAKSMP"
+mediaInstagramURL = "https://www.tiktok.com/@taksmp"
+mediaYouTubeURL = "https://www.youtube.com/@TAKSMP"
+mediaDiscordURL = "https://discord.gg/Smku2mhb43"
+
+[ejs.settings]
+sourceGithubLink = "https://github.com/DeltaFlick12/TheAwakeningLauncher"
+supportLink = "https://github.com/DeltaFlick12/TheAwakeningLauncher/issues"
+selectLanguage = "Select a Language"
+changeLanguageTitle = "Change the launcher language"
+changeLanguageDesc = "You can change the language in the list below. This text will not change if you change the language so you can find your wayback here to change it back"
+
+[ejs.welcome]
+welcomeHeader = "WELCOME TO THE AWAKENING SMP"
+welcomeDescription = """
+"Você está pronto para aceitar este mundo
+       que agora clama por você?"
+"""
+
+[ejs.overlay]
+changedLanguageHeader = "You changed the previous language"
