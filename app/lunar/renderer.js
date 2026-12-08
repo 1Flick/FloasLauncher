@@ -332,7 +332,7 @@ const menuToggle=$('menu-toggle'),menuPanel=$('launcher-menu'),menuBackdrop=$('l
 menuPanel.hidden=false
 menuPanel.inert=true
 menuPanel.setAttribute('aria-hidden','true')
-function setLauncherMenu(open){
+function setLauncherMenu(open,restoreFocus=false){
     menuPanel.classList.toggle('is-open',open)
     menuPanel.inert=!open
     menuPanel.setAttribute('aria-hidden',String(!open))
@@ -340,13 +340,21 @@ function setLauncherMenu(open){
     menuToggle.setAttribute('aria-expanded',String(open))
     menuToggle.setAttribute('aria-label',open?'Fechar menu do launcher':'Abrir menu do launcher')
     menuToggle.title=open?'Fechar menu':'Abrir menu'
+    if(open) menuPanel.querySelector('.game-option')?.focus({preventScroll:true})
+    else if(restoreFocus) menuToggle.focus({preventScroll:true})
 }
-menuToggle.addEventListener('click',()=>setLauncherMenu(!menuPanel.classList.contains('is-open')))
-menuBackdrop.addEventListener('click',()=>setLauncherMenu(false))
+menuToggle.addEventListener('click',()=>setLauncherMenu(!menuPanel.classList.contains('is-open'),true))
+menuBackdrop.addEventListener('click',()=>setLauncherMenu(false,true))
 document.addEventListener('pointerdown',event=>{
-    if(menuPanel.classList.contains('is-open')&&!event.target.closest('.launcher-menu-anchor'))setLauncherMenu(false)
+    if(menuPanel.classList.contains('is-open')&&!event.target.closest('.launcher-menu-anchor')&&!event.target.closest('#launcher-menu-backdrop'))setLauncherMenu(false)
 })
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuPanel.classList.contains('is-open'))setLauncherMenu(false)})
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menuPanel.classList.contains('is-open')){
+        event.preventDefault()
+        event.stopPropagation()
+        setLauncherMenu(false,true)
+    }
+})
 menuPanel.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>setLauncherMenu(false)))
 $('nav-forum').addEventListener('click',async()=>{try{await api?.openForum?.()}catch(e){showNotice('Não foi possível abrir o fórum.',true)}})
 $('nav-friends').addEventListener('click',async()=>{try{await api?.openCommunity?.('friends')}catch(e){showNotice('Não foi possível abrir seus amigos.',true)}})
