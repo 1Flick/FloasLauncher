@@ -1,7 +1,5 @@
 
 /* Friends and chat live inside the launcher, never in an Electron popup. */
-.social-friends-shortcut{position:absolute;z-index:17;right:17px;bottom:110px;width:43px;height:43px;display:grid;place-items:center;background:#27203ce8;border:1px solid #9a83c8;border-radius:11px;box-shadow:0 5px 22px #050312a0;color:#f5ebff}
-.social-friends-shortcut:hover{background:#493761}.social-friends-shortcut .ico{width:22px;height:22px}
 .social-rail{position:absolute;z-index:27;right:0;top:34px;bottom:0;width:min(285px,36vw);background:linear-gradient(160deg,#211b35fa,#131325fc);border-left:1px solid #9885bb;box-shadow:-10px 0 45px #0009;display:flex;flex-direction:column;padding:16px 12px;gap:12px}
 .social-rail[hidden],.social-chat[hidden]{display:none!important}
 .social-rail-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #84729e55;padding:5px 5px 13px}
