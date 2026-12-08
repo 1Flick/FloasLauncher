@@ -115,4 +115,43 @@ async function runtimeInfo(profile,version) {
     }catch{}
     return info
 }
-module.exports={gameSettings,saveGameSettings,openFolder,runtimeInfo}
+
+// Apply only graphics-related vanilla keys. Never replace the player's keybinds,
+// controls, resource packs, language, audio or mod settings.
+async function applyPerformanceOptions(profile,preset) {
+    const root=await profileRoot(profile),old=await load(root)
+    const changes={
+        renderDistance:preset.renderDistance,
+        simulationDistance:preset.simulationDistance,
+        particles:preset.particles,
+        graphicsMode:preset.graphicsMode==='fast'?0:1,
+        entityDistanceScaling:preset.entityDistanceScaling
+    }
+    if(!Number.isInteger(changes.renderDistance)||changes.renderDistance<2||changes.renderDistance>32||
+       !Number.isInteger(changes.simulationDistance)||changes.simulationDistance<2||changes.simulationDistance>32||
+       ![0,1,2].includes(changes.particles)||!Number.isFinite(changes.entityDistanceScaling)||
+       changes.entityDistanceScaling<0.5||changes.entityDistanceScaling>5)fail('Preset de vídeo inválido.')
+    const nl=old.text.includes('\r\n')?'\r\n':'\n',bom=old.text.startsWith('\uFEFF')?'\uFEFF':''
+    const parts=old.text.slice(bom.length).match(/[^\n]*\n|[^\n]+$/g)||[]
+    const keys=new Map(Object.entries(changes).map(([key,value])=>[key,String(value)]))
+    let out=bom+parts.map(line=>{
+        const colon=line.indexOf(':'),key=colon<0?'':line.slice(0,colon)
+        if(!keys.has(key))return line
+        const ending=line.endsWith('\r\n')?'\r\n':line.endsWith('\n')?'\n':''
+        const value=keys.get(key);keys.delete(key)
+        return key+':'+value+ending
+    }).join('')
+    if(keys.size&&out.length>bom.length&&!out.endsWith('\n'))out+=nl
+    for(const [key,value] of keys)out+=key+':'+value+nl
+    const next=Buffer.from(out)
+    if(sum(next)===old.revision)return {changed:false}
+    const tmp=path.join(root,'.floas-performance-'+randomUUID()+'.tmp')
+    try{
+        await fs.writeFile(tmp,next,{flag:'wx',mode:0o600})
+        if((await load(root)).revision!==old.revision)fail('options.txt mudou durante a otimização.')
+        await fs.rename(tmp,old.file)
+    }finally{await fs.rm(tmp,{force:true}).catch(()=>{})}
+    return {changed:true}
+}
+
+module.exports={gameSettings,saveGameSettings,applyPerformanceOptions,openFolder,runtimeInfo}
