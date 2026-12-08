@@ -9,7 +9,7 @@ const {applyPerformanceOptions}=require('../app/lunar/game-options.cjs')
 const {ensureLunarInstance}=require('../app/lunar/instance.cjs')
 const GiB=1024**3
 async function fixture(t){
- const dir=await fs.mkdtemp(path.join(os.tmpdir(),'floas-performance-'))
+ const dir=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'floas-performance-')))
  t.after(()=>fs.rm(dir,{recursive:true,force:true}))
  const instance=path.join(dir,'instance')
  await ensureLunarInstance(instance)
