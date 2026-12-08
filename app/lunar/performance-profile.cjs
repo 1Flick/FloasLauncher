@@ -11,6 +11,12 @@ const MODES=new Set(['auto','economy','balanced','high'])
 // in Economy mode, unless the online manifest explicitly tags an optimization.
 const ALWAYS_KEEP=new Set(['arcane_anvil_fixer','controlling','emotefix','justzoom','mousetweaks','overflowingbars'])
 const PROFILE_RULES_REVISION=2
+function modIdentifier(mod,policy){
+ const known=String(policy?.modId||mod?.modId||'').toLowerCase()
+ if(known)return known
+ const filename=String(mod?.filename||'').toLowerCase()
+ return [...ALWAYS_KEEP].find(id=>filename===id+'.jar'||filename.startsWith(id+'-')||filename.startsWith(id+'_'))||''
+}
 const OPTIMIZATION=new Set([
  'asyncparticles','badoptimizations','culllessleaves','ultraoptimizer',
  'immediatelyfast','asynclogger','bocchium','createbetterfps','entityculling',
@@ -21,7 +27,7 @@ const OPTIMIZATION=new Set([
 ])
 function shouldDisable(mod,policy){
  if(mod?.optional!==true || mod.clientOnly!==true)return false
- const id=String(policy?.modId||mod.modId||'').toLowerCase()
+ const id=modIdentifier(mod,policy)
  if(ALWAYS_KEEP.has(id))return false
  if(policy?.performanceClass==='optimization'||policy?.performanceClass==='utility')return false
  if(policy?.performanceClass==='cosmetic')return true
@@ -102,7 +108,7 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
   if(Array.isArray(current?.mods)&&effective==='economy'){
    for(const mod of current.mods){
     const policy=policies.get('mods/'+mod.filename)
-    const id=String(policy?.modId||mod.modId||'').toLowerCase()
+    const id=modIdentifier(mod,policy)
     const identity=mod.id
     // Migration: reactivate light utilities previously disabled by Economy.
     // Never reactivate manually disabled utilities again on future startups.
