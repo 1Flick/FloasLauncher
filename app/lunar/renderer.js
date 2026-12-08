@@ -724,7 +724,7 @@ async function readPerformance(){
         select.value=data.mode||'auto';select.disabled=performanceBusy||gameSession.busy
         $('save-performance').disabled=performanceBusy||gameSession.busy
         const labels={economy:'Econômico',balanced:'Equilibrado',high:'Alto desempenho'}
-        $('performance-detail').textContent='Detectado: '+(data.totalGiB||'?')+' GB RAM · '+(data.logicalCores||'?')+' threads. Perfil sugerido: '+(labels[data.recommended]||'não identificado')+'. Aplicado na próxima partida: '+(labels[data.effective]||'—')+'.'
+        $('performance-detail').textContent='PC: '+(data.totalGiB||'?')+' GB RAM · '+(data.logicalCores||'?')+' threads · GPU: '+(data.gpuName||'não identificada')+'. Recomendado: '+(labels[data.recommended]||'—')+'. Perfil: '+(labels[data.effective]||'—')+'. Ajustes iniciais: '+((data.settings?.ramMiB||0)/1024)+' GB RAM, '+(data.settings?.renderDistance||'?')+' chunks. A RAM manual prevalece.'
     }catch(e){$('performance-detail').textContent='Falha ao detectar perfil: '+(e.message||'indisponível')}
 }
 $('save-performance').addEventListener('click',async()=>{
