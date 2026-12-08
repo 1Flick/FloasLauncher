@@ -15,6 +15,7 @@ const { createPackService } = require('./app/lunar/pack-service.cjs')
 const { channelDefault } = require('./app/lunar/channel-default.cjs')
 const { playInstance, preparePlaySession, assertCurrentGameSession } = require('./app/lunar/play.cjs')
 const { createLauncherUpdater } = require('./app/lunar/launcher-update.cjs')
+const { atStartup, createRestartCoordinator, startPack } = require('./app/lunar/floas-start.cjs')
 const { preflightJava } = require('./app/lunar/native-runtime.cjs')
 const { isManagedProfile } = require('./app/lunar/pack-install.cjs')
 
@@ -22,12 +23,18 @@ const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
 const empty = () => ({ instance: null, mods: [] })
 let mainWindow, selectedPath, packs, accounts, accountBoot
-let launcherUpdater, didCheckLauncher=false
+let launcherUpdater, launcherRestart
 const launcherUnavailable=()=>({phase:'unavailable',version:null,percent:null,message:'A atualização automática não está disponível nesta cópia do launcher.'})
 function launcherState(){return launcherUpdater?.state() || launcherUnavailable()}
-function checkLauncher(){
-    // Não disputar a fila de operações do jogo nem aguardar um download para abrir a janela.
-    void Promise.resolve().then(()=>launcherUpdater?.check()).catch(()=>{})
+async function checkLauncher(manual=false) {
+    try {
+        const status=await launcherUpdater?.check({manual})
+        if (status?.phase==='ready') launcherRestart?.ready()
+    } catch { /* O jogo continua disponível se o canal estiver inacessível. */ }
+}
+function allowStartupPack() {
+    return !closingAfterInstall && !busyGame() && !launcherRestart?.stopping() &&
+        !['ready','applying'].includes(launcherState().phase)
 }
 let closingAfterInstall = false
 let runtimeEdit=false
@@ -76,22 +83,27 @@ async function detectInstance() {
 
 function state() { return selectedPath ? readState(selectedPath) : Promise.resolve(empty()) }
 
+// These calls do not start a session or write the profile. They remain available while restarting.
+const readOnlyCalls=new Set(['launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
 function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
         if (!mainWindow || event.sender !== mainWindow.webContents ||
             event.senderFrame !== mainWindow.webContents.mainFrame ||
             event.senderFrame.url !== pathToFileURL(page).href) throw new Error('Origem não autorizada.')
-        // Uma escolha de pasta não pode concorrer com um clique de mod ou de jogo.
-        if (!serial) return action(...args)
-        const next = pending.then(() => action(...args))
-        pending = next.catch(() => {})
-        return next
+        const invoke=()=>{
+            if (!serial) return action(...args)
+            const next=pending.then(()=>action(...args))
+            pending=next.catch(()=>{})
+            return next
+        }
+        // Reserve queued writes and dialogs before they get their turn on the serial queue.
+        return readOnlyCalls.has(name) ? invoke() : launcherRestart.protect(invoke)
     })
 }
 
 function installHandlers() {
     handle('launcher-update-state',launcherState,false)
-    handle('launcher-update-check',()=>{checkLauncher();return null},false)
+    handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
     handle('launcher-update-website',async()=>{
         await shell.openExternal('https://floas-smp.squareweb.app/downloads/FloasSMP-Launcher.exe')
         return null
@@ -254,14 +266,12 @@ function showLauncher() {
     })
     win.webContents.on('render-process-gone',()=>accounts.lockLocalSession())
     win.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
-    win.once('ready-to-show', () => {
-        win.show()
-        if(!didCheckLauncher){didCheckLauncher=true;checkLauncher()}
-    })
+    win.once('ready-to-show', () => win.show())
     win.on('focus', () => {
         if(gameView.phase==='running'&&!busyGame())notifyGame({phase:'idle',message:'Minecraft encerrado.',busy:false})
     })
     win.on('close', event => {
+        launcherRestart?.stop()
         launchAbort?.abort()
         if(javaChoice?.busy()){
             event.preventDefault()
@@ -324,9 +334,18 @@ else {
                 if(mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('lunar:pack-status',status)
             }
         })
-        void require('./app/lunar/floas-start.cjs').atStartup(packs,()=>!busyGame()&&!closingAfterInstall)
+        launcherRestart=createRestartCoordinator({
+            busy:()=>busyGame() || packs.busy() || runtimeEdit || javaChoice.busy() || accounts.accountState().status==='waiting',
+            apply:signal=>launcherUpdater.applyAndRestart({signal}),
+            quit:()=>app.quit(),
+            resume:()=>startPack(packs,allowStartupPack)
+        })
         installHandlers()
         showLauncher()
+        // Query both manifests immediately. Only the automatic pack installation waits on
+        // the launcher update. Players may still browse, sign in, update the pack or play.
+        void atStartup(packs,allowStartupPack,checkLauncher)
+            .catch(()=>console.warn('Falha ao preparar o modpack na inicialização.'))
         app.on('activate', () => { if (!mainWindow) showLauncher() })
     })
     app.on('will-quit', () => {
@@ -334,6 +353,7 @@ else {
         accounts?.dispose()
     })
     app.on('before-quit', event => {
+        launcherRestart?.stop()
         launchAbort?.abort()
         if(javaChoice?.busy()){event.preventDefault();void javaChoice.cancel().then(()=>app.quit());return}
         if (packs?.busy()) {

@@ -6,7 +6,8 @@
     const flags=document.querySelectorAll('[data-launcher-ready]')
     const messages={
         idle:'Pronto para procurar atualizações.', checking:'Procurando uma nova versão…',
-        downloading:'Baixando a atualização em segundo plano.', ready:'A atualização será instalada quando você fechar o launcher.',
+        downloading:'Baixando a atualização em segundo plano.', ready:'O launcher vai reiniciar assim que as operações em andamento terminarem.',
+        applying:'Instalando a atualização. O launcher vai reabrir automaticamente.',
         current:'Você já está com a versão mais recente.', unavailable:'A atualização automática não está disponível nesta cópia.',
         error:'Não foi possível atualizar agora. Você pode continuar usando esta versão.'
     }
@@ -19,11 +20,16 @@
         if(status.textContent!==text)status.textContent=text
         progress.hidden=phase!=='downloading'
         if(pct===null)progress.removeAttribute('value');else progress.value=pct
+        // The live banners announce at most ten progress steps. The detailed progress bar remains exact.
+        const visible=['downloading','ready','applying'].includes(phase)
+        const banner=phase==='downloading'
+            ? 'Baixando a atualização'+(pct===null?'':' · '+(Math.floor(pct/10)*10)+'%')+'. O launcher vai reabrir automaticamente.'
+            : text
         for(const flag of flags){
-            if(phase==='ready'&&flag.textContent!==text)flag.textContent=text
-            flag.hidden=phase!=='ready'
+            if(visible&&flag.textContent!==banner)flag.textContent=banner
+            flag.hidden=!visible
         }
-        check.disabled=!api?.checkLauncherUpdate||['checking','downloading','ready','unavailable'].includes(phase)
+        check.disabled=!api?.checkLauncherUpdate||['checking','downloading','ready','applying','unavailable'].includes(phase)
         manual.hidden=!api?.openLauncherDownload||!['error','unavailable'].includes(phase)
     }
     check.addEventListener('click',async()=>{

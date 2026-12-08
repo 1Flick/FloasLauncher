@@ -4,6 +4,12 @@ Launcher portátil do FloasSMP para Windows x64. Ao abrir, o launcher consulta o
 
 A partir da versão 3.7.5, cada entrada de mod no `canal.json` do site informa se o jogador pode desligá-lo. Quem publica o pack pode mudar essa classificação sem gerar outro executável.
 
+## Atualização automática do launcher
+
+Ao abrir o portátil 3.7.6 para Windows x64, o launcher verifica o manifesto assinado do canal de executáveis. Quando encontra uma versão mais nova, baixa o arquivo, confere o tamanho e o SHA-256 e reabre o portátil atualizado no mesmo caminho. O jogador pode continuar usando o launcher durante a consulta e o download. Se já começou a jogar, fazer login ou instalar o modpack, a troca aguarda o término da operação.
+
+Se a consulta falhar ou a troca não puder ser concluída, a instalação atual continua disponível. Em Configurações, é possível procurar a atualização novamente. Fechar o launcher manualmente não pede a reabertura. A primeira instalação da 3.7.6 por meio da 3.7.3 segue o comportamento da versão antiga e aplica a atualização ao fechar a janela.
+
 ## Desenvolvimento e compilação
 
 Use Node.js 24 para instalar as dependências, executar os testes e compilar o portátil.
@@ -15,7 +21,7 @@ npm run test:ui
 npm run dist:win
 ```
 
-O portátil é gerado em `dist/FloasSMP-Launcher-3.7.5-Windows.exe`. O botão de cada mod usa sua classificação no pack, o registro de instalação e o SHA-256 do arquivo no perfil do jogador.
+O portátil é gerado em `dist/FloasSMP-Launcher-3.7.6-Windows.exe`. O botão de cada mod usa sua classificação no pack, o registro de instalação e o SHA-256 do arquivo no perfil do jogador.
 
 ## Como definir os mods opcionais no site
 
@@ -38,7 +44,7 @@ O canal do executável distribui atualizações do launcher e exige uma assinatu
 O responsável pela publicação pode usar o assinador oficial da equipe. Para uma chave Ed25519 em arquivo PEM local, há também um utilitário que verifica se ela corresponde à chave pública embarcada, calcula o hash do portátil e valida o manifesto assinado com o mesmo código do launcher. Execute a partir da raiz do projeto e use um caminho novo para o arquivo de saída.
 
 ```cmd
-node tools\assinar-atualizacao.cjs "dist\FloasSMP-Launcher-3.7.5-Windows.exe" "CAMINHO-LOCAL-DA-CHAVE.pem" "dist\launcher-update.json"
+node tools\assinar-atualizacao.cjs "dist\FloasSMP-Launcher-3.7.6-Windows.exe" "CAMINHO-LOCAL-DA-CHAVE.pem" "dist\launcher-update.json"
 ```
 
 A chave permanece no ambiente de assinatura. O serviço de distribuição deve ativar o manifesto assinado e os bytes correspondentes do portátil juntos. O nome público do binário é `/downloads/FloasSMP-Launcher.exe`. A versão 3.7.3 consulta essa URL e verifica a assinatura do manifesto, o tamanho e o hash do download antes da troca.
