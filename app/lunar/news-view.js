@@ -130,5 +130,9 @@ window.addEventListener('floas:news-open',async e=>{
 })
 newsEl('announcements-refresh').addEventListener('click',()=>fetchNews({network:true}))
 if(newsAPI?.onNewsChanged)newsAPI.onNewsChanged(()=>fetchNews())
-if(newsAPI)fetchNews()
+if(newsAPI){
+ fetchNews()
+ // Staff announcements can appear on an already-open launcher without restarting.
+ setInterval(()=>{if(!document.hidden)fetchNews({network:true})},120000)
+}
 setInterval(()=>{if(newsState.loaded){banner();document.querySelectorAll('.news-when').forEach(n=>n.textContent=relativeTime(n.dateTime))}},60000)
