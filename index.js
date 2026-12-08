@@ -109,7 +109,7 @@ function handle(name, action, serial = true) {
 function installHandlers() {
     handle('forum',()=>{showEmbeddedForum('/forum');return {ok:true}},false)
     handle('forum-close',()=>{hideEmbeddedForum();return {ok:true}},false)
-    handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
+    handle('community',tab=>{showEmbeddedForum(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community?tab=friends');return {ok:true}},false)
     // Native social panel shares the dedicated Discord website session, never Minecraft tokens.
     handle('social-api',async(action,friendId,payload)=>{
         const validId=id=>typeof id==='string'&&/^[0-9]{17,20}$/.test(id)
