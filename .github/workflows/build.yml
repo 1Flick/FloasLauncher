@@ -2,9 +2,13 @@ name: FloasSMP Launcher · Windows
 on: [push, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: floas-windows-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+        timeout-minutes: 7
       - name: Obter o mod opcional usado no teste da interface
         shell: pwsh
         run: |
