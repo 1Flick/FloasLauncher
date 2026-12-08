@@ -1,6 +1,6 @@
 'use strict'
 const newsAPI=window.lunar,newsEl=id=>document.getElementById(id)
-const newsState={packs:[],announcements:[],readPack:new Set(),loaded:false}
+const newsState={packs:[],announcements:[],readPack:new Set(),communityUnread:0,loaded:false}
 const newsDate=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
 function relativeTime(raw){
  const d=new Date(raw),ms=d.getTime()
@@ -102,9 +102,13 @@ function banner(){
  const banner=newsEl('announcement-banner')
  banner.hidden=!live
  if(live)newsEl('announcement-banner-content').textContent=live.title+' · '+live.content.slice(0,160)
- const unread=newsState.announcements.filter(a=>a.unread).length+newsState.packs.filter(p=>!newsState.readPack.has(p.id)).length
- newsEl('announcements-badge').textContent=newsState.announcements.some(a=>a.unread)?'●':'›'
- newsEl('notifications-badge').textContent=unread?String(Math.min(unread,99)):'›'
+ const unread=newsState.announcements.filter(a=>a.unread).length+newsState.packs.filter(p=>!newsState.readPack.has(p.id)).length+newsState.communityUnread
+ newsEl('announcements-badge').textContent=newsState.announcements.some(a=>a.unread)?'●':''
+ newsEl('notifications-badge').textContent=unread?String(Math.min(unread,99)):''
+}
+async function refreshCommunityBadge(){
+ if(!newsAPI?.communityUnread)return
+ try{const total=await newsAPI.communityUnread();if(Number.isInteger(total)&&total>=0){newsState.communityUnread=total;banner()}}catch{}
 }
 function renderNews(){renderAnn();renderChanges();renderNotifications();banner()}
 async function fetchNews({network=false}={}){
@@ -138,6 +142,9 @@ if(newsAPI?.onNewsChanged)newsAPI.onNewsChanged(()=>fetchNews())
 if(newsAPI){
  fetchNews()
  // Staff announcements can appear on an already-open launcher without restarting.
+ void refreshCommunityBadge()
  setInterval(()=>{if(!document.hidden)fetchNews({network:true})},120000)
+ setInterval(()=>{if(!document.hidden)void refreshCommunityBadge()},30000)
+ window.addEventListener('focus',()=>void refreshCommunityBadge())
 }
 setInterval(()=>{if(newsState.loaded){banner();document.querySelectorAll('.news-when').forEach(n=>n.textContent=relativeTime(n.dateTime))}},60000)
