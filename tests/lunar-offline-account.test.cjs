@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {randomBytes}=require('node:crypto')
 const {createAccountService}=require('../app/lunar/account.cjs')
 const {offlineUuid}=require('../app/lunar/local-identities.cjs')
-const endpoint='https://cyraxvlr.xyz/lunar/api/v1/accounts/'
+const endpoint='https://floas-smp.squareweb.app/lunar/api/v1/accounts/'
 const password=()=>randomBytes(24).toString('base64url')
 const create=(a,name,pass)=>a.localProfile('create',{name,password:pass})
 const login=(a,name,pass)=>a.localProfile('login',{name,password:pass})
