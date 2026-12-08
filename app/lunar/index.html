@@ -99,12 +99,12 @@
           <p id="account-detail" class="hint"></p>
           <div class="actions"><button type="button" class="small-primary" id="add-account">Adicionar conta</button><button id="account-sign-out" class="quiet-btn" hidden>Sair da conta ativa</button></div>
           <section class="setting group-line" id="account-picker" hidden aria-label="Adicionar conta">
-            <h3>Adicionar conta</h3><div class="actions"><button type="button" id="account-sign-in" class="quiet-btn">Conta Microsoft</button><button type="button" id="choose-local" hidden class="quiet-btn">Conta Lunar</button><button id="cancel-picker" type="button" class="quiet-btn">Voltar</button></div>
+            <h3>Adicionar conta</h3><div class="actions"><button type="button" id="account-sign-in" class="quiet-btn">Conta Microsoft</button><button type="button" id="choose-local" class="quiet-btn">Conta local</button><button id="cancel-picker" type="button" class="quiet-btn">Voltar</button></div>
             <div id="picker-remember-slot"></div>
           </section>
           <form class="setting group-line" id="local-form" method="post" autocomplete="off" hidden>
-            <h3 id="local-form-title">Conta Lunar</h3>
-            <div class="actions" id="auth-tabs" aria-label="Acesso Lunar"><button id="local-login-tab" type="button" class="quiet-btn" aria-pressed="false">Entrar</button><button id="local-create-tab" type="button" class="quiet-btn" aria-pressed="true">Criar conta</button></div>
+            <h3 id="local-form-title">Conta local</h3>
+            <div class="actions" id="auth-tabs" aria-label="Acesso local"><button id="local-login-tab" type="button" class="quiet-btn" aria-pressed="false">Entrar</button><button id="local-create-tab" type="button" class="quiet-btn" aria-pressed="true">Criar conta</button></div>
             <label class="field-label" for="local-name">Nickname do Minecraft</label>
             <input id="local-name" class="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="name-rule name-status" required>
             <p id="name-rule" class="source-hint">Use de 3 a 16 letras de A a Z, números ou sublinhado (_). Não use espaços nem acentos.</p><p id="name-status" class="hint" role="status"></p>
@@ -215,7 +215,7 @@
       <p id="welcome-description" hidden></p>
       <button id="welcome-sign-in" class="welcome-primary" disabled><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Verificando conta…</span></button>
       <button id="welcome-cancel" class="welcome-secondary" hidden>Cancelar entrada com Microsoft</button>
-      <button id="welcome-local" hidden class="welcome-secondary" disabled>Usar conta Lunar <svg class="ico"><use href="#ico-navigate"/></svg></button>
+      <button id="welcome-local" class="welcome-secondary" disabled>Entrar com nickname (conta local) <svg class="ico"><use href="#ico-navigate"/></svg></button>
       <button type="button" id="browse-pack" class="welcome-secondary">Ver o modpack sem entrar <svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
       <div id="welcome-remember-slot"><div id="remember-control" hidden><label class="cycle-label remember-choice"><input type="checkbox" id="remember-me" autocomplete="off" aria-describedby="remember-help" disabled> Lembrar de mim neste computador</label><small id="remember-help" hidden>O armazenamento seguro não está disponível. Você ainda pode entrar.</small></div></div>
       <p class="source-hint" data-launcher-ready role="status" hidden></p>
