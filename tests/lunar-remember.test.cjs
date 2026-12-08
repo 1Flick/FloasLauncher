@@ -6,7 +6,7 @@ const {createAccountService}=require('../app/lunar/account.cjs')
 const {offlineUuid}=require('../app/lunar/local-identities.cjs')
 const {MONTH}=require('../app/lunar/session-vault.cjs')
 const clientId='52a394c2-2284-4a97-ad09-3d6b46bdf5e4',file='lunar-remember-v1.bin'
-const endpoint='https://cyraxvlr.xyz/lunar/api/v1/accounts/'
+const endpoint='https://floas-smp.squareweb.app/lunar/api/v1/accounts/'
 async function fixture(t){
     const dataDir=await fs.mkdtemp(path.join(os.tmpdir(),'lunar-session-qa-'))
     t.after(()=>fs.rm(dataDir,{recursive:true,force:true}))
