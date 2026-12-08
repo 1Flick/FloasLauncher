@@ -546,7 +546,7 @@ function clearCredentials(){
 }
 function resetAccountPanels() {
     clearCredentials()
-    rememberMe.checked=false
+    rememberMe.checked=account.rememberAvailable===true
     accountEditor={mode:'list',id:null}; $('local-name').value=''; drawEditor()
 }
 function activateEditor(mode,id=null) {
