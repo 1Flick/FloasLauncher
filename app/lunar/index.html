@@ -35,9 +35,18 @@
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
       <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
     </div></div>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-controls="launcher-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div id="menu-shade" class="menu-shade" hidden></div>
+    <nav id="launcher-navigation" class="launcher-navigation" aria-label="Navegação do launcher" inert>
+      <div class="navigation-brand"><strong>FLOAS SMP</strong><button type="button" id="menu-close" aria-label="Fechar menu">×</button></div>
+      <button data-panel="account"><svg class="ico"><use href="#ico-user"/></svg> Conta</button>
+      <button data-panel="mods"><svg class="ico"><use href="#ico-box"/></svg> Mods</button>
+      <button data-panel="settings"><svg class="ico"><use href="#ico-gear"/></svg> Configurações</button>
+      <button data-panel="scenes"><svg class="ico"><use href="#ico-mountain"/></svg> Cenários</button>
+    </nav>
     <h1 class="game-title"><img src="assets/title3.png" alt="Lunar SMP — Temporada 3"></h1>
     <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
-    <section class="game-options" aria-label="Menu da temporada"><div class="season-line"><i></i>TEMPORADA 03</div><h2>Menu do jogo</h2><div class="option-grid"><button class="game-option" data-panel="account" id="nav-account"><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
+    <section class="game-options" aria-label="Menu da temporada" hidden><div class="season-line"><i></i>TEMPORADA 03</div><h2>Menu do jogo</h2><div class="option-grid"><button class="game-option" data-panel="account" id="nav-account"><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
 <button class="game-option" id="nav-mods" data-panel="mods"><svg class="ico" aria-hidden="true"><use href="#ico-box"/></svg><span>Mods</span><b aria-hidden="true">›</b></button>
 <button class="game-option" id="nav-settings" data-panel="settings"><svg class="ico" aria-hidden="true"><use href="#ico-gear"/></svg><span>Configurações</span><b aria-hidden="true">›</b></button>
 <button class="game-option" data-panel="scenes" id="nav-scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span>Cenários</span><b aria-hidden="true">›</b></button></div></section>
