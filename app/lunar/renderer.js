@@ -102,7 +102,7 @@ function renderHome() {
 }
 
 function openPanel(view, from) {
-    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários' }
+    const labels = { settings:'Configurações', mods:'Mods', account:'Conta', scenes:'Cenários', announcements:'Anúncios', notifications:'Notificações', changelogs:'Changelog' }
     if (!Object.hasOwn(labels, view)) return
     const dialog = $('drawer')
     if (!dialog.open) opener = from || document.activeElement
@@ -114,6 +114,7 @@ function openPanel(view, from) {
     if (view === 'account') refreshAccount()
     if (view === 'scenes') renderGallery()
     if (view === 'mods') renderMods()
+    if (['announcements','notifications','changelogs'].includes(view)) window.dispatchEvent(new CustomEvent('floas:news-open',{detail:{view}}))
     if (!dialog.open) dialog.showModal()
     $('drawer-scroll').scrollTop = 0
     ;(view === 'mods' ? $('search') : $('panel-close')).focus({ preventScroll: true })
@@ -341,6 +342,9 @@ $('drawer').addEventListener('close', () => {
     $('settings').hidden = true
     $('account').hidden = true
     $('scenes').hidden = true
+    $('announcements').hidden = true
+    $('notifications').hidden = true
+    $('changelogs').hidden = true
     resetAccountPanels()
     if (welcomePending) showWelcome()
     else opener?.focus({preventScroll:true})
