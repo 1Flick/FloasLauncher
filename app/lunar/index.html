@@ -48,16 +48,20 @@
       <span class="announcement-copy"><span class="announcement-kicker">✦ COMUNICADO DA EQUIPE</span><strong id="announcement-banner-title"></strong><span id="announcement-banner-content"></span></span><span class="announcement-petals" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="announcement-expand" aria-hidden="true"><svg class="ico"><use href="#ico-navigate"/></svg></span>
     </button>
+
+    <div class="launcher-header-actions">
     <nav class="top-quick-actions" aria-label="Avisos e novidades">
       <button class="quick-action" type="button" id="nav-announcements" data-panel="announcements" title="Anúncios da staff" aria-label="Expandir anúncios"><span class="announcements-emoji" aria-hidden="true">📢</span><b id="announcements-badge" aria-hidden="true"></b></button>
       <button class="quick-action" type="button" id="nav-changelogs" data-panel="changelogs" title="Histórico de atualizações" aria-label="Expandir changelog"><svg class="ico"><use href="#ico-list"/></svg></button>
       <button class="quick-action" type="button" id="nav-notifications" title="Notificações da comunidade" aria-label="Abrir notificações da comunidade"><svg class="ico"><use href="#ico-bell"/></svg><b id="notifications-badge" aria-hidden="true"></b></button>
     </nav>
-    <h1 class="game-title"><span class="title-mark"><img src="assets/lirio.svg" alt="">FloasSMP</span><span class="title-sub">Portal do jogador</span></h1>
     <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
+    </div>
+    <h1 class="game-title"><span class="title-mark"><img src="assets/lirio.svg" alt="">FloasSMP</span><span class="title-sub">Portal do jogador</span></h1>
+
     <div class="launcher-menu-anchor">
-      <button type="button" id="menu-toggle" class="launcher-menu-toggle" aria-expanded="false" aria-controls="launcher-menu" aria-label="Abrir menu do launcher"><svg class="ico" aria-hidden="true"><use href="#ico-menu"/></svg><span>Menu</span></button>
-      <section id="launcher-menu" class="game-options" hidden aria-label="Menu do FloasSMP">
+      <button type="button" id="menu-toggle" class="launcher-menu-toggle" aria-expanded="false" aria-controls="launcher-menu" aria-label="Abrir menu do launcher" title="Abrir menu"><svg class="ico" aria-hidden="true"><use href="#ico-menu"/></svg><span class="sr-only">Menu</span></button>
+      <section id="launcher-menu" class="game-options" hidden aria-label="Menu lateral do FloasSMP">
         <div class="season-line"><i></i>FLOAS • LAUNCHER</div><h2>Explorar</h2>
         <div class="option-grid">
           <button class="game-option" data-panel="account" id="nav-account"><svg class="ico"><use href="#ico-user"/></svg><span>Conta</span><b aria-hidden="true">›</b></button>
