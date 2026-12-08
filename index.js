@@ -8,7 +8,8 @@ const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const { readState, toggleMod, ensureLunarInstance, identifyLunarInstance } = require('./app/lunar/instance.cjs')
-const { gameSettings, saveGameSettings, openFolder, runtimeInfo } = require('./app/lunar/game-options.cjs')
+const { gameSettings, saveGameSettings, applyPerformanceOptions, openFolder, runtimeInfo } = require('./app/lunar/game-options.cjs')
+const { createPerformanceProfile } = require('./app/lunar/performance-profile.cjs')
 const { authorizeNative }=require('./app/lunar/native-microsoft.cjs')
 const { createAccountService } = require('./app/lunar/account.cjs')
 const { createPackService } = require('./app/lunar/pack-service.cjs')
@@ -38,7 +39,7 @@ function allowStartupPack() {
 }
 let closingAfterInstall = false
 let runtimeEdit=false
-let prefs, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
+let prefs, performanceProfile, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
 let gameView={phase:'idle',message:'',busy:false}
 const notifyGame = value => {
     gameView={phase:String(value.phase||'preparing'),message:String(value.message||''),busy:!!value.busy}
@@ -84,7 +85,7 @@ async function detectInstance() {
 function state() { return selectedPath ? readState(selectedPath) : Promise.resolve(empty()) }
 
 // These calls do not start a session or write the profile. They remain available while restarting.
-const readOnlyCalls=new Set(['launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
+const readOnlyCalls=new Set(['performance','launcher-update-state','launcher-update-check','account','game-options','runtime','game-status','state','pack','window'])
 function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
         if (!mainWindow || event.sender !== mainWindow.webContents ||
@@ -122,6 +123,12 @@ function installHandlers() {
     handle('save-game-options', values => saveGameSettings(selectedPath, values, {isBusy:async()=>packs.busy()||busyGame()}))
     handle('folder', kind => openFolder(selectedPath,kind,shell))
     handle('runtime', details)
+    handle('performance',()=>performanceProfile.read())
+    handle('set-performance',async mode=>{
+        if(busyGame()||packs.busy()||runtimeEdit)return {ok:false,message:'Feche o Minecraft ou aguarde a atualização do pack.'}
+        try{return {ok:true,...await performanceProfile.set(mode),message:'Perfil salvo. Será aplicado na próxima abertura do Minecraft.'}}
+        catch(e){return {ok:false,message:e.message||'Não foi possível salvar o perfil.'}}
+    })
     handle('save-runtime',editRuntime(async values=>{
         if(busyGame())return {ok:false,message:'Feche o Minecraft antes de trocar a memória.'}
         try{const saved=await prefs.save({memoryMiB:values?.memoryMiB});return {ok:true,message:'RAM salva: '+saved.memoryMiB+' MiB ('+(saved.memoryMiB/1024)+' GiB).',...await details()}}
@@ -218,6 +225,14 @@ function installHandlers() {
                 readOptions:prefs.read,signal:ctrl.signal,hasDistribution,prepareJava:args=>preflightJava({...args,runtimeDir,
                     onStatus:notifyGame})})
                 gamePath=selectedPath
+                try{
+                    await performanceProfile.apply(gamePath,{
+                        gameOptions:applyPerformanceOptions,
+                        readRuntime:()=>prefs.read(),saveRuntime:values=>prefs.save(values),
+                        readMods:readState,toggleMod
+                    })
+                    options.memoryMiB=(await prefs.read()).memoryMiB
+                }catch(e){console.warn('Perfil automático não aplicado:',e.message)}
             }
             const outcome=await playInstance(gamePath,{runtimeDir,...options,getSession:accounts.getGameSession,
                 signal:ctrl.signal,onStatus:status=>{if(generation===gameGeneration&&!ended)notifyGame({...status,busy:true})},
@@ -305,6 +320,7 @@ else {
             }})
         }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())
+        performanceProfile=createPerformanceProfile(userDir())
         javaChoice=createJavaChoice({
             runtimeDir:path.join(userDir(),'runtime'),prefs,isBusy:()=>busyGame()||runtimeEdit,
             install:options=>require('./app/lunar/graalvm.cjs').ensureGraalVM(options),
