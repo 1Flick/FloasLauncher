@@ -2,6 +2,7 @@
 
 const { app, BrowserWindow, dialog, ipcMain, shell, clipboard, safeStorage } = require('electron')
 const fs = require('node:fs/promises')
+const os = require('node:os')
 const microsoftLogin=require('./app/lunar/microsoft-login.json')
 const { createRuntimePrefs, DEFAULT_JAVA_PROVIDER } = require('./app/lunar/runtime-prefs.cjs')
 const { createJavaChoice } = require('./app/lunar/runtime-choice.cjs')
@@ -39,6 +40,7 @@ function allowStartupPack() {
 }
 let closingAfterInstall = false
 let runtimeEdit=false
+let detectedGpuName=''
 let prefs, performanceProfile, javaChoice, launchAbort, launchAccount=null, launchPending=false, gamePid=null, runMarker, gameGeneration=0
 let gameView={phase:'idle',message:'',busy:false}
 const notifyGame = value => {
@@ -320,7 +322,15 @@ else {
             }})
         }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())
-        performanceProfile=createPerformanceProfile(userDir())
+        performanceProfile=createPerformanceProfile(userDir(),{hardware:()=>({totalMem:os.totalmem(),cpus:os.cpus(),gpuName:detectedGpuName})})
+        // GPU detection is best-effort; do not block opening the launcher.
+        void app.getGPUInfo('basic').then(info=>{
+            const devices=Array.isArray(info?.gpuDevice)?info.gpuDevice:[]
+            const vendor=v=>Number(v?.vendorId)
+            if(devices.length && devices.every(d=>vendor(d)===0x8086))detectedGpuName='Intel UHD Graphics'
+            else if(devices.some(d=>vendor(d)===0x10de))detectedGpuName='NVIDIA'
+            else if(devices.some(d=>vendor(d)===0x1002))detectedGpuName='AMD Radeon'
+        }).catch(()=>{})
         javaChoice=createJavaChoice({
             runtimeDir:path.join(userDir(),'runtime'),prefs,isBusy:()=>busyGame()||runtimeEdit,
             install:options=>require('./app/lunar/graalvm.cjs').ensureGraalVM(options),
