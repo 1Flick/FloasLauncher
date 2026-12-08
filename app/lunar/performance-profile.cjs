@@ -9,6 +9,8 @@ const MODES=new Set(['auto','economy','balanced','high'])
 // Unknown, server-required or dependency mods are NEVER touched.
 // Preserve performance mods. Other optional, client-only add-ons are removed
 // in Economy mode, unless the online manifest explicitly tags an optimization.
+const ALWAYS_KEEP=new Set(['arcane_anvil_fixer','controlling','emotefix','justzoom','mousetweaks','overflowingbars'])
+const PROFILE_RULES_REVISION=2
 const OPTIMIZATION=new Set([
  'asyncparticles','badoptimizations','culllessleaves','ultraoptimizer',
  'immediatelyfast','asynclogger','bocchium','createbetterfps','entityculling',
@@ -19,9 +21,10 @@ const OPTIMIZATION=new Set([
 ])
 function shouldDisable(mod,policy){
  if(mod?.optional!==true || mod.clientOnly!==true)return false
- if(policy?.performanceClass==='optimization')return false
- if(policy?.performanceClass==='cosmetic'||policy?.performanceClass==='utility')return true
  const id=String(policy?.modId||mod.modId||'').toLowerCase()
+ if(ALWAYS_KEEP.has(id))return false
+ if(policy?.performanceClass==='optimization'||policy?.performanceClass==='utility')return false
+ if(policy?.performanceClass==='cosmetic')return true
  return !OPTIMIZATION.has(id)
 }
 
@@ -79,6 +82,7 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
   const key=path.resolve(instance),prior=p.applied[key]
   const saved=prior&&typeof prior==='object'&&!Array.isArray(prior)?prior:{profile:null,considered:[]}
   const first=saved.profile!==effective,seen=new Set(Array.isArray(saved.considered)?saved.considered:[])
+ const migrate=effective==='economy'&&saved.revision!==PROFILE_RULES_REVISION
   const notes=[]
   if(first){
    const runtime=await readRuntime()
@@ -97,10 +101,19 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
   let changed=0
   if(Array.isArray(current?.mods)&&effective==='economy'){
    for(const mod of current.mods){
-    // Never touch required, unverified or non-client add-ons, even in Economy.
     const policy=policies.get('mods/'+mod.filename)
-    if(!shouldDisable(mod,policy))continue
+    const id=String(policy?.modId||mod.modId||'').toLowerCase()
     const identity=mod.id
+    // Migration: reactivate light utilities previously disabled by Economy.
+    // Never reactivate manually disabled utilities again on future startups.
+    if(migrate&&ALWAYS_KEEP.has(id)&&seen.has(identity)&&mod.optional&&mod.clientOnly&&!mod.enabled){
+     const result=await toggleMod(instance,identity,true,async()=>false)
+     if(result?.error)notes.push('Não foi possível reativar '+mod.name+': '+result.error)
+     else changed++
+     seen.delete(identity)
+     continue
+    }
+    if(!shouldDisable(mod,policy))continue
     if(!first&&seen.has(identity))continue // manual overrides win after first pass
     seen.add(identity)
     if(mod.enabled){
@@ -110,7 +123,7 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
     }
    }
   }
-  const next={profile:effective,considered:effective==='economy'?[...seen]:[]}
+  const next={profile:effective,revision:PROFILE_RULES_REVISION,considered:effective==='economy'?[...seen]:[]}
   if(first||changed||JSON.stringify(next)!==JSON.stringify(saved)){
    p.applied[key]=next
    await saveRaw(p)
@@ -120,4 +133,4 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
 
  return {read,set,apply}
 }
-module.exports={createPerformanceProfile,recommend,preset,PRESETS,OPTIMIZATION,shouldDisable}
+module.exports={createPerformanceProfile,recommend,preset,PRESETS,OPTIMIZATION,ALWAYS_KEEP,shouldDisable}
