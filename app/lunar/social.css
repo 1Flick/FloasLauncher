@@ -26,3 +26,13 @@
 #social-chat-form button{border:1px solid #b49adc;background:#7354a3;color:#fff;border-radius:7px;padding:9px;cursor:pointer}
 @media(max-width:900px){.social-rail{width:265px}.social-chat{right:275px;width:295px}}
 @media(max-width:650px){.social-rail{width:75vw}.social-chat{right:12px;bottom:12px;width:min(350px,calc(100vw - 24px));height:55vh}}
+
+/* The forum web contents occupy the home view, with a persistent native back strip. */
+.forum-navigation{position:absolute;z-index:80;top:34px;left:0;right:0;height:45px;display:flex;align-items:center;gap:20px;padding:0 19px;background:linear-gradient(110deg,#1d1733,#252040);border-bottom:1px solid #8771a6;color:#f9f4ff}
+.forum-navigation[hidden]{display:none!important}
+.forum-navigation button{height:32px;padding:0 13px;border:1px solid #9475bd;border-radius:7px;background:#49355f;color:#fff;font-size:12px;font-weight:650;cursor:pointer}
+.forum-navigation button:hover{background:#6a4d89}
+.forum-navigation strong{font-size:13px;letter-spacing:.5px}
+body.forum-mode #home > :not(.scene):not(.native-bar):not(.forum-navigation){visibility:hidden!important;pointer-events:none!important}
+body.forum-mode #home > .native-bar{z-index:81}
+body.forum-mode .forum-navigation{visibility:visible!important;pointer-events:auto!important}
