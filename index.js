@@ -26,7 +26,7 @@ const { createAnnouncementClient } = require('./app/lunar/announcements.cjs')
 const assets = path.join(__dirname, 'app', 'lunar')
 const page = path.join(assets, 'index.html')
 const empty = () => ({ instance: null, mods: [] })
-let mainWindow, selectedPath, packs, accounts, accountBoot
+let mainWindow, forumWindow, selectedPath, packs, accounts, accountBoot
 let launcherUpdater, launcherRestart
 const launcherUnavailable=()=>({phase:'unavailable',version:null,percent:null,message:'A atualização automática não está disponível nesta cópia do launcher.'})
 function launcherState(){return launcherUpdater?.state() || launcherUnavailable()}
@@ -107,6 +107,7 @@ function handle(name, action, serial = true) {
 }
 
 function installHandlers() {
+    handle('forum',()=>{openForumWindow();return {ok:true}},false)
     handle('launcher-update-state',launcherState,false)
     handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
     handle('launcher-update-website',async()=>{
@@ -286,6 +287,39 @@ function installHandlers() {
         if (action === 'maximize') mainWindow.isMaximized() ? mainWindow.unmaximize() : mainWindow.maximize()
         if (action === 'close') mainWindow.close()
     })
+}
+
+
+// The forum uses the same HTTPS website inside a separate, sandboxed launcher window.
+// OAuth sessions are isolated from game credentials and other external browsers.
+function openForumWindow(){
+    if(forumWindow&&!forumWindow.isDestroyed()){forumWindow.show();forumWindow.focus();return}
+    const origin='https://floas-smp.squareweb.app'
+    const allowed=url=>{
+        try{
+            const parsed=new URL(url)
+            return parsed.protocol==='https:'&&(
+                parsed.origin===origin||
+                parsed.hostname==='discord.com'&&parsed.pathname.startsWith('/oauth2/authorize')
+            )
+        }catch{return false}
+    }
+    const win=new BrowserWindow({
+        title:'Fórum • FloasSMP',width:1030,height:790,minWidth:760,minHeight:600,
+        parent:mainWindow||undefined,modal:false,show:false,autoHideMenuBar:true,
+        icon:path.join(assets,'assets','floas-icon.png'),
+        webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
+            webviewTag:false,partition:'persist:floas-forum'}
+    })
+    forumWindow=win
+    win.removeMenu()
+    win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
+    win.webContents.on('will-navigate',(event,url)=>{if(!allowed(url))event.preventDefault()})
+    win.webContents.on('will-redirect',(event,url)=>{if(!allowed(url))event.preventDefault()})
+    win.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false))
+    win.on('closed',()=>{if(forumWindow===win)forumWindow=null})
+    win.once('ready-to-show',()=>win.show())
+    void win.loadURL(origin+'/forum').catch(()=>{if(!win.isDestroyed())win.show()})
 }
 
 function showLauncher() {
