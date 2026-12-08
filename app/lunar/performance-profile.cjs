@@ -72,8 +72,8 @@ function createPerformanceProfile(dir,{hardware=()=>({totalMem:os.totalmem(),cpu
   const current=await readMods(instance)
   if(Array.isArray(current?.mods)){
    for(const mod of current.mods){
-    const modId=typeof mod.modId==='string'?mod.modId.toLowerCase():''
-    const safe=mod.optional===true&&mod.clientOnly===true&&COSMETIC.has(modId)
+    const modId=typeof mod.modId==='string'?mod.modId.toLowerCase():String(mod.filename||'').toLowerCase().split(/[-_ +](?=(?:mc|v)?\d|forge|fabric)/)[0].replace(/[-+]/g,'_')
+    const safe=mod.optional===true&&mod.clientOnly===true&&(COSMETIC.has(modId)||[...COSMETIC].some(id=>String(mod.filename||'').toLowerCase().startsWith(id.replaceAll('_','-')+'-')))
     if(!safe)continue
     // Economy removes optional eye candy. Other profiles leave manual choices alone.
     if(effective==='economy'&&mod.enabled){
