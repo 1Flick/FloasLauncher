@@ -7,13 +7,16 @@ const validFile=s=>typeof s==='string' && /^[^/\\:\x00-\x1f]{1,220}\.jar$/i.test
 const fail=m=>{throw Object.assign(new Error(m),{expected:true})}
 
 // The installed receipt stores the policy alongside the hash of each managed JAR.
-const fields = ['optional', 'modId', 'name', 'clientOnly', 'reason']
+const fields = ['optional', 'modId', 'name', 'clientOnly', 'reason', 'performanceClass', 'performanceCost']
 function metadata(row) {
     if (!fields.some(key => Object.hasOwn(row, key))) return {}
     if (!row.path.startsWith('mods/') || !validFile(row.path.slice(5))) fail('Política de opcionais só é válida para mods.')
     if (typeof row.optional !== 'boolean') fail('O campo optional do mod deve ser booleano.')
     if ((row.optional || row.modId !== undefined) && !validID(row.modId)) fail('modId inválido no índice de mods.')
     if (row.clientOnly !== undefined && typeof row.clientOnly !== 'boolean') fail('clientOnly inválido no índice de mods.')
+    if (row.performanceClass !== undefined && !['cosmetic', 'utility'].includes(row.performanceClass)) fail('Classe de desempenho inválida.')
+    if (row.performanceCost !== undefined && !['low', 'medium', 'high'].includes(row.performanceCost)) fail('Custo de desempenho inválido.')
+    if ((row.performanceClass !== undefined || row.performanceCost !== undefined) && !(row.optional === true && row.clientOnly === true)) fail('Otimização automática só é permitida para mods opcionais de cliente.')
     for (const [key, limit] of [['name', 160], ['reason', 512]]) {
         if (row[key] !== undefined && (typeof row[key] !== 'string' || !row[key].trim() ||
             row[key].length > limit || /[\x00-\x1f\x7f]/.test(row[key]))) fail('Texto inválido na política de mods.')
