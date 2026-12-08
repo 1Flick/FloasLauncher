@@ -58,7 +58,7 @@ function publicChannelFetch(fetcher,source) {
 }
 
 function createPackService({ dataDir, defaultSource = '', getProfile, ensureProfile, onChange = () => {},
-    fetchImpl, checkRunning = javaBusy, sync = syncRemote, probe, files, verify, inspect = inspectPack, install = installPack, managed = isManagedProfile, activateTextures = require("./floas-textures.cjs").activate }) {
+    fetchImpl, checkRunning = javaBusy, sync = syncRemote, probe, files, verify, inspect = inspectPack, install = installPack, managed = isManagedProfile, activateTextures = require("./floas-textures.cjs").activate, onApplied=async()=>{} }) {
     const stateFile = path.join(dataDir,'pack-channel.json'), cacheDir = path.join(dataDir,'downloads')
     // Lazy resolution also allows offline/manual ZIP installations independent of the channel transport.
     const catalog = probe || (args => require('./pack-files.cjs').probeIndex(args))
@@ -155,6 +155,11 @@ function createPackService({ dataDir, defaultSource = '', getProfile, ensureProf
     async function applyPrepared(prepared,profile,{signal,forPlay,local=false}) {
         const record=prepared.record
         await guard(signal,forPlay)
+        const previouslyInstalled=disk.applied?.profile===profile?disk.applied?.version:null
+        let beforeFiles=new Map()
+        if(prepared.kind==='files'&&previouslyInstalled){
+            try{beforeFiles=(await require('./pack-install.cjs').filePack.ledger(profile)).files}catch{}
+        }
         let outcome
         if(prepared.kind==='files'){
             const onProgress=reportProgress()
@@ -177,6 +182,14 @@ function createPackService({ dataDir, defaultSource = '', getProfile, ensureProf
         const textureSources=prepared.kind==='files'?(prepared.manifest?.files??[]).map(f=>f.path):[...(await require('./pack-install.cjs').filePack.ledger(profile)).files.keys()]
         const textureDefaults=await activateTextures(profile,textureSources,disk.applied?.profile===profile?disk.applied.textureDefaults:[])
         await save({...disk,...(local?{}:{record}),applied:{profile,textureDefaults,sha256:record.sha256,...(record.policySha256?{policySha256:record.policySha256}:{}),version:record.version||null,origin:local?'local':'channel',skipped}})
+        // A changelog is committed only after installation verification succeeds.
+        // News failure must not block playing an otherwise valid modpack.
+        if(!local&&record.version&&record.version!==previouslyInstalled){
+            try{
+                await onApplied({previousVersion:previouslyInstalled,version:record.version,
+                    before:beforeFiles,after:prepared.kind==='files'?prepared.manifest.files:[],source:'channel'})
+            }catch(e){console.warn('Changelog não pôde ser salvo:',e?.message)}
+        }
         signal.throwIfAborted()
         const suffix=skipped?' '+skipped+' itens opcionais de configuração ou recursos não foram importados.':''
         return emit('current',(outcome?'Modpack verificado e instalado.':'Modpack verificado.')+suffix,{version:record.version||null})
