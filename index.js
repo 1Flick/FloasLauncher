@@ -109,6 +109,30 @@ function handle(name, action, serial = true) {
 function installHandlers() {
     handle('forum',()=>{openForumWindow('/forum');return {ok:true}},false)
     handle('community',tab=>{openForumWindow(tab==='messages'?'/community?tab=messages':tab==='notifications'?'/community?tab=notifications':'/community');return {ok:true}},false)
+    // Native social panel shares the dedicated Discord website session, never Minecraft tokens.
+    handle('social-api',async(action,friendId,payload)=>{
+        const validId=id=>typeof id==='string'&&/^[0-9]{17,20}$/.test(id)
+        let endpoint,method='GET',body
+        if(action==='me')endpoint='/api/community/me'
+        else if(action==='friends')endpoint='/api/community/me'
+        else if(action==='chat'&&validId(friendId))endpoint='/api/community/messages/'+friendId
+        else if(action==='send'&&validId(friendId)&&typeof payload==='string'&&payload.trim().length>0&&payload.length<=1800){
+            endpoint='/api/community/messages/'+friendId;method='POST';body=JSON.stringify({body:payload})
+        }else return {ok:false,error:'Operação não permitida.'}
+        try{
+            const guest=session.fromPartition('persist:floas-forum')
+            const response=await guest.fetch('https://floas-smp.squareweb.app'+endpoint,{
+                method,headers:{Accept:'application/json',...(body?{'Content-Type':'application/json',Origin:'https://floas-smp.squareweb.app'}:{})},
+                ...(body?{body}:{}),cache:'no-store',signal:AbortSignal.timeout(7500)
+            })
+            if(response.status===401)return {ok:false,loginRequired:true,error:'Conecte sua conta Discord para usar os amigos.'}
+            if(!response.ok)return {ok:false,error:'Não foi possível consultar a comunidade ('+response.status+').'}
+            const result=await response.json()
+            if(action==='me'||action==='friends')return {ok:true,user:result.user, friends:Array.isArray(result.friends)?result.friends.slice(0,150):[],unread:result.unread||0}
+            if(action==='chat')return {ok:true,messages:Array.isArray(result.messages)?result.messages.slice(-50):[]}
+            return {ok:result.ok===true}
+        }catch{return {ok:false,error:'Comunidade indisponível. Confira a conexão.'}}
+    },false)
     handle('community-unread',async()=>{
         try{
             const guest=session.fromPartition('persist:floas-forum')
