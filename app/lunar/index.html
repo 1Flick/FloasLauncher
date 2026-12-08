@@ -174,6 +174,20 @@
       <div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="dismiss" aria-label="Fechar mensagem"><svg class="ico"><use href="#ico-close"/></svg></button></div>
     </div>
   </dialog>
+  <dialog id="launcher-update-dialog" aria-labelledby="update-center-title" aria-describedby="update-center-description">
+    <div class="update-center-content">
+      <div class="update-center-mark" aria-hidden="true"><img src="assets/lirio.svg" alt=""><span class="update-center-orbit"></span></div>
+      <div class="update-center-eyebrow">FLOASSMP · ATUALIZAÇÃO</div>
+      <h2 id="update-center-title">Atualizando o launcher</h2>
+      <p id="update-center-description">Preparando uma versão melhor do FloasSMP…</p>
+      <div class="update-center-meter">
+        <div class="update-center-meter-head"><span id="update-center-stage">Baixando arquivos</span><strong id="update-center-percent">0%</strong></div>
+        <div id="update-center-track" class="update-center-track" role="progressbar" aria-label="Progresso de download da atualização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="update-center-fill"></span></div>
+      </div>
+      <div class="update-center-bottom"><span class="update-center-spark" aria-hidden="true"></span><span id="update-center-footnote">O launcher vai reabrir automaticamente.</span></div>
+      <button type="button" id="update-center-background" class="update-center-background">Continuar usando o launcher</button>
+    </div>
+  </dialog>
   <dialog id="welcome" aria-labelledby="welcome-title">
     <div class="welcome-banner"><div class="welcome-wordmark"><img src="assets/lirio.svg" alt=""><span>FloasSMP</span></div><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
     <div class="welcome-content"><h2 id="welcome-title" tabindex="-1" autofocus>Verificando sessão…</h2>
