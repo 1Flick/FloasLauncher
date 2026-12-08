@@ -5,6 +5,8 @@ contextBridge.exposeInMainWorld('lunar', {
     accountSignIn: (remember=false) => ipcRenderer.invoke('lunar:sign-in',remember===true),
     accountSignOut: () => ipcRenderer.invoke('lunar:sign-out'),
     saveRuntime: values => ipcRenderer.invoke('lunar:save-runtime',values),
+    performance: () => ipcRenderer.invoke('lunar:performance'),
+    setPerformance: mode => ipcRenderer.invoke('lunar:set-performance',mode),
     chooseJava: reset => ipcRenderer.invoke('lunar:choose-java',reset===true),
     selectJavaRuntime: provider => ipcRenderer.invoke('lunar:select-java-runtime',provider),
     onJavaDownload: fn => {
