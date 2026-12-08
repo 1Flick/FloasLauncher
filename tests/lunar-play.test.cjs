@@ -32,11 +32,11 @@ async function temp(t){
     t.after(()=>fs.rm(root,{recursive:true,force:true}))
     return root
 }
-test('Jogar: cache ou Java automático sem diálogo; sessão e cancelamento continuam obrigatórios',async t=>{
+test('Jogar com Temurin 17 selecionado usa cache ou instalação automática e respeita sessão e cancelamento',async t=>{
     const runtimeDir=await temp(t), present=path.join(runtimeDir,'java-validado'), official=path.join(runtimeDir,'temurin-java')
     async function run({who=session,pack=true,found=null,cancel=false,revoke=false,manual='',invalidManual=false,cacheOnly=false}={}){
         const calls=[],controller=new AbortController();let latest=who
-        const op=preparePlaySession({session:who,getSession:()=>latest,signal:controller.signal,readOptions:async()=>({javaPath:manual,memoryMiB:4096}),
+        const op=preparePlaySession({session:who,getSession:()=>latest,signal:controller.signal,readOptions:async()=>({javaProvider:'temurin',javaPath:manual,memoryMiB:4096}),
             hasDistribution:async()=>{calls.push('distribuição');return pack},
             prepareJava:opts=>preflightJava({...opts,runtimeDir,cacheOnly,find:async()=>{calls.push('procurar');if(cancel)controller.abort();if(revoke)latest=null;return found},
                 verify:async file=>{calls.push('manual');if(invalidManual)throw Error('Java inválido');return file},
