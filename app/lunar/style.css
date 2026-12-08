@@ -61,3 +61,29 @@ dialog[open]{animation:drawer-in .2s ease-out}dialog::backdrop{background:#05090
     .game-options{position:relative;grid-row:2;left:auto;bottom:auto;width:auto;margin:0 17px 16px}
     .start-menu{position:relative;grid-row:3;justify-self:end;right:auto;bottom:auto;margin:0 15px 16px}
 }
+
+/* Notícias e comunicados do FloasSMP */
+#announcement-banner{position:absolute;z-index:8;top:41px;left:50%;transform:translateX(-50%);max-width:min(720px,75vw);width:fit-content;min-width:280px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:12px 16px;border:1px solid #c8ad76;border-left:4px solid #e4bc67;border-radius:7px;background:#171b24ef;color:#f8e9c0;box-shadow:0 7px 32px #0009;backdrop-filter:blur(8px);font-size:12px;line-height:1.45}
+#announcement-banner span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#announcement-banner small{flex:none;font-size:10px;white-space:nowrap;opacity:.82}
+#announcement-banner:hover{background:#343028;border-color:#efce86}
+.news-feed{display:grid;gap:12px;margin:14px 0 22px}
+.news-card{padding:14px 15px;border:1px solid #51505a;border-left:3px solid #c3a067;border-radius:7px;background:#20242ce6}
+.news-card.news-unread{background:#2c2b30;border-left-color:#e2c37f}
+.news-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.news-card-head strong{font-size:14px;line-height:1.4}
+.news-when{color:#b9bac1;font-size:11px;white-space:nowrap;flex:none}
+.news-body{margin:9px 0;color:#dce1e7;line-height:1.55;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.news-footer{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:9px;color:#bdc2ca;font-size:11px}
+.news-active{color:#f1d392}
+.news-counts{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.news-pill{font-size:11px;border:1px solid #625c50;background:#292926;border-radius:4px;padding:4px 7px;color:#e8d5ac}
+.news-detail{margin-top:11px;color:#e6dcc7;font-size:12px}
+.news-detail summary{cursor:pointer}
+.news-changes{list-style:none;padding:0;margin:12px 0 0;max-height:270px;overflow:auto;display:grid;gap:7px}
+.news-changes li{display:flex;align-items:baseline;gap:8px;color:#d2d9e1;overflow-wrap:anywhere}
+.news-action{flex:none;color:#f5d99f;font-size:10px;font-weight:bold}
+.news-action.removed{color:#efb2aa}.news-action.added{color:#a6e3ac}
+.news-path{font-size:11px;overflow-wrap:anywhere}
+.news-card>.quiet-btn{margin-top:12px}
+@media(max-width:900px){#announcement-banner{top:38px;max-width:92vw}}
