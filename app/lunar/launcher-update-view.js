@@ -3,7 +3,18 @@
     const api=window.lunar
     const el=id=>document.getElementById(id)
     const status=el('launcher-update-status'),progress=el('launcher-update-progress'),manual=el('download-launcher-manually'),check=el('check-launcher-update')
-    const flags=document.querySelectorAll('[data-launcher-ready]')
+    const updateDialog=el('launcher-update-dialog')
+    const updateTitle=el('update-center-title'),updateDescription=el('update-center-description')
+    const updateStage=el('update-center-stage'),updatePercent=el('update-center-percent')
+    const updateTrack=el('update-center-track'),updateFill=el('update-center-fill')
+    const updateFootnote=el('update-center-footnote'),backgroundButton=el('update-center-background')
+    let backgrounded=false,previousPhase=''
+    backgroundButton.addEventListener('click',()=>{backgrounded=true;if(updateDialog.open)updateDialog.close()})
+    updateDialog.addEventListener('cancel',event=>{
+        // Downloading should not block account access or Minecraft operations.
+        if(previousPhase==='applying')event.preventDefault()
+        else backgrounded=true
+    })
     const messages={
         idle:'Pronto para procurar atualizações.', checking:'Procurando uma nova versão…',
         downloading:'Baixando a atualização em segundo plano.', ready:'O launcher vai reiniciar assim que as operações em andamento terminarem.',
@@ -20,15 +31,37 @@
         if(status.textContent!==text)status.textContent=text
         progress.hidden=phase!=='downloading'
         if(pct===null)progress.removeAttribute('value');else progress.value=pct
-        // The live banners announce at most ten progress steps. The detailed progress bar remains exact.
+        // Display the exact progress in the center, not in the window's title bar.
         const visible=['downloading','ready','applying'].includes(phase)
-        const banner=phase==='downloading'
-            ? 'Baixando a atualização'+(pct===null?'':' · '+(Math.floor(pct/10)*10)+'%')+'. O launcher vai reabrir automaticamente.'
-            : text
-        for(const flag of flags){
-            if(visible&&flag.textContent!==banner)flag.textContent=banner
-            flag.hidden=!visible
+        if(phase==='downloading'){
+            updateTitle.textContent='Atualizando o launcher'
+            updateDescription.textContent=version?'Preparando a versão '+version+' para você.':'Baixando uma nova versão do FloasSMP.'
+            updateStage.textContent='Baixando atualização'
+            updateFootnote.textContent='O launcher vai reabrir automaticamente quando estiver pronto.'
+            updatePercent.textContent=pct===null?'…':Math.round(pct)+'%'
+            updateFill.style.width=pct===null?'35%':pct+'%'
+            updateTrack.classList.toggle('indeterminate',pct===null)
+            if(pct===null)updateTrack.removeAttribute('aria-valuenow')
+            else updateTrack.setAttribute('aria-valuenow',String(Math.round(pct)))
+            backgroundButton.hidden=false
+        }else if(phase==='ready'||phase==='applying'){
+            updateTitle.textContent=phase==='ready'?'Download concluído!':'Instalando atualização'
+            updateDescription.textContent=phase==='ready'?'Tudo pronto para instalar a versão '+(version||'nova')+'.':'Aplicando os arquivos. Não feche o launcher.'
+            updateStage.textContent=phase==='ready'?'Aguardando reinício':'Finalizando instalação'
+            updatePercent.textContent=phase==='ready'?'100%':'✓'
+            updateFill.style.width='100%'
+            updateTrack.classList.remove('indeterminate')
+            updateTrack.setAttribute('aria-valuenow','100')
+            updateFootnote.textContent=phase==='ready'?'O aplicativo será reiniciado assim que possível.':'O FloasSMP abrirá automaticamente.'
+            backgroundButton.hidden=phase==='applying'
         }
+        if(phase==='applying'&&previousPhase!=='applying')backgrounded=false
+        if(visible&&!backgrounded&&!updateDialog.open){
+            // A modal dialog sits above the account welcome screen as well.
+            try{updateDialog.showModal()}catch{}
+        }else if(!visible&&updateDialog.open)updateDialog.close()
+        if(!visible)backgrounded=false
+        previousPhase=phase
         check.disabled=!api?.checkLauncherUpdate||['checking','downloading','ready','applying','unavailable'].includes(phase)
         manual.hidden=!api?.openLauncherDownload||!['error','unavailable'].includes(phase)
     }
