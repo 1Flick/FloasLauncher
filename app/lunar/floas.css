@@ -176,3 +176,9 @@ body{background:#101122;color:var(--ink)}
  #home #launcher-menu{max-height:56vh}
 }
 @media(prefers-reduced-motion:reduce){.top-quick-actions .quick-action,.launcher-menu-toggle{transition:none}}
+
+/* Override the former compact banner's generic span truncation. */
+#home #announcement-banner .announcement-copy{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial;min-width:0;flex:1}
+#home #announcement-banner .announcement-glyph{display:grid;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+#home #announcement-banner .announcement-kicker{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+#home #announcement-banner .announcement-expand{display:inline-flex;align-items:center;justify-content:center;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
