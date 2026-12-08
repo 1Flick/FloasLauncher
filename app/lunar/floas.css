@@ -182,3 +182,46 @@ body{background:#101122;color:var(--ink)}
 #home #announcement-banner .announcement-glyph{display:grid;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
 #home #announcement-banner .announcement-kicker{display:block;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
 #home #announcement-banner .announcement-expand{display:inline-flex;align-items:center;justify-content:center;overflow:visible;-webkit-line-clamp:unset;-webkit-box-orient:initial}
+
+/* FloasSMP lily-themed staff notice: title, description, and drifting petals. */
+#home #announcement-banner {
+  min-height:97px;padding:14px 22px 14px 17px;overflow:hidden;
+  border:1px solid #a99bcc74;border-left:3px solid #c9a7f3;
+  background:radial-gradient(ellipse at 82% -27%,#9379c030,transparent 55%),linear-gradient(110deg,#161424f7,#211a35f1 54%,#161326f6);
+  box-shadow:0 14px 39px #05040cc8,0 0 0 1px #d9c1ff0a inset;
+}
+#home #announcement-banner .announcement-copy {display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative;z-index:2;min-width:0;flex:1}
+#home #announcement-banner .announcement-kicker{font:700 9px/1.3 system-ui;letter-spacing:.19em;color:#bfb1df;margin:0}
+#home #announcement-banner #announcement-banner-title {
+  display:block;max-width:100%;font:600 clamp(16px,1.65vw,22px)/1.22 Georgia,'Times New Roman',serif;
+  color:#faf4ff;letter-spacing:-.02em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+#home #announcement-banner #announcement-banner-content {
+  display:-webkit-box;max-width:100%;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  color:#cfc5e0;font:400 11.5px/1.47 system-ui,'Segoe UI',sans-serif;letter-spacing:0;white-space:normal;
+}
+#home #announcement-banner .announcement-glyph {
+  flex:0 0 46px;width:46px;height:46px;border-radius:14px;
+  background:radial-gradient(circle at 48% 32%,#9e80c963,#483560a0 74%);
+  border:1px solid #c3a8ec73;box-shadow:0 0 20px #c8a4ff16,inset 0 1px #ffffff26;
+}
+#home #announcement-banner .announcement-glyph .ico{width:23px;height:23px;color:#e9d8ff}
+#home #announcement-banner .announcement-expand{position:relative;z-index:3}
+#home #announcement-banner .announcement-petals{position:absolute;right:33px;top:0;bottom:0;width:117px;overflow:hidden;pointer-events:none;opacity:.58}
+#home #announcement-banner .announcement-petals i{
+  position:absolute;display:block;width:12px;height:18px;
+  border:1px solid #e6c9ff5c;border-radius:100% 0 100% 0;
+  background:linear-gradient(130deg,#c7abed55,#f0d8ff19);transform:rotate(26deg);
+  animation:floas-notice-petal 8s linear infinite;
+}
+#home #announcement-banner .announcement-petals i:nth-child(1){left:18px;top:6px;animation-delay:-2s}
+#home #announcement-banner .announcement-petals i:nth-child(2){left:72px;top:35px;width:9px;height:14px;animation-delay:-5s}
+#home #announcement-banner .announcement-petals i:nth-child(3){left:40px;top:75px;width:8px;height:11px;animation-delay:-7s}
+@keyframes floas-notice-petal{
+  0%{transform:translateY(-30px) rotate(20deg);opacity:0}
+  20%{opacity:.7}
+  85%{opacity:.48}
+  100%{transform:translateY(118px) translateX(-25px) rotate(160deg);opacity:0}
+}
+@media(max-width:950px){#home #announcement-banner{min-height:81px;padding:11px 14px;gap:10px}#home #announcement-banner .announcement-glyph{flex-basis:38px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){#home #announcement-banner .announcement-petals i{animation:none}}
