@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FloasSMP Launcher</title>
-  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
+  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
 </head>
 <body data-entry-pending>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -75,6 +75,18 @@
         </div>
       </section>
     </div>
+    <aside id="social-rail" class="social-rail" hidden aria-label="Amigos do FloasSMP">
+      <div class="social-rail-head"><span><strong>Amigos</strong><small id="social-online-count">Comunidade</small></span><button type="button" id="social-rail-close" title="Fechar amigos" aria-label="Fechar amigos">×</button></div>
+      <div id="social-rail-status" class="social-rail-status" role="status"></div>
+      <div id="social-friends-list" class="social-friends-list"></div>
+      <div class="social-rail-foot"><button type="button" id="social-refresh">Atualizar</button><button type="button" id="social-open-website">Abrir comunidade</button></div>
+    </aside>
+    <section id="social-chat" class="social-chat" hidden aria-label="Chat com amigo">
+      <header><div><strong id="social-chat-name">Conversa</strong><small>Mensagens privadas • Floas</small></div><button type="button" id="social-chat-close" aria-label="Fechar conversa">×</button></header>
+      <div id="social-chat-messages" class="social-chat-messages" role="log" aria-live="polite"></div>
+      <form id="social-chat-form"><textarea id="social-chat-input" maxlength="1800" rows="2" placeholder="Escreva uma mensagem..." aria-label="Escrever mensagem"></textarea><button type="submit">Enviar</button></form>
+    </section>
+    <button id="social-friends-shortcut" type="button" class="social-friends-shortcut" aria-label="Abrir lista de amigos" title="Amigos e conversas"><svg class="ico" aria-hidden="true"><use href="#ico-friends"/></svg></button>
     <div class="version" id="profile-version" hidden></div>
     <button class="scene-station" data-panel="scenes"><svg class="ico" aria-hidden="true"><use href="#ico-mountain"/></svg><span id="scene-caption">Portal do Tempo</span><b aria-hidden="true">›</b></button>
     <section class="start-menu" aria-label="Iniciar jogo">
