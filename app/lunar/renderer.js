@@ -510,8 +510,10 @@ function drawAccount() {
     $('welcome-cancel').hidden = !waiting
     $('welcome-cancel').disabled = !signOutApi
     $('add-account').disabled = !accountReady || !account.available || !signInApi || waiting || authLock
-    $('welcome-local').disabled = true
-    $('choose-local').disabled = true
+    $('welcome-local').hidden = false
+    $('welcome-local').disabled = !accountReady || authLock || waiting || gameSession.busy || !api?.localProfile
+    $('choose-local').hidden = false
+    $('choose-local').disabled = !accountReady || authLock || waiting || gameSession.busy || !api?.localProfile
     drawAccountList()
     drawEditor()
     drawPack()
@@ -598,12 +600,12 @@ function drawEditor() {
     $('credential-status').textContent=creating && pw && !validPw ? 'A senha não atende às regras acima.' : creating && mismatch ? 'As senhas não coincidem.' : ''
     $('local-password').setAttribute('aria-invalid',String(creating && !!pw && !validPw))
     $('local-confirm').setAttribute('aria-invalid',String(creating && mismatch))
-    $('local-form-title').textContent=creating?'Criar conta Lunar':'Entrar na conta Lunar'
-    $('local-form-hint').textContent='O cadastro e o login precisam de internet. Use o mesmo nickname e senha em qualquer PC com o launcher.'
+    $('local-form-title').textContent=creating?'Criar conta local':'Entrar na conta local'
+    $('local-form-hint').textContent='Crie uma conta local com nickname e senha antes de entrar. O cadastro fica protegido no servidor Floas. É necessária internet para autenticar.'
     $('password-label').textContent=creating?'Crie uma senha Lunar':'Senha da conta Lunar'
     $('local-name').readOnly=loggingIn && !!accountEditor.id
     $('name-rule').hidden=loggingIn
-    $('local-submit').textContent=creating?'Criar conta Lunar':'Entrar'
+    $('local-submit').textContent=creating?'Registrar nickname':'Entrar na conta local'
     $('local-submit').disabled=locked || !!msg || (creating && (!validPw || !confirm || pw!==confirm)) || (loggingIn && !pw)
     $('local-name').setAttribute('aria-invalid',String(!!msg && typed)); $('name-status').dataset.error=String(!!msg)
     $('name-status').textContent=typed ? msg || (loggingIn?'':'Nickname válido.') : ''
@@ -663,7 +665,7 @@ $('account-list').addEventListener('click',event=>{
     if(action==='login')activateEditor(action,id)
     else manageAccount(action,id?{id}:{})
 })
-$('add-account').addEventListener('click',()=>accountAction('in'))
+$('add-account').addEventListener('click',()=>activateEditor('pick'))
 $('choose-local').addEventListener('click',()=>activateEditor('login'))
 $('local-login-tab').addEventListener('click',()=>activateEditor('login'))
 $('local-create-tab').addEventListener('click',()=>activateEditor('create'))
