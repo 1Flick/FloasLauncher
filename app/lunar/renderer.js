@@ -677,6 +677,7 @@ async function readGame() {
     $('game-detail').textContent = 'Lendo as opções da instância…'
     document.querySelectorAll('[data-folder]').forEach(button=>{button.disabled=!state.instance || !api?.openFolder})
     readRuntime(rev)
+    void readPerformance()
     try {
         const model = await api?.gameSettings?.()
         if(rev!==gameRead) return
@@ -712,6 +713,29 @@ $('copy-diagnostics').addEventListener('click',async()=>{
     if(!api?.copyDiagnostics) return
     try{const result=await api.copyDiagnostics();showNotice(result?.message || 'Diagnóstico copiado.',!result?.ok)}
     catch(e){showNotice(e?.message || 'Não foi possível copiar o diagnóstico.',true)}
+})
+
+let performanceBusy=false
+async function readPerformance(){
+    if(!api?.performance)return
+    try{
+        const data=await api.performance()
+        const select=$('performance-profile')
+        select.value=data.mode||'auto';select.disabled=performanceBusy||gameSession.busy
+        $('save-performance').disabled=performanceBusy||gameSession.busy
+        const labels={economy:'Econômico',balanced:'Equilibrado',high:'Alto desempenho'}
+        $('performance-detail').textContent='Detectado: '+(data.totalGiB||'?')+' GB RAM · '+(data.logicalCores||'?')+' threads. Perfil sugerido: '+(labels[data.recommended]||'não identificado')+'. Aplicado na próxima partida: '+(labels[data.effective]||'—')+'.'
+    }catch(e){$('performance-detail').textContent='Falha ao detectar perfil: '+(e.message||'indisponível')}
+}
+$('save-performance').addEventListener('click',async()=>{
+    if(performanceBusy||gameSession.busy||!api?.setPerformance)return
+    performanceBusy=true;$('save-performance').disabled=true
+    try{
+        const result=await api.setPerformance($('performance-profile').value)
+        showNotice(result.message||'Perfil salvo.',!result.ok)
+        await readPerformance()
+    }catch(e){showNotice(e.message||'Não foi possível salvar o perfil.',true)}
+    finally{performanceBusy=false;$('save-performance').disabled=false}
 })
 
 let runtimeBusy = false
