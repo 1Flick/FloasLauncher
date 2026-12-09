@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-label="Flor Floas SMP">
+<g stroke="#1a1034" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#faf0e6" d="M127 167C98 143 101 91 129 27c29 44 42 99-2 140Z"/>
+<path fill="#f5e7e0" d="M126 172C86 140 47 148 16 94c52-20 94 1 110 78Z"/>
+<path fill="#faf0e6" d="M130 171c34-38 81-32 109-81-61-17-98 7-109 81Z"/>
+<path fill="#f5e7e0" d="M128 172C86 151 50 158 26 192c53 22 89 15 102-20Z"/>
+<path fill="#fff2e5" d="M128 173c35-23 77-18 102 21-46 20-84 16-102-21Z"/>
+<path fill="#9f7bd7" stroke="none" d="M131 125c-8-23-4-49 2-74 15 38 15 52-2 74ZM47 104c34 12 53 26 67 49-19-13-39-19-67-49ZM206 102c-31 12-51 26-64 49 17-13 38-21 64-49ZM50 189c29-21 44-20 69-15-20 18-40 20-69 15ZM204 190c-23-15-44-17-67-14 15 20 36 23 67 14Z"/>
+<path fill="#61a3af" d="M125 199c-23-20-57-22-87 13 37 8 65 3 87-13ZM131 199c28-23 62-20 89 13-42 7-67-1-89-13Z"/>
+</g>
+<path d="M128 179v54" stroke="#61a3af" stroke-width="10" stroke-linecap="round"/>
+<g fill="none" stroke="#ffc751" stroke-width="9" stroke-linecap="round"><path d="M128 168l-19-57M128 168l16-73M128 168l30-45"/></g>
+<g fill="#ffc751" stroke="#1a1034" stroke-width="6"><circle cx="109" cy="110" r="12"/><circle cx="144" cy="93" r="12"/><circle cx="158" cy="123" r="12"/></g>
+</svg>
