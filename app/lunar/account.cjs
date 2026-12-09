@@ -180,7 +180,7 @@ function createAccountService({clientId:registeredId='',dataDir,safeStorage,shel
         checkExpiry()
         const nick=kind==='microsoft'?cachedMS?.name:kind==='local'?localGrant?.username:null
         return {configured:!!clientId,available:!!clientId,authMode:authMode(clientId),signedIn:!!nick,
-            provider:nick?(kind==='local'?'lunar':kind):null,displayName:nick||null,status:active||restore?'waiting':nick?'signedIn':'signedOut',
+            provider:nick?(kind==='local'?'lunar':kind):null,displayName:nick||null,minecraftUuid:kind==='microsoft'&&cachedMS?.uuid||null,status:active||restore?'waiting':nick?'signedIn':'signedOut',
             rememberAvailable:vault.available(),rememberMessage,
             activeLocalId:kind==='local'?localGrant?.id||null:null,
             localProfiles:history.names().map(username=>({id:idFor(username),username,uuid:offlineUuid(username),type:'lunar'})),
