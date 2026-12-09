@@ -21,14 +21,15 @@ async function main(){
  const [logo,flower]=await Promise.all([download('floas-logo-final.webp'),download('floas-flor-final.webp')])
  await fs.writeFile(path.join(assetDir,'floas-logo-final.webp'),logo)
  await fs.writeFile(path.join(assetDir,'floas-flor-final.webp'),flower)
- const bg=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
- <defs><radialGradient id="bg"><stop stop-color="#291044"/><stop offset="1" stop-color="#100723"/></radialGradient></defs>
- <rect x="4" y="4" width="248" height="248" rx="45" fill="url(#bg)" stroke="#a25de0" stroke-width="7"/>
- <rect x="11" y="11" width="234" height="234" rx="39" fill="none" stroke="#d7a6ff" stroke-opacity=".46" stroke-width="2"/>
- </svg>`)
- const scaled=await sharp(logo).resize({width:228,height:190,fit:'inside',withoutEnlargement:true}).png().toBuffer()
- const metadata=await sharp(scaled).metadata()
- const icon=await sharp(bg).composite([{input:scaled,left:Math.round((256-metadata.width)/2),top:Math.round((256-metadata.height)/2)}]).png().toBuffer()
+ // Use the exact rounded, purple Discord-style artwork chosen for the launcher.
+ // The base64 source is committed in Git so the actual app icon stays reproducible.
+ const encoded=(await fs.readFile(path.join(assetDir,'floas-launcher-square.webp.base64'),'utf8')).trim()
+ if(!/^[A-Za-z0-9+/]+=*$/.test(encoded))throw Error('Invalid official launcher icon source')
+ const originalIcon=Buffer.from(encoded,'base64')
+ const iconMetadata=await sharp(originalIcon).metadata()
+ if(iconMetadata.width!==128||iconMetadata.height!==128||iconMetadata.format!=='webp')throw Error('Invalid official icon')
+ const icon=await sharp(originalIcon).resize(256,256).png().toBuffer()
+ await fs.writeFile(path.join(assetDir,'floas-launcher-square.webp'),originalIcon)
  for(const filename of ['build/icon.png','app/lunar/assets/floas-icon.png','app/lunar/assets/floas-mark-2026.png']){
   await fs.writeFile(path.join(root,filename),icon)
  }
