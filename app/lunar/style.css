@@ -87,3 +87,8 @@ dialog[open]{animation:drawer-in .2s ease-out}dialog::backdrop{background:#05090
 .news-path{font-size:11px;overflow-wrap:anywhere}
 .news-card>.quiet-btn{margin-top:12px}
 @media(max-width:900px){#announcement-banner{top:38px;max-width:92vw}}
+
+/* Real Minecraft Java skin head when the Microsoft profile is active. */
+.avatar-pixel.has-minecraft-skin{background:#273d58;overflow:hidden}
+.avatar-pixel.has-minecraft-skin:before{display:none!important}
+.avatar-pixel .minecraft-skin-head{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
