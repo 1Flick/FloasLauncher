@@ -374,7 +374,6 @@ body{background:#101122;color:var(--ink)}
 @media(max-width:870px){#home .game-title-brand{width:min(450px,51vw);top:clamp(65px,13vh,105px)}}
 @media(max-width:590px){#home .game-title-brand{width: min(70vw,340px);max-width:70vw;top:16vh}#home .game-title-brand .title-sub{font-size:14px;margin-top:-3px}}
 
-/* Logo without the purple square: converted from the official artwork in brand-transparency.js. */
-.brand-hero-logo,.welcome-brand-logo{visibility:hidden}
-.brand-hero-logo.floas-transparent-ready,.welcome-brand-logo.floas-transparent-ready{visibility:visible}
+/* Official purple Floas branding: clean transparent images, no old backdrop masks. */
+.brand-hero-logo,.welcome-brand-logo{visibility:visible!important}
 .window-brand img,.announcement-glyph img,.update-center-mark img{object-fit:contain!important;background:transparent!important;border-radius:0!important}
