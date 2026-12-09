@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-launcher-brand="1">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.discordapp.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://cdn.discordapp.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FloasSMP Launcher</title>
-  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link href="social.css" rel="stylesheet"><link rel="icon" href="assets/floas-mark-2026.png"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
+  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link href="social.css" rel="stylesheet"><link rel="icon" href="assets/floas-lily-clean.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script><script src="brand-transparency.js" defer></script>
 </head>
 <body data-entry-pending>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -39,13 +39,13 @@
   <main id="home" aria-label="Menu principal" inert>
     <div class="scene" aria-hidden="true"><div id="panorama-surface"></div></div>
     <div id="forum-navigation" class="forum-navigation" hidden><button id="forum-back" type="button">‹ Voltar ao launcher</button><strong>Fórum FloasSMP</strong></div>
-    <div class="native-bar"><div class="window-brand"><img src="assets/floas-mark-2026.png" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
+    <div class="native-bar"><div class="window-brand"><img src="assets/floas-lily-clean.svg" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
       <button data-window="minimize" aria-label="Minimizar"><svg class="ico"><use href="#ico-dash"/></svg></button>
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
       <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
     </div></div>
     <button type="button" id="announcement-banner" data-panel="announcements" hidden aria-label="Abrir anúncio publicado pela staff">
-      <span class="announcement-glyph" aria-hidden="true"><img src="assets/floas-mark-2026.png" alt=""></span>
+      <span class="announcement-glyph" aria-hidden="true"><img src="assets/floas-lily-clean.svg" alt=""></span>
       <span class="announcement-copy"><span class="announcement-kicker">✦ COMUNICADO DA EQUIPE</span><strong id="announcement-banner-title"></strong><span id="announcement-banner-content"></span></span><span class="announcement-petals" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="announcement-expand" aria-hidden="true"><svg class="ico"><use href="#ico-navigate"/></svg></span>
     </button>
@@ -215,7 +215,7 @@
   </dialog>
   <dialog id="launcher-update-dialog" aria-labelledby="update-center-title" aria-describedby="update-center-description">
     <div class="update-center-content">
-      <div class="update-center-mark" aria-hidden="true"><img src="assets/floas-mark-2026.png" alt=""><span class="update-center-orbit"></span></div>
+      <div class="update-center-mark" aria-hidden="true"><img src="assets/floas-lily-clean.svg" alt=""><span class="update-center-orbit"></span></div>
       <div class="update-center-eyebrow">FLOASSMP · ATUALIZAÇÃO</div>
       <h2 id="update-center-title">Atualizando o launcher</h2>
       <p id="update-center-description">Preparando uma versão melhor do FloasSMP…</p>
