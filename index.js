@@ -385,7 +385,7 @@ function openForumWindow(page='/forum'){
     const win=new BrowserWindow({
         title:'Comunidade • FloasSMP',width:1030,height:790,minWidth:760,minHeight:600,
         parent:mainWindow||undefined,modal:false,show:false,autoHideMenuBar:true,
-        icon:path.join(assets,'assets','floas-icon.png'),
+        icon:path.join(assets,'assets','floas-mark-2026.png'),
         webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
             webviewTag:false,partition:'persist:floas-forum'}
     })
@@ -404,7 +404,7 @@ function showLauncher() {
     const win = new BrowserWindow({
         title: 'FloasSMP Launcher', width: 1180, height: 780, minWidth: 850, minHeight: 600,
         backgroundColor: '#101123', frame: false, show: false, autoHideMenuBar: true,
-        icon: path.join(assets, 'assets', 'floas-icon.png'),
+        icon: path.join(assets, 'assets', 'floas-mark-2026.png'),
         webPreferences: {
             preload: path.join(assets, 'bridge.cjs'), sandbox: true,
             nodeIntegration: false, contextIsolation: true, webviewTag: false

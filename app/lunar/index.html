@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.discordapp.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FloasSMP Launcher</title>
-  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link href="social.css" rel="stylesheet"><link rel="icon" href="assets/lirio.svg"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
+  <link href="style.css" rel="stylesheet"><link href="floas.css" rel="stylesheet"><link href="social.css" rel="stylesheet"><link rel="icon" href="assets/floas-mark-2026.png"><script src="panoramas.js" defer></script><script src="ram-input.js" defer></script><script src="renderer.js" defer></script><script src="news-view.js" defer></script><script src="social-view.js" defer></script><script src="installed-view.js" defer></script><script src="launcher-update-view.js" defer></script>
 </head>
 <body data-entry-pending>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -39,13 +39,13 @@
   <main id="home" aria-label="Menu principal" inert>
     <div class="scene" aria-hidden="true"><div id="panorama-surface"></div></div>
     <div id="forum-navigation" class="forum-navigation" hidden><button id="forum-back" type="button">‹ Voltar ao launcher</button><strong>Fórum FloasSMP</strong></div>
-    <div class="native-bar"><div class="window-brand"><img src="assets/lirio.svg" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
+    <div class="native-bar"><div class="window-brand"><img src="assets/floas-mark-2026.png" alt="">FloasSMP</div><span class="launcher-ready-bar" data-launcher-ready role="status" hidden></span><div class="window-controls">
       <button data-window="minimize" aria-label="Minimizar"><svg class="ico"><use href="#ico-dash"/></svg></button>
       <button data-window="maximize" aria-label="Maximizar ou restaurar"><svg class="ico"><use href="#ico-max"/></svg></button>
       <button data-window="close" aria-label="Fechar"><svg class="ico"><use href="#ico-close"/></svg></button>
     </div></div>
     <button type="button" id="announcement-banner" data-panel="announcements" hidden aria-label="Abrir anúncio publicado pela staff">
-      <span class="announcement-glyph" aria-hidden="true"><img src="assets/lirio.svg" alt=""></span>
+      <span class="announcement-glyph" aria-hidden="true"><img src="assets/floas-mark-2026.png" alt=""></span>
       <span class="announcement-copy"><span class="announcement-kicker">✦ COMUNICADO DA EQUIPE</span><strong id="announcement-banner-title"></strong><span id="announcement-banner-content"></span></span><span class="announcement-petals" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="announcement-expand" aria-hidden="true"><svg class="ico"><use href="#ico-navigate"/></svg></span>
     </button>
@@ -58,7 +58,7 @@
     </nav>
     <button id="player-hud" data-panel="account"><span class="avatar-pixel" aria-hidden="true"></span><span><small>JOGADOR</small><strong id="hud-name">Sem sessão</strong></span><svg class="ico" aria-hidden="true"><use href="#ico-navigate"/></svg></button>
     </div>
-    <h1 class="game-title"><span class="title-mark"><img src="assets/lirio.svg" alt="">FloasSMP</span><span class="title-sub">Portal do jogador</span></h1>
+    <h1 class="game-title game-title-brand"><img class="brand-hero-logo" src="assets/floas-logo-2026.webp" alt="Floas SMP — flor lilás e lua crescente"><span class="title-sub">Portal do jogador</span></h1>
 
     <div id="launcher-menu-backdrop" hidden aria-hidden="true"></div>
     <div class="launcher-menu-anchor">
@@ -215,7 +215,7 @@
   </dialog>
   <dialog id="launcher-update-dialog" aria-labelledby="update-center-title" aria-describedby="update-center-description">
     <div class="update-center-content">
-      <div class="update-center-mark" aria-hidden="true"><img src="assets/lirio.svg" alt=""><span class="update-center-orbit"></span></div>
+      <div class="update-center-mark" aria-hidden="true"><img src="assets/floas-mark-2026.png" alt=""><span class="update-center-orbit"></span></div>
       <div class="update-center-eyebrow">FLOASSMP · ATUALIZAÇÃO</div>
       <h2 id="update-center-title">Atualizando o launcher</h2>
       <p id="update-center-description">Preparando uma versão melhor do FloasSMP…</p>
@@ -228,7 +228,7 @@
     </div>
   </dialog>
   <dialog id="welcome" aria-labelledby="welcome-title">
-    <div class="welcome-banner"><div class="welcome-wordmark"><img src="assets/lirio.svg" alt=""><span>FloasSMP</span></div><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+    <div class="welcome-banner"><div class="welcome-wordmark"><img class="welcome-brand-logo" src="assets/floas-logo-2026.webp" alt="Floas SMP"></div><button type="button" class="close-btn access-close" data-window="close" aria-label="Fechar launcher" title="Fechar launcher"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
     <div class="welcome-content"><h2 id="welcome-title" tabindex="-1" autofocus>Verificando sessão…</h2>
       <p id="welcome-description" hidden></p>
       <button id="welcome-sign-in" class="welcome-primary" disabled><svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg><span>Verificando conta…</span></button>

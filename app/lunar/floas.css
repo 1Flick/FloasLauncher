@@ -361,3 +361,15 @@ body{background:#101122;color:var(--ink)}
   #home .launcher-header-actions #player-hud{max-width:95px}
   #home #announcement-banner{top:99px}
 }
+
+/* Official Floas SMP flower and crescent artwork, December 2026.
+   Existing purple/cream palette and background panoramas remain unchanged. */
+#home .game-title-brand{max-width:min(580px,52vw);width:min(580px,52vw);top:clamp(60px,10.5vh,120px);text-align:left}
+#home .brand-hero-logo{width:100%;height:auto;max-height:min(56vh,470px);object-fit:contain;object-position:left center;display:block;filter:drop-shadow(0 12px 25px #0c072b6b)}
+#home .game-title-brand .title-sub{margin-top:-8px;padding-left:0;text-align:center;font-size:clamp(15px,1.7vw,24px);color:#f5eafa}
+.window-brand img{width:25px;height:25px;object-fit:cover;border-radius:4px}
+#home .announcement-glyph img{height:26px;width:26px;object-fit:contain}
+.welcome-banner .welcome-wordmark{width:min(260px,70%);height:100%}
+.welcome-banner .welcome-wordmark .welcome-brand-logo{width:100%;height:100%;max-width:none;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 9px #0b0927a0)}
+@media(max-width:870px){#home .game-title-brand{width:min(450px,51vw);top:clamp(65px,13vh,105px)}}
+@media(max-width:590px){#home .game-title-brand{width: min(70vw,340px);max-width:70vw;top:16vh}#home .game-title-brand .title-sub{font-size:14px;margin-top:-3px}}
