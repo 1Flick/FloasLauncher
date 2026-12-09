@@ -1,5 +1,9 @@
 # FloasSMP Launcher
 
+![Nova marca Floas SMP — flor e lua](app/lunar/assets/floas-logo-2026.webp)
+
+**Versão 3.8.8.** Identidade visual oficial atualizada no launcher e no site sem alterar as funcionalidades. O ícone do executável é gerado de `build/icon.png` e a marca completa está em `app/lunar/assets/floas-logo-2026.webp`.
+
 Launcher portátil do FloasSMP para Windows x64. Ao abrir, o launcher consulta o canal do modpack. Ao clicar em **Jogar**, o instalador verifica os arquivos, baixa os necessários e preserva as preferências locais de mods opcionais.
 
 A partir da versão 3.7.5, cada entrada de mod no `canal.json` do site informa se o jogador pode desligá-lo. Quem publica o pack pode mudar essa classificação sem gerar outro executável.
@@ -21,7 +25,7 @@ npm run test:ui
 npm run dist:win
 ```
 
-O portátil é gerado em `dist/FloasSMP-Launcher-3.7.6-Windows.exe`. O botão de cada mod usa sua classificação no pack, o registro de instalação e o SHA-256 do arquivo no perfil do jogador.
+O portátil é gerado em `dist/FloasSMP-Launcher-3.8.8-Windows.exe`. O botão de cada mod usa sua classificação no pack, o registro de instalação e o SHA-256 do arquivo no perfil do jogador.
 
 ## Como definir os mods opcionais no site
 
