@@ -27,6 +27,10 @@ jobs:
           if ((Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash -ne $hash) { throw 'SHA-256 do mod de teste divergente.' }
           "FLOAS_E2E_OPTIONAL_JAR=$jar" >> $env:GITHUB_ENV
       - run: npm run test:ui
+      - name: Gerar ícone transparente para Windows
+        run: |
+          npm install --no-save @resvg/resvg-js@2.6.2
+          node tools/render-floas-icon.cjs
       - run: npm run dist:win
       - name: Testar o aplicativo empacotado
         run: node tools/smoke.cjs --pacote
