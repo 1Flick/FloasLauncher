@@ -4,13 +4,15 @@ permissions:
   contents: read
 concurrency:
   group: floas-windows-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,3 +41,56 @@ jobs:
           name: FloasSMP-Launcher-Windows
           path: dist/FloasSMP-Launcher-*-Windows.exe
           if-no-files-found: error
+  release:
+    name: Publicar versão estável
+    needs: build
+    if: github.repository == '1Flick/FloasLauncher' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Conferir a versão aprovada na main
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          version_at() {
+            gh api "$repo/contents/package.json?ref=$1" --jq .content | base64 -d | jq -er .version
+          }
+          current="$(version_at "$GITHUB_SHA")"
+          previous="$(version_at "$PREVIOUS")"
+          format='^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$'
+          [[ "$current" =~ $format && "$previous" =~ $format ]]
+          if ! dpkg --compare-versions "$current" gt "$previous"; then
+            echo "Versão mantida ou anterior. Nada a publicar."
+            exit 0
+          fi
+          newest="$(gh api "$repo/releases?per_page=100" --jq '[.[] | select(.draft==false and .prerelease==false) | .tag_name | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$")) | ltrimstr("v")] | .[]' | sort -V | tail -1)"
+          if [[ -n "$newest" ]] && ! dpkg --compare-versions "$current" gt "$newest"; then
+            echo "Esta versão já foi publicada ou superada."
+            exit 0
+          fi
+          echo "value=$current" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.version.outputs.value != ''
+        with:
+          name: FloasSMP-Launcher-Windows
+          path: release
+      - name: Publicar o executável testado no GitHub Releases
+        if: steps.version.outputs.value != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          set -euo pipefail
+          file="release/FloasSMP-Launcher-$VERSION-Windows.exe"
+          test -f "$file"
+          test "$(head -c 2 "$file")" = MZ
+          sha256sum "$file"
+          gh release create "v$VERSION" "$file" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest --title "FloasSMP Launcher $VERSION" \
+            --notes "Windows x64 · Build $GITHUB_RUN_ID · $GITHUB_SHA"

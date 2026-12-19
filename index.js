@@ -24,7 +24,8 @@ const { createPackNews } = require('./app/lunar/pack-news.cjs')
 const { createAnnouncementClient } = require('./app/lunar/announcements.cjs')
 
 const assets = path.join(__dirname, 'app', 'lunar')
-const page = path.join(assets, 'index.html')
+// Electron loadFile and Node URL encoding differ on Windows paths containing % or brackets.
+const launcherPageURL = pathToFileURL(path.join(assets, 'index.html')).href
 const empty = () => ({ instance: null, mods: [] })
 let mainWindow, forumWindow, embeddedForumView, selectedPath, packs, accounts, accountBoot
 let launcherUpdater, launcherRestart
@@ -94,7 +95,7 @@ function handle(name, action, serial = true) {
     ipcMain.handle('lunar:' + name, (event, ...args) => {
         if (!mainWindow || event.sender !== mainWindow.webContents ||
             event.senderFrame !== mainWindow.webContents.mainFrame ||
-            event.senderFrame.url !== pathToFileURL(page).href) throw new Error('Origem não autorizada.')
+            event.senderFrame.url !== launcherPageURL) throw new Error('Origem não autorizada.')
         const invoke=()=>{
             if (!serial) return action(...args)
             const next=pending.then(()=>action(...args))
@@ -148,7 +149,7 @@ function installHandlers() {
     handle('launcher-update-state',launcherState,false)
     handle('launcher-update-check',()=>{void checkLauncher(true);return null},false)
     handle('launcher-update-website',async()=>{
-        await shell.openExternal('https://floas-smp.squareweb.app/downloads/FloasSMP-Launcher.exe')
+        await shell.openExternal('https://floas-smp.squareweb.app/downloads/FloasSMP-Setup.exe')
         return null
     },false)
     const editRuntime=fn=>async (...args)=>{
@@ -160,7 +161,11 @@ function installHandlers() {
     handle('account', async () => {await accountBoot;return accounts.accountState()}, false)
     handle('sign-in', async remember => {await accountBoot;return accounts.signIn(remember===true)}, false)
     handle('sign-out', () => {launchAbort?.abort();return accounts.signOutAndWait()}, false)
-    handle('local-profile', async (action,payload) => {await accountBoot;if(!['list','selectMicrosoft'].includes(action))return {ok:false,message:'Use sua conta Microsoft para jogar no FloasSMP.'};return accounts.localProfile(action,payload)}, false)
+    handle('local-profile', async (action,payload) => {
+        await accountBoot
+        // The account service validates the action, payload and server-confirmed identity.
+        return accounts.localProfile(action,payload)
+    }, false)
     handle('announcements',()=>announcements.get())
     handle('announcements-refresh',()=>announcements.refresh(),false)
     handle('announcements-read',ids=>announcements.markRead(ids))
@@ -272,7 +277,7 @@ function installHandlers() {
         if(togglingMod)return {ok:false,message:'Aguarde a alteração do mod antes de iniciar o jogo.'}
         if(busyGame())return {ok:false,message:'O launcher já está preparando ou executando o Minecraft.'}
         const session=accounts.getGameSession()
-        if(!session)return {ok:false,message:'Entre com sua conta Microsoft para jogar.'}
+        if(!session)return {ok:false,message:'Entre com uma conta local ou Microsoft para jogar.'}
         // Reserve this launch synchronously, before checking the channel or doing any file I/O.
         const generation=++gameGeneration, ctrl=new AbortController()
         launchAbort=ctrl;launchAccount=session;launchPending=true
@@ -444,7 +449,7 @@ function showLauncher() {
         }
     })
     win.on('closed', () => { if (mainWindow === win){mainWindow=null;accounts.lockLocalSession();if(embeddedForumView){embeddedForumView.webContents.close();embeddedForumView=null}} })
-    win.loadFile(page)
+    win.loadURL(launcherPageURL)
 }
 
 if (!app.requestSingleInstanceLock()) app.quit()
@@ -458,7 +463,7 @@ else {
         try{
             launcherUpdater=createLauncherUpdater({app,userDir:userDir(),onState:status=>{
                 const wc=mainWindow?.webContents
-                if(wc&&!wc.isDestroyed()&&wc.getURL()===pathToFileURL(page).href)wc.send('lunar:launcher-update',status)
+                if(wc&&!wc.isDestroyed()&&wc.getURL()===launcherPageURL)wc.send('lunar:launcher-update',status)
             }})
         }catch{ /* A indisponibilidade do atualizador não impede abrir o launcher. */ }
         prefs=createRuntimePrefs(userDir())

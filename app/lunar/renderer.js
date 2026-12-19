@@ -437,6 +437,7 @@ const storage = {
 let account = {signedIn:false,available:false,provider:null}
 let accountEditor = { mode: 'list', id: null }
 let accountReady = false
+let accountReadFailed = false
 let authLock = false
 let accountReads = 0
 let pollAccount
@@ -499,6 +500,28 @@ function setAccount(next) {
         showWelcome()
     }
 }
+function updateMinecraftHead(){
+    const uuid = account.signedIn && account.provider === 'microsoft' && /^[0-9a-f]{32}$/i.test(account.minecraftUuid||'') ? account.minecraftUuid.toLowerCase() : null
+    const avatars=[$('player-hud').querySelector('.avatar-pixel'),document.querySelector('.profile-head .avatar-pixel')]
+    function updateAvatar(el){
+        if(!el)return
+        if(el.dataset.skinUuid===(uuid||''))return
+        el.dataset.skinUuid=uuid||''
+        el.classList.remove('has-minecraft-skin')
+        el.querySelector('.minecraft-skin-head')?.remove()
+        if(!uuid)return
+        const image=document.createElement('img')
+        image.className='minecraft-skin-head'
+        image.alt=''
+        image.decoding='async'
+        image.onerror=()=>{image.remove();el.classList.remove('has-minecraft-skin')}
+        image.onload=()=>{if(el.dataset.skinUuid===uuid)el.classList.add('has-minecraft-skin')}
+        image.src='https://mc-heads.net/avatar/'+uuid+'/64'
+        el.append(image)
+    }
+    avatars.forEach(updateAvatar)
+    for(const el of document.querySelectorAll('#account-list .account-row[data-type="microsoft"] .avatar-pixel'))updateAvatar(el)
+}
 function drawAccount() {
     const name = account.signedIn ? account.displayName || 'Jogador' : 'Sem sessão'
     const waiting = account.status === 'waiting'
@@ -509,6 +532,7 @@ function drawAccount() {
     const restoreHint=!account.signedIn && account.rememberMessage ? playerMessage(account.rememberMessage,'Não foi possível restaurar sua sessão. Entre novamente.') : ''
     $('hud-name').textContent = $('account-name').textContent = name
     $('player-hud').setAttribute('aria-label','Conta: ' + name)
+    updateMinecraftHead()
     const isLocal = account.signedIn && account.provider === 'lunar'
     $('player-hud').querySelector('small').textContent = isLocal ? 'CONTA LUNAR' : account.signedIn ? 'MICROSOFT' : 'JOGADOR'
     $('active-type').textContent = isLocal ? 'CONTA LUNAR ATIVA' : account.signedIn ? 'CONTA MICROSOFT ATIVA' : 'SEM CONTA ATIVA'
@@ -517,7 +541,7 @@ function drawAccount() {
     const actionLabel = waiting ? 'Aguardando Microsoft…' : 'Entrar com Microsoft'
     $('welcome-title').textContent=accountReady?'Entrar no FloasSMP':'Verificando sessão…'
     $('welcome-sign-in').querySelector('span').textContent = actionLabel
-    const entryHint = restoreHint || (accountReady && !account.available ? 'O login Microsoft está indisponível.' : lastHint)
+    const entryHint = accountReadFailed ? 'Não foi possível comunicar com o launcher. Feche e abra o aplicativo novamente.' : restoreHint || (accountReady && !account.available ? 'O login Microsoft está indisponível.' : lastHint)
     $('welcome-description').textContent = entryHint
     $('welcome-description').hidden = !entryHint
     $('account-sign-in').textContent = waiting ? actionLabel : 'Conta Microsoft'
@@ -542,8 +566,11 @@ async function refreshAccount() {
     const rev=++accountReads
     try {
         const next = await api?.accountState?.()
-        if (rev === accountReads) setAccount(next)
-    } catch {}
+        if (rev === accountReads) {
+            accountReadFailed = !next
+            setAccount(next)
+        }
+    } catch { if (rev === accountReads) accountReadFailed = true }
     if (rev !== accountReads) return
     accountReady = true
     drawAccount()
@@ -621,7 +648,7 @@ function drawEditor() {
     $('local-confirm').setAttribute('aria-invalid',String(creating && mismatch))
     $('local-form-title').textContent=creating?'Criar conta local':'Entrar na conta local'
     $('local-form-hint').textContent='Crie uma conta local com nickname e senha antes de entrar. O cadastro fica protegido no servidor Floas. É necessária internet para autenticar.'
-    $('password-label').textContent=creating?'Crie uma senha Lunar':'Senha da conta Lunar'
+    $('password-label').textContent=creating?'Crie uma senha local':'Senha da conta local'
     $('local-name').readOnly=loggingIn && !!accountEditor.id
     $('name-rule').hidden=loggingIn
     $('local-submit').textContent=creating?'Registrar nickname':'Entrar na conta local'
@@ -651,25 +678,39 @@ function drawAccountList(){
         row.append(av,identity,actions);return row
     })
     container.replaceChildren(...rows);$('account-empty').hidden=rows.length>0
+    updateMinecraftHead()
 }
 async function manageAccount(action,payload={}) {
     if(authLock || !api?.localProfile || gameSession.busy) return
     authLock=true;drawAccount()
+    let result
+    const name=payload.name
     try {
-        const request=api.localProfile(action,payload)
-        delete payload.password;clearCredentials()
-        const result=await request
+        try {
+            const request=api.localProfile(action,payload)
+            payload=null
+            clearCredentials()
+            result=await request
+        } catch (err) {
+            const refused=String(err?.message||'').includes('Origem não autorizada')
+            showNotice(refused
+                ? 'O launcher bloqueou a comunicação com a tela. Reabra pelo instalador atualizado.'
+                : 'A comunicação com o launcher foi interrompida. Reabra o aplicativo e confira a conta.',true)
+            return
+        }
         if(result?.ok) {
             setAccount(result.account || result);resetAccountPanels()
             if(action==='create'){
-                const entry=profiles().find(p=>p.username===payload.name)
+                const entry=profiles().find(p=>p.username===name)
                 activateEditor('login',entry?.id)
-                if(!entry)$('local-name').value=payload.name
+                if(!entry)$('local-name').value=name
             }
         }
         await refreshAccount()
         showNotice(result?.message || (result?.ok?'Conta atualizada.':'Não foi possível alterar a conta.'),!result?.ok || result?.rememberFailed===true)
-    } catch {showNotice('Não foi possível concluir a operação da conta Lunar.',true)}
+    } catch {
+        showNotice(result?.message || 'Não foi possível atualizar a tela da conta. Reabra o launcher.',!result?.ok)
+    }
     finally {clearCredentials();authLock=false;drawAccount();if($('drawer').open){if(accountEditor.mode==='list')$('add-account').focus();else if(accountEditor.mode==='login')$('local-password').focus()}}
 }
 $('welcome-local').addEventListener('click',()=>{
@@ -945,7 +986,7 @@ document.addEventListener('visibilitychange',scheduleScenes)
 window.addEventListener('pagehide',()=>{sceneController?.destroy?.();clearTimeout(sceneTimer);clearTimeout(pollAccount)},{once:true})
 updateSceneName()
 if(api?.onAccount) {
-    const stop = api.onAccount(next=>{++accountReads;setAccount(next);accountReady=true;drawAccount()})
+    const stop = api.onAccount(next=>{++accountReads;accountReadFailed=false;setAccount(next);accountReady=true;drawAccount()})
     window.addEventListener('pagehide',()=>{if(typeof stop==='function')stop()},{once:true})
 }
 drawAccount()

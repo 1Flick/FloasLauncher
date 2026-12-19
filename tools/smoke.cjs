@@ -61,7 +61,13 @@ async function prepareLaunch(temp,siteOrigin){
     }
     await fs.mkdir(harness,{recursive:true})
     await fs.writeFile(path.join(harness,'package.json'),JSON.stringify({name:'lunar-smp-qa',version:require('../package.json').version,main:'fixture.cjs'}))
-    const entry=packed?path.join(stage,'resources','app.asar','index.js'):path.join(project,'index.js')
+    let entry=packed?path.join(stage,'resources','app.asar','index.js'):path.join(project,'index.js')
+    if(packed && siteOrigin){
+        const special=path.join(temp,'Floas [teste] 100% #1 João')
+        await fs.mkdir(special,{recursive:true})
+        await fs.copyFile(path.join(stage,'resources','app.asar'),path.join(special,'app.asar'))
+        entry=path.join(special,'app.asar','index.js')
+    }
     await fs.writeFile(path.join(harness,'fixture.cjs'),`
         'use strict'
         const {app,session,dialog}=require('electron')
@@ -77,7 +83,7 @@ async function prepareLaunch(temp,siteOrigin){
         })
         for(const scheme of ['node:https','node:http']){require(scheme).request=stop;require(scheme).get=stop}
         const baseFetch=globalThis.fetch.bind(globalThis)
-        const routes=['register','login','session','logout'].map(v=>'https://cyraxvlr.xyz/lunar/api/v1/accounts/'+v)
+        const routes=['register','login','session','logout'].map(v=>'https://floas-smp.squareweb.app/lunar/api/v1/accounts/'+v)
         globalThis.fetch=(url,options={})=>{
             const value=String(url)
             if(!${JSON.stringify(siteOrigin)} || !routes.includes(value) || options.method!=='POST' || options.redirect!=='error')return stop()
@@ -814,10 +820,58 @@ async function run() {
     }
 }
 
+async function checkLocalRegistration(temp) {
+    const site = await startSite(temp)
+    let app
+    try {
+        const instance = path.join(temp,'accounts-instance')
+        await require('../app/lunar/instance.cjs').ensureLunarInstance(instance)
+        testLaunch = await prepareLaunch(temp,site.origin)
+        app = await openTestApp(path.join(temp,'accounts-data'),instance)
+        const page = await app.firstWindow()
+        page.setDefaultTimeout(9000)
+        await page.waitForFunction(()=>!document.querySelector('#welcome-sign-in').disabled)
+        assert.equal((await page.evaluate(()=>window.lunar.accountState())).available,true)
+        const name = 'FloasTest'
+        const password = fixturePassword()
+        await page.locator('#welcome-local').click()
+        async function register() {
+            await page.locator('#local-create-tab').click()
+            await page.locator('#local-name').fill(name)
+            await page.locator('#local-password').fill(password)
+            await page.locator('#local-confirm').fill(password)
+            await page.locator('#local-submit').click()
+            await page.waitForFunction(()=>!document.querySelector('#local-password').disabled)
+            assert.equal(await page.locator('#local-password').inputValue(),'')
+            assert.equal(await page.locator('#local-confirm').inputValue(),'')
+        }
+        await register()
+        assert.match(await page.locator('#notice-text').textContent(),/criada/i)
+        assert.equal(await page.locator('#local-name').inputValue(),name)
+        assert.equal(await page.locator('#local-login-tab').getAttribute('aria-pressed'),'true')
+        assert.equal((await page.evaluate(()=>window.lunar.accountState())).signedIn,false)
+        await register()
+        assert.match(await page.locator('#notice-text').textContent(),/reservado/i)
+        await page.locator('#local-login-tab').click()
+        await page.locator('#local-name').fill(name)
+        await page.locator('#local-password').fill(password)
+        await page.locator('#local-submit').click()
+        await page.waitForFunction(()=>!document.querySelector('#drawer').open)
+        const state = await page.evaluate(()=>window.lunar.accountState())
+        assert.equal(state.signedIn,true)
+        assert.equal(state.displayName,name)
+        assert.deepEqual(site.seen.slice(0,3).map(x=>x.status),[201,409,200])
+        console.log('OK: cadastro local, nickname reservado e login via IPC real.')
+    } finally {
+        try { if (app) await app.close() } finally { await site.close() }
+    }
+}
+
 async function runFloas() {
     const temp = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'floas-ui-')))
     let app
     try {
+        await checkLocalRegistration(await fs.mkdtemp(path.join(temp, 'local-')))
         const instance = path.join(temp, 'instance')
         const data = path.join(temp, 'user-data')
         const mods = path.join(instance, 'mods')
