@@ -861,7 +861,21 @@ async function checkLocalRegistration(temp) {
         assert.equal(state.signedIn,true)
         assert.equal(state.displayName,name)
         assert.deepEqual(site.seen.slice(0,3).map(x=>x.status),[201,409,200])
-        console.log('OK: cadastro local, nickname reservado e login via IPC real.')
+        assert.equal(state.provider,'lunar')
+        // Keep the real account and renderer. Stop at the play IPC boundary before downloading the game.
+        await app.evaluate(({ipcMain})=>{
+            globalThis.__floasPlayCalls=[]
+            ipcMain.removeHandler('lunar:play')
+            ipcMain.handle('lunar:play',(_event,...args)=>{
+                globalThis.__floasPlayCalls.push(args.length)
+                return {ok:true,message:'Partida local solicitada.'}
+            })
+        })
+        await page.locator('#play').click()
+        await page.locator('#notice-text').filter({hasText:'Partida local solicitada.'}).waitFor()
+        assert.deepEqual(await app.evaluate(()=>globalThis.__floasPlayCalls),[0])
+        assert.equal(await page.locator('#drawer').isVisible(),false)
+        console.log('OK: cadastro, nickname reservado, login local e clique em Jogar até o IPC.')
     } finally {
         try { if (app) await app.close() } finally { await site.close() }
     }

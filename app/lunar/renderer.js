@@ -316,9 +316,9 @@ $('mod-list').addEventListener('click', async event => {
 
 $('play').addEventListener('click', () => {
     if (gameSession.busy) return
-    if (!account.signedIn || account.provider !== 'microsoft') {
+    if (!account.signedIn || !['lunar', 'microsoft'].includes(account.provider)) {
         openPanel('account',$('play'))
-        showNotice('Entre com a conta Microsoft que possui o Minecraft para jogar.')
+        showNotice('Entre com uma conta local ou Microsoft para jogar.')
         return
     }
     // Public pack updates do not grant or change a Minecraft session.
@@ -536,8 +536,8 @@ function drawAccount() {
     const isLocal = account.signedIn && account.provider === 'lunar'
     $('player-hud').querySelector('small').textContent = isLocal ? 'CONTA LUNAR' : account.signedIn ? 'MICROSOFT' : 'JOGADOR'
     $('active-type').textContent = isLocal ? 'CONTA LUNAR ATIVA' : account.signedIn ? 'CONTA MICROSOFT ATIVA' : 'SEM CONTA ATIVA'
-    $('account-detail').textContent = isLocal ? 'Login confirmado no site do Lunar SMP. Esta não é uma sessão Microsoft.'
-        : account.signedIn ? 'Você está usando sua conta Microsoft do Minecraft.' : waiting ? 'Conclua a entrada na janela da Microsoft.' : restoreHint || lastHint || 'Entre com sua conta Microsoft para jogar.'
+    $('account-detail').textContent = isLocal ? 'Conta local confirmada. Você pode jogar no FloasSMP.'
+        : account.signedIn ? 'Você está usando sua conta Microsoft do Minecraft.' : waiting ? 'Conclua a entrada na janela da Microsoft.' : restoreHint || lastHint || 'Entre com uma conta local ou Microsoft para jogar.'
     const actionLabel = waiting ? 'Aguardando Microsoft…' : 'Entrar com Microsoft'
     $('welcome-title').textContent=accountReady?'Entrar no FloasSMP':'Verificando sessão…'
     $('welcome-sign-in').querySelector('span').textContent = actionLabel
